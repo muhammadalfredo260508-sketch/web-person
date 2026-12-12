@@ -1,27 +1,27 @@
 // ==========================================
-// DATA PROFIL, PENDIDIKAN, HOBI & FAVORIT
+// DATA UTAMA PORTOFOLIO (ALA REFERENSI VIDEO)
 // ==========================================
-const SITE_DATA = {
+const PORTFOLIO_DATA = {
   profile: {
     name: "Muhammad Alfredo",
-    role: "Mahasiswa S1 Informatika • Kreator Web & Visual — Menyukai suasana ngabers/modif motor, menggambar, dan nasi goreng.",
+    role: "Mahasiswa S1 Informatika • Kreator Web & Visual — Ngabers & Modif Motor, Menggambar, dan Nasi Goreng.",
     avatar: "assets/profile-alfredo.jpg"
   },
   education: [
     {
       id: "kuliah",
       level: "kuliah",
-      badge: "S1 INFORMATIKA",
+      badge: "2026 – Sekarang • S1 Informatika",
       title: "Universitas Gunadarma",
       period: "2026 – Sekarang",
       address: "Jl. Margonda Raya No. 100, Pondok Cina, Kec. Beji, Kota Depok, Jawa Barat 16424",
       image: "assets/gunadarma.jpeg",
-      note: "Menempuh pendidikan S1 Informatika dengan fokus pengembangan web modern, algoritma, dan antarmuka interaktif."
+      note: "Menempuh pendidikan S1 Informatika dengan fokus pengembangan web dan aplikasi interaktif."
     },
     {
       id: "sma",
       level: "sma",
-      badge: "SMA",
+      badge: "Lulusan 2024 • SMA",
       title: "SMA Perguruan Rakyat 1 Jakarta",
       period: "Lulusan 2024",
       address: "Jl. Yon Zikon 14, RT. 04/RW. 06, Srengseng Sawah, Kec. Jagakarsa, Kota Jakarta Selatan, DKI Jakarta 12640",
@@ -31,17 +31,17 @@ const SITE_DATA = {
     {
       id: "smp",
       level: "smp",
-      badge: "SMP",
+      badge: "Lulusan 2023 • SMP",
       title: "SMP Negeri 254 Jakarta",
       period: "Lulusan 2023",
       address: "Jl. Gandaria V No. 4, Jagakarsa, Kec. Jagakarsa, Kota Jakarta Selatan, DKI Jakarta 12620",
       image: "assets/smpn254.jpeg",
-      note: "Menempuh pendidikan menengah pertama di kawasan Jagakarsa, Jakarta Selatan."
+      note: "Menempuh pendidikan menengah pertama di Jagakarsa, Jakarta Selatan."
     },
     {
       id: "sd",
       level: "sd",
-      badge: "SD",
+      badge: "Lulusan 2020 • SD",
       title: "SDN Jagakarsa 05 Pagi",
       period: "Lulusan 2020",
       address: "Jl. Sirsak No. 67, RT. 001/RW. 002, Jagakarsa, Kec. Jagakarsa, Kota Jakarta Selatan, DKI Jakarta 12620",
@@ -49,201 +49,115 @@ const SITE_DATA = {
       note: "Pendidikan dasar di SDN Jagakarsa 05 Pagi, Jakarta Selatan."
     }
   ],
-  hobbiesAndFood: [
+  highlights: [
     {
       id: "modif-motor",
-      badge: "HOBI • NGABERS & MODIF MOTOR",
+      tag: "HOBI • NGABERS & MODIF MOTOR",
       title: "Ngabers & Modifikasi Motor",
       image: "assets/hobby-motor.jpg",
-      note: "Menikmati suasana ngabers serta detail rombakan tampilan dan modifikasi motor."
+      note: "Menikmati suasana ngabers serta detail rombakan dan tampilan modifikasi motor."
     },
     {
       id: "menggambar",
-      badge: "HOBI • MENGGAMBAR",
-      title: "Menggambar",
+      tag: "HOBI • MENGGAMBAR",
+      title: "Menggambar & Sketsa",
       image: "assets/hobby-gambar.jpg",
       note: "Menuangkan ide, karakter, dan konsep visual ke dalam gambar."
     },
     {
       id: "nasi-goreng",
-      badge: "MAKANAN FAVORIT",
+      tag: "MAKANAN FAVORIT",
       title: "Nasi Goreng",
       image: "assets/nasi-goreng.jpg",
       note: "Makanan favorit utama Alfredo—gurih, praktis, dan selalu pas."
     }
   ],
-  questions: [
+  quiz: [
     {
       id: "q1",
-      q: "1. Waktu paling nyaman untuk belajar atau beraktivitas fokus?",
+      q: "1. Waktu paling enak buat fokus belajar atau ngoding?",
       opts: [
-        { label: "Pagi hari (segar & tenang)", tag: "Pagi Produktif", pts: 25 },
-        { label: "Sore hari (santai sambil ngabers/jalan)", tag: "Vibe Sore", pts: 20 },
-        { label: "Malam hari (fokus penuh)", tag: "Malam Fokus", pts: 25 }
+        { label: "Pagi hari", tag: "Pagi Fokus", pts: 25 },
+        { label: "Sore santai / abis ngabers", tag: "Vibe Sore", pts: 20 },
+        { label: "Malam hari", tag: "Malam Tenang", pts: 25 }
       ]
     },
     {
       id: "q2",
-      q: "2. Cara paling ampuh mengembalikan mood?",
+      q: "2. Cara paling pas buat balikin mood?",
       opts: [
-        { label: "Ngabers / lihat-lihat modif motor", tag: "Motor & Jalan", pts: 25 },
-        { label: "Menggambar / bikin coretan visual", tag: "Gambar & Kreasi", pts: 25 },
-        { label: "Makan nasi goreng hangat", tag: "Nasi Goreng Mood", pts: 20 }
+        { label: "Ngabers / modif motor", tag: "Motor & Road", pts: 25 },
+        { label: "Menggambar / coret-coret", tag: "Visual Sketch", pts: 25 },
+        { label: "Makan nasi goreng", tag: "Nasi Goreng", pts: 20 }
       ]
     },
     {
       id: "q3",
-      q: "3. Pola istirahat & tidurmu belakangan ini?",
+      q: "3. Tidur malammu biasanya berapa jam?",
       opts: [
-        { label: "Cukup (7–8 jam)", tag: "Istirahat Cukup", pts: 30 },
-        { label: "Cukup lumayan (5–6 jam)", tag: "Istirahat Sedang", pts: 20 },
-        { label: "Kurang tidur / sering larut", tag: "Perlu Istirahat", pts: 10 }
+        { label: "7–8 jam (cukup)", tag: "Istirahat Baik", pts: 30 },
+        { label: "5–6 jam (sedang)", tag: "Istirahat Sedang", pts: 20 },
+        { label: "Kurang dari 5 jam", tag: "Kurang Tidur", pts: 10 }
       ]
     },
     {
       id: "q4",
-      q: "4. Gaya belajar yang paling pas buat kamu?",
+      q: "4. Gaya belajar yang paling kamu suka?",
       opts: [
-        { label: "Langsung praktik & utak-atik", tag: "Praktik Langsung", pts: 25 },
-        { label: "Lihat contoh visual / tampilan", tag: "Visual", pts: 20 },
-        { label: "Baca poin-poin ringkas", tag: "Ringkas", pts: 20 }
+        { label: "Langsung praktik", tag: "Praktik", pts: 25 },
+        { label: "Lihat contoh visual", tag: "Visual", pts: 20 },
+        { label: "Ringkasan poin", tag: "Ringkas", pts: 20 }
       ]
+    }
+  ],
+  initialComments: [
+    {
+      name: "Raka",
+      date: "Dec 12, 2026",
+      text: "Layout dan transisinya smooth banget, vibes portofolionya kerasa hidup."
+    },
+    {
+      name: "Nadia",
+      date: "Dec 12, 2026",
+      text: "Bagian pendidikan dan hobi-favoritnya rapi, gampang dicek."
     }
   ]
 };
 
-// ==========================================
-// HELPER MAPS & ESCAPE HTML
-// ==========================================
-function mapsSearchUrl(addr) {
+function mapsSearch(addr) {
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(addr || "")}`;
 }
 
-function mapsDirUrl(addr) {
+function mapsDir(addr) {
   return `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(addr || "")}`;
 }
 
-function esc(v) {
-  return String(v ?? "").replace(/[&<>"']/g, (ch) => ({
+function escHtml(v) {
+  return String(v ?? "").replace(/[&<>"']/g, (m) => ({
     "&": "&amp;",
     "<": "&lt;",
     ">": "&gt;",
     '"': "&quot;",
     "'": "&#39;"
-  }[ch]));
+  }[m]));
 }
 
 // ==========================================
-// EFEK SUARA ALA MINECRAFT (WEB AUDIO)
+// GAYA VISUAL ALA VIDEO (FLOATING PILL + TOPOGRAPHY + SMOOTH MOTION)
 // ==========================================
-let sfxEnabled = true;
-let sfxCtx = null;
-
-function ensureSfxCtx() {
-  if (typeof window === "undefined") return null;
-  const AudioCtor = window.AudioContext || window.webkitAudioContext;
-  if (!AudioCtor) return null;
-  if (!sfxCtx) sfxCtx = new AudioCtor();
-  if (sfxCtx.state === "suspended") sfxCtx.resume().catch(() => {});
-  return sfxCtx;
-}
-
-function playMcSound(mode = "tap") {
-  if (!sfxEnabled) return;
-  try {
-    const ctx = ensureSfxCtx();
-    if (!ctx) return;
-    const now = ctx.currentTime;
-    const osc = ctx.createOscillator();
-    const gain = ctx.createGain();
-
-    if (mode === "drop") {
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(523.25, now);
-      osc.frequency.exponentialRampToValueAtTime(1046.5, now + 0.12);
-      gain.gain.setValueAtTime(0.11, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.15);
-    } else if (mode === "open") {
-      osc.type = "sine";
-      osc.frequency.setValueAtTime(392, now);
-      osc.frequency.exponentialRampToValueAtTime(783.99, now + 0.18);
-      gain.gain.setValueAtTime(0.09, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.2);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.21);
-    } else {
-      // Suara ketuk lembut ala blok/ui Minecraft
-      osc.type = "triangle";
-      osc.frequency.setValueAtTime(610, now);
-      osc.frequency.exponentialRampToValueAtTime(250, now + 0.05);
-      gain.gain.setValueAtTime(0.08, now);
-      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.055);
-      osc.connect(gain);
-      gain.connect(ctx.destination);
-      osc.start(now);
-      osc.stop(now + 0.06);
-    }
-  } catch {
-    // Abaikan jika audio diblokir browser
-  }
-}
-
-// ==========================================
-// EFEK JATUH ELEMEN ROBLOX
-// ==========================================
-function triggerRobloxFall(count = 16) {
-  const layer = document.getElementById("roblox-drop-layer");
-  if (!layer) return;
-  const icons = ["R$", "💎", "🪙", "✨", "🟩"];
-
-  for (let i = 0; i < count; i++) {
-    const token = document.createElement("span");
-    token.className = "rbx-drop-item";
-    token.textContent = icons[Math.floor(Math.random() * icons.length)];
-
-    const leftPct = 5 + Math.random() * 90;
-    const sway = (Math.random() - 0.5) * 120;
-    const spin = (Math.random() > 0.5 ? 1 : -1) * (160 + Math.random() * 260);
-    const dur = 1.25 + Math.random() * 0.95;
-    const delay = Math.random() * 0.25;
-
-    token.style.left = `${leftPct}%`;
-    token.style.setProperty("--sway", `${sway}px`);
-    token.style.setProperty("--spin", `${spin}deg`);
-    token.style.animation = `rbxFallSmooth ${dur}s cubic-bezier(0.22, 0.78, 0.36, 1) ${delay}s forwards`;
-
-    layer.appendChild(token);
-    setTimeout(() => token.remove(), (dur + delay) * 1000 + 80);
-  }
-}
-
-// ==========================================
-// GAYA UI SMOOTH (MINECRAFT + ROBLOX, TIDAK KAKU)
-// ==========================================
-function injectSmoothCraftStyles() {
-  if (document.getElementById("smooth-craft-style")) return;
+function injectReferenceStyles() {
+  if (document.getElementById("ref-video-style")) return;
   const style = document.createElement("style");
-  style.id = "smooth-craft-style";
+  style.id = "ref-video-style";
   style.textContent = `
     :root {
-      --bg-dark: #0e1015;
-      --surface-1: rgba(23, 26, 35, 0.88);
-      --surface-2: rgba(33, 38, 50, 0.94);
-      --emerald-mc: #4ec968;
-      --emerald-deep: #2b8a44;
-      --aqua-mc: #4ce3e8;
-      --gold-mc: #ffd15c;
-      --rbx-mint: #00c47d;
-      --text-main: #f4f6fb;
-      --text-dim: #b4bccb;
-      --line-soft: rgba(255, 255, 255, 0.11);
-      --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+      --bg-topo: #f5f7fa;
+      --card-white: #ffffff;
+      --ink-dark: #111827;
+      --ink-muted: #5b6475;
+      --accent-blue: #1677ff;
+      --line-light: #e5e9f0;
+      --ease-out-smooth: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
     *, *::before, *::after {
@@ -257,501 +171,456 @@ function injectSmoothCraftStyles() {
     body {
       margin: 0;
       font-family: "Plus Jakarta Sans", "Segoe UI", system-ui, sans-serif;
-      color: var(--text-main);
-      background:
-        radial-gradient(circle at 18% 8%, rgba(78, 201, 104, 0.14), transparent 42%),
-        radial-gradient(circle at 86% 14%, rgba(76, 227, 232, 0.12), transparent 42%),
-        linear-gradient(180deg, #0c0e13 0%, #13161f 55%, #0b0d12 100%);
-      min-height: 100vh;
+      color: var(--ink-dark);
+      background: var(--bg-topo);
       overflow-x: hidden;
     }
 
-    /* ANIMASI PEMBUKA HALAMAN HALUS */
-    .smooth-open-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 10000;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      background: rgba(11, 13, 18, 0.96);
-      backdrop-filter: blur(10px);
-      transition: opacity 0.55s var(--ease-smooth), visibility 0.55s var(--ease-smooth);
-    }
-
-    body.site-ready .smooth-open-backdrop {
-      opacity: 0;
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .smooth-open-card {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-      padding: 24px 32px;
-      border-radius: 24px;
-      background: rgba(24, 28, 38, 0.92);
-      border: 1px solid rgba(78, 201, 104, 0.38);
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.5);
-      transform: scale(1);
-      transition: transform 0.6s var(--ease-smooth);
-    }
-
-    body.site-ready .smooth-open-card {
-      transform: scale(1.06);
-    }
-
-    .smooth-open-cube {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
-      background: linear-gradient(180deg, var(--emerald-mc) 0%, var(--emerald-mc) 36%, #7d5233 36%, #5c3b24 100%);
-      border: 2px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 0 24px rgba(78, 201, 104, 0.4);
-      animation: cubeFloat 1.2s ease-in-out infinite alternate;
-    }
-
-    @keyframes cubeFloat {
-      from { transform: translateY(0px) rotate(-3deg); }
-      to { transform: translateY(-6px) rotate(3deg); }
-    }
-
-    .smooth-open-label {
-      font-size: 0.88rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--text-main);
-    }
-
-    /* JATUH ELEMEN ROBLOX */
-    #roblox-drop-layer {
-      position: fixed;
-      inset: 0;
-      z-index: 9990;
-      pointer-events: none;
-      overflow: hidden;
-    }
-
-    .rbx-drop-item {
-      position: fixed;
-      top: -36px;
-      padding: 5px 9px;
-      border-radius: 999px;
-      background: rgba(18, 24, 29, 0.9);
-      border: 1px solid rgba(0, 196, 125, 0.55);
-      box-shadow: 0 8px 20px rgba(0, 196, 125, 0.25);
-      color: #84ffcf;
-      font-weight: 800;
-      font-size: 0.9rem;
-    }
-
-    @keyframes rbxFallSmooth {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, -16px, 0) rotate(0deg) scale(0.88);
-      }
-      15% {
-        opacity: 1;
-      }
-      85% {
-        opacity: 1;
-      }
-      100% {
-        opacity: 0;
-        transform: translate3d(var(--sway, 0px), 102vh, 0) rotate(var(--spin, 180deg)) scale(1.05);
-      }
-    }
-
-    .smooth-container {
+    .ref-container {
       width: 100%;
       max-width: 1120px;
       margin: 0 auto;
       padding: 0 20px;
     }
 
-    /* HEADER SMOOTH GLASS */
-    .smooth-header {
-      position: sticky;
-      top: 0;
-      z-index: 70;
-      background: rgba(14, 17, 23, 0.78);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid var(--line-soft);
-    }
-
-    .smooth-header-row {
+    /* FLOATING PILL NAVBAR + MASCOT PILL */
+    .ref-nav-wrap {
+      position: fixed;
+      top: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 90;
       display: flex;
-      flex-wrap: wrap;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      padding: 13px 0;
-    }
-
-    .smooth-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: #fff;
-      font-weight: 800;
-      letter-spacing: 0.04em;
-      font-size: 1rem;
-    }
-
-    .smooth-brand-icon {
-      width: 28px;
-      height: 28px;
-      border-radius: 8px;
-      background: linear-gradient(180deg, var(--emerald-mc) 0%, var(--emerald-mc) 38%, #7d5233 38%, #5c3b24 100%);
-      border: 1px solid rgba(255, 255, 255, 0.25);
-      box-shadow: 0 0 14px rgba(78, 201, 104, 0.3);
-    }
-
-    .smooth-nav {
-      display: flex;
-      flex-wrap: wrap;
       gap: 6px;
     }
 
-    .smooth-nav a {
-      text-decoration: none;
-      color: var(--text-dim);
-      font-size: 0.88rem;
-      font-weight: 600;
-      padding: 7px 12px;
+    .ref-mascot-pill {
+      padding: 4px 12px;
       border-radius: 999px;
-      transition: background 0.22s var(--ease-smooth), color 0.22s var(--ease-smooth);
+      background: #111827;
+      color: #ffffff;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      box-shadow: 0 6px 16px rgba(17, 24, 39, 0.25);
+      transition: transform 0.35s var(--ease-out-smooth);
     }
 
-    .smooth-nav a:hover {
-      background: rgba(255, 255, 255, 0.07);
-      color: #fff;
-    }
-
-    .smooth-top-actions {
+    .ref-pill-nav {
       display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
+      align-items: center;
+      gap: 4px;
+      padding: 6px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(17, 24, 39, 0.09);
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.12);
     }
 
-    /* TOMBOL SMOOTH */
-    .s-btn {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 8px 15px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(34, 39, 52, 0.9);
-      color: #fff;
+    .ref-nav-link {
+      text-decoration: none;
+      color: #374151;
       font-size: 0.85rem;
       font-weight: 700;
-      text-decoration: none;
-      cursor: pointer;
-      transition: transform 0.22s var(--ease-smooth), background 0.22s var(--ease-smooth), border-color 0.22s var(--ease-smooth), box-shadow 0.22s var(--ease-smooth);
+      padding: 7px 15px;
+      border-radius: 999px;
+      transition: background 0.25s var(--ease-out-smooth), color 0.25s var(--ease-out-smooth);
     }
 
-    .s-btn:hover {
-      transform: translateY(-2px);
-      background: rgba(46, 53, 70, 0.96);
-      border-color: rgba(76, 227, 232, 0.5);
+    .ref-nav-link.active,
+    .ref-nav-link:hover {
+      background: var(--accent-blue);
+      color: #ffffff;
     }
 
-    .s-btn:active {
-      transform: scale(0.97);
-    }
-
-    .s-btn-accent {
-      background: linear-gradient(135deg, var(--emerald-mc), var(--emerald-deep));
-      border-color: rgba(164, 245, 182, 0.45);
-      color: #07150b;
-    }
-
-    .s-btn-accent:hover {
-      box-shadow: 0 8px 22px rgba(78, 201, 104, 0.32);
-    }
-
-    .s-btn-rbx {
-      background: linear-gradient(135deg, #00c47d, #008c59);
-      border-color: rgba(145, 255, 214, 0.45);
-      color: #051810;
-    }
-
-    .s-btn-rbx:hover {
-      box-shadow: 0 8px 22px rgba(0, 196, 125, 0.34);
-    }
-
-    .s-btn-maps {
-      background: linear-gradient(135deg, #32a86b, #1f7348);
-      border-color: rgba(154, 247, 198, 0.4);
-      color: #fff;
-    }
-
-    /* SECTION SPACING & REVEAL */
-    .smooth-section {
-      padding: 28px 0;
-    }
-
-    .smooth-reveal {
-      opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.65s var(--ease-smooth), transform 0.65s var(--ease-smooth);
-    }
-
-    .smooth-reveal.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    /* 1. HERO PROFIL */
-    .hero-glass-box {
-      border-radius: 24px;
-      background: var(--surface-1);
-      border: 1px solid var(--line-soft);
-      box-shadow: 0 22px 54px rgba(0, 0, 0, 0.38);
-      padding: 26px;
-    }
-
-    .hero-profile-layout {
-      display: grid;
-      grid-template-columns: 156px minmax(0, 1fr);
-      gap: 24px;
+    /* HERO FULL-BLEED */
+    .ref-hero {
+      position: relative;
+      min-height: 76vh;
+      display: flex;
       align-items: center;
-      margin-bottom: 20px;
+      justify-content: center;
+      text-align: center;
+      color: #ffffff;
+      background:
+        linear-gradient(180deg, rgba(11, 18, 32, 0.58) 0%, rgba(11, 18, 32, 0.76) 100%),
+        url("assets/hero-bg.jpg") center / cover no-repeat,
+        linear-gradient(135deg, #101827 0%, #1d2b45 55%, #0f172a 100%);
+      padding: 110px 20px 64px;
     }
 
-    @media (max-width: 680px) {
-      .hero-profile-layout {
+    .ref-hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 780px;
+      animation: heroRise 0.8s var(--ease-out-smooth);
+    }
+
+    @keyframes heroRise {
+      from { opacity: 0; transform: translateY(20px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ref-hero-kicker {
+      display: inline-block;
+      padding: 5px 14px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      font-size: 0.74rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      margin-bottom: 14px;
+    }
+
+    .ref-hero-title {
+      margin: 0 0 12px;
+      font-size: clamp(2.1rem, 5.4vw, 3.8rem);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.08;
+    }
+
+    .ref-hero-sub {
+      margin: 0 auto 22px;
+      max-width: 640px;
+      font-size: 1rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.88);
+    }
+
+    .ref-hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    /* AREA KONTEN TERANG BERPOLA KONTUR HALUS */
+    .ref-light-stage {
+      background-color: var(--bg-topo);
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(22, 119, 255, 0.06), transparent 36%),
+        radial-gradient(circle at 88% 42%, rgba(17, 24, 39, 0.05), transparent 40%),
+        repeating-radial-gradient(circle at 75% 15%, rgba(17, 24, 39, 0.025) 0 1px, transparent 1px 28px);
+      padding-bottom: 48px;
+    }
+
+    .ref-section {
+      padding: 52px 0 16px;
+    }
+
+    .ref-center-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 28px;
+    }
+
+    .ref-h2 {
+      margin: 0 0 8px;
+      font-size: clamp(1.7rem, 3.4vw, 2.3rem);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--ink-dark);
+    }
+
+    .ref-lead {
+      margin: 0;
+      font-size: 0.96rem;
+      line-height: 1.6;
+      color: var(--ink-muted);
+    }
+
+    /* BANNER PROFIL */
+    .ref-profile-banner {
+      display: grid;
+      grid-template-columns: 140px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+      background: var(--card-white);
+      border: 1px solid var(--line-light);
+      border-radius: 22px;
+      padding: 22px;
+      box-shadow: 0 14px 34px rgba(15, 23, 42, 0.06);
+      margin-bottom: 22px;
+    }
+
+    @media (max-width: 640px) {
+      .ref-profile-banner {
         grid-template-columns: 1fr;
         text-align: center;
       }
-      .avatar-ring-wrap {
+      .ref-avatar-box {
         margin: 0 auto;
       }
-      .hero-btn-group {
+      .ref-row-btns {
         justify-content: center;
       }
     }
 
-    .avatar-ring-wrap {
-      width: 152px;
-      height: 152px;
-      border-radius: 26px;
-      padding: 4px;
-      background: linear-gradient(135deg, var(--emerald-mc), var(--aqua-mc), var(--gold-mc));
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.42);
+    .ref-avatar-box {
+      width: 136px;
+      height: 136px;
+      border-radius: 20px;
       overflow: hidden;
+      background: #eef2f7;
+      border: 2px solid #dbe3ef;
       cursor: pointer;
-      transition: transform 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
+      transition: transform 0.28s var(--ease-out-smooth);
     }
 
-    .avatar-ring-wrap:hover {
-      transform: scale(1.04) rotate(1deg);
-      box-shadow: 0 18px 38px rgba(76, 227, 232, 0.25);
+    .ref-avatar-box:hover {
+      transform: scale(1.04);
     }
 
-    .avatar-ring-wrap img {
+    .ref-avatar-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      border-radius: 22px;
       display: block;
     }
 
-    .img-slot-fallback {
+    .ref-img-fallback {
       width: 100%;
       height: 100%;
-      border-radius: 22px;
-      background: rgba(18, 21, 29, 0.95);
       display: none;
       flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 10px;
-      font-size: 0.76rem;
-      color: var(--text-dim);
-      gap: 4px;
+      padding: 8px;
+      font-size: 0.74rem;
+      color: var(--ink-muted);
+      gap: 3px;
     }
 
-    .hero-chip {
+    .ref-pill-tag {
       display: inline-block;
-      padding: 5px 12px;
+      padding: 4px 10px;
       border-radius: 999px;
-      background: rgba(76, 227, 232, 0.12);
-      border: 1px solid rgba(76, 227, 232, 0.34);
-      color: var(--aqua-mc);
+      background: rgba(22, 119, 255, 0.1);
+      color: var(--accent-blue);
+      font-size: 0.72rem;
+      font-weight: 800;
+      margin-bottom: 6px;
+    }
+
+    .ref-h3 {
+      margin: 0 0 6px;
+      font-size: 1.12rem;
+      font-weight: 800;
+      color: var(--ink-dark);
+    }
+
+    .ref-text {
+      margin: 0;
+      font-size: 0.9rem;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .ref-muted-sm {
+      font-size: 0.8rem;
+      color: var(--ink-muted);
+    }
+
+    /* 2 KOLOM (EDUCATION + HIGHLIGHTS) */
+    .ref-two-col {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 20px;
+    }
+
+    .ref-card-panel {
+      background: var(--card-white);
+      border: 1px solid var(--line-light);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 12px 30px rgba(15, 23, 42, 0.05);
+    }
+
+    .ref-panel-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .ref-mini-filters {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+
+    .ref-chip {
+      appearance: none;
+      border: 1px solid var(--line-light);
+      background: #f8fafc;
+      color: #4b5563;
+      padding: 4px 10px;
+      border-radius: 999px;
       font-size: 0.76rem;
       font-weight: 700;
-      margin-bottom: 8px;
+      cursor: pointer;
+      transition: all 0.2s var(--ease-out-smooth);
     }
 
-    .hero-title {
-      margin: 0 0 6px;
-      font-size: clamp(1.75rem, 3.8vw, 2.5rem);
-      font-weight: 800;
-      letter-spacing: -0.02em;
+    .ref-chip.active,
+    .ref-chip:hover {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
       color: #fff;
     }
 
-    .hero-subtitle {
-      margin: 0 0 14px;
-      color: var(--text-dim);
-      font-size: 0.96rem;
-      line-height: 1.6;
-      max-width: 680px;
-    }
-
-    .hero-btn-group {
+    .ref-timeline-list {
       display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-
-    .mini-highlights {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      flex-direction: column;
       gap: 12px;
     }
 
-    .mini-tile {
-      appearance: none;
-      text-align: left;
-      padding: 14px 16px;
-      border-radius: 18px;
-      background: var(--surface-2);
-      border: 1px solid var(--line-soft);
-      color: var(--text-main);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      transition: transform 0.24s var(--ease-smooth), border-color 0.24s var(--ease-smooth), background 0.24s var(--ease-smooth);
-    }
-
-    .mini-tile:hover {
-      transform: translateY(-3px);
-      border-color: rgba(78, 201, 104, 0.5);
-      background: rgba(41, 47, 62, 0.96);
-    }
-
-    .mini-tile-tag {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.05em;
-      color: var(--gold-mc);
-    }
-
-    .mini-tile-title {
-      font-size: 0.98rem;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .mini-tile-sub {
-      font-size: 0.82rem;
-      color: var(--text-dim);
-    }
-
-    /* SECTION HEAD & GRID */
-    .sec-head {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-
-    .sec-title {
-      margin: 0;
-      font-size: 1.42rem;
-      font-weight: 800;
-      letter-spacing: -0.015em;
-      color: #fff;
-    }
-
-    .sec-desc {
-      margin: 4px 0 0;
-      font-size: 0.89rem;
-      color: var(--text-dim);
-    }
-
-    .filter-pills {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .filter-pill {
-      appearance: none;
-      padding: 7px 14px;
-      border-radius: 999px;
-      border: 1px solid var(--line-soft);
-      background: var(--surface-1);
-      color: var(--text-dim);
-      font-size: 0.83rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s var(--ease-smooth);
-    }
-
-    .filter-pill.active,
-    .filter-pill:hover {
-      background: linear-gradient(135deg, var(--emerald-mc), var(--emerald-deep));
-      border-color: rgba(164, 245, 182, 0.5);
-      color: #07150b;
-    }
-
-    .cards-grid-3 {
+    .ref-item-row {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(265px, 1fr));
-      gap: 16px;
+      grid-template-columns: 74px minmax(0, 1fr);
+      gap: 12px;
+      align-items: center;
+      padding: 12px;
+      border-radius: 16px;
+      border: 1px solid #edf0f5;
+      background: #fafbfd;
+      transition: transform 0.24s var(--ease-out-smooth), border-color 0.24s var(--ease-out-smooth), box-shadow 0.24s var(--ease-out-smooth);
     }
 
-    .smooth-card {
-      border-radius: 20px;
-      background: var(--surface-1);
-      border: 1px solid var(--line-soft);
+    .ref-item-row:hover {
+      transform: translateY(-2px);
+      border-color: rgba(22, 119, 255, 0.35);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.06);
+    }
+
+    .ref-thumb {
+      width: 74px;
+      height: 74px;
+      border-radius: 12px;
       overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.28);
-      transition: transform 0.28s var(--ease-smooth), border-color 0.28s var(--ease-smooth), box-shadow 0.28s var(--ease-smooth);
-    }
-
-    .smooth-card:hover {
-      transform: translateY(-5px);
-      border-color: rgba(76, 227, 232, 0.42);
-      box-shadow: 0 20px 42px rgba(0, 0, 0, 0.42);
-    }
-
-    .card-img-box {
-      width: 100%;
-      height: 190px;
-      background: var(--surface-2);
-      border-bottom: 1px solid var(--line-soft);
-      overflow: hidden;
+      background: #e9eef5;
       cursor: pointer;
     }
 
-    .card-img-box img {
+    .ref-thumb img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.4s var(--ease-smooth);
     }
 
-    .smooth-card:hover .card-img-box img {
-      transform: scale(1.05);
+    /* FOLDER TABS ALA PORTFOLIO VIDEO */
+    .ref-folder-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      margin-bottom: 20px;
     }
 
-    .card-content {
+    .ref-folder-btn {
+      appearance: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 18px;
+      border-radius: 16px 16px 8px 8px;
+      border: 1px solid var(--line-light);
+      background: #ffffff;
+      color: #374151;
+      font-size: 0.88rem;
+      font-weight: 700;
+      cursor: pointer;
+      box-shadow: 0 6px 16px rgba(15, 23, 42, 0.05);
+      transition: all 0.22s var(--ease-out-smooth);
+    }
+
+    .ref-folder-btn.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    .ref-folder-btn small {
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(0, 0, 0, 0.12);
+      font-size: 0.74rem;
+    }
+
+    .ref-pf-panel {
+      display: none;
+      animation: panelSlide 0.32s var(--ease-out-smooth);
+    }
+
+    .ref-pf-panel.active {
+      display: block;
+    }
+
+    @keyframes panelSlide {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .ref-grid-3 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 18px;
+    }
+
+    .ref-grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(310px, 1fr));
+      gap: 18px;
+    }
+
+    .ref-gallery-card {
+      background: var(--card-white);
+      border: 1px solid var(--line-light);
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 28px rgba(15, 23, 42, 0.06);
+      display: flex;
+      flex-direction: column;
+      transition: transform 0.26s var(--ease-out-smooth), box-shadow 0.26s var(--ease-out-smooth);
+    }
+
+    .ref-gallery-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 18px 36px rgba(15, 23, 42, 0.1);
+    }
+
+    .ref-gallery-media {
+      width: 100%;
+      height: 190px;
+      background: #eef2f7;
+      border-bottom: 1px solid var(--line-light);
+      overflow: hidden;
+      cursor: pointer;
+    }
+
+    .ref-gallery-media img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.38s var(--ease-out-smooth);
+    }
+
+    .ref-gallery-card:hover .ref-gallery-media img {
+      transform: scale(1.04);
+    }
+
+    .ref-gallery-body {
       padding: 16px 18px 18px;
       display: flex;
       flex-direction: column;
@@ -759,642 +628,531 @@ function injectSmoothCraftStyles() {
       flex: 1;
     }
 
-    .s-badge {
-      display: inline-block;
-      width: fit-content;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: rgba(78, 201, 104, 0.14);
-      border: 1px solid rgba(78, 201, 104, 0.35);
-      color: #8df0a2;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.04em;
+    /* FORM & OUTPUT */
+    .ref-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 10px;
+      margin-bottom: 12px;
     }
 
-    .card-heading {
-      margin: 0;
-      font-size: 1.08rem;
-      font-weight: 800;
-      color: #fff;
+    .ref-stack-form {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
     }
 
-    .card-copy {
-      margin: 0;
+    .ref-label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: #374151;
+      margin-bottom: 5px;
+    }
+
+    .ref-input {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 12px;
+      border: 1px solid #d5dde8;
+      background: #f9fafb;
+      color: var(--ink-dark);
+      font-size: 0.9rem;
+      outline: none;
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .ref-input:focus {
+      border-color: var(--accent-blue);
+      background: #ffffff;
+    }
+
+    .ref-textarea {
+      min-height: 86px;
+      resize: vertical;
+    }
+
+    .ref-out-box {
+      padding: 12px 14px;
+      border-radius: 14px;
+      background: #f4f7fb;
+      border: 1px solid #e2e8f0;
       font-size: 0.88rem;
-      color: var(--text-dim);
       line-height: 1.5;
-      flex: 1;
     }
 
-    .btn-row {
+    .ref-quiz-q {
+      padding: 12px;
+      border-radius: 14px;
+      border: 1px solid #edf0f5;
+      background: #fafbfd;
+      margin-bottom: 10px;
+    }
+
+    .ref-quiz-opts {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       margin-top: 8px;
     }
 
-    /* FITUR TAMBAHAN */
-    .feature-tabs {
+    .ref-opt {
+      appearance: none;
+      padding: 7px 12px;
+      border-radius: 999px;
+      border: 1px solid #d5dde8;
+      background: #ffffff;
+      color: #374151;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .ref-opt.active {
+      background: var(--accent-blue);
+      border-color: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    /* KOMENTAR */
+    .ref-comments-wrap {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid var(--line-light);
+    }
+
+    .ref-comments-head {
+      margin-bottom: 10px;
+      font-size: 0.9rem;
+    }
+
+    .ref-comment-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      max-height: 280px;
+      overflow-y: auto;
+    }
+
+    .ref-comment-item {
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+      padding: 10px 12px;
+      border-radius: 14px;
+      background: #f8fafc;
+      border: 1px solid #edf0f5;
+    }
+
+    .ref-comment-avatar {
+      width: 36px;
+      height: 36px;
+      border-radius: 999px;
+      object-fit: cover;
+      background: #dbeafe;
+      color: #1d4ed8;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.82rem;
+      flex-shrink: 0;
+    }
+
+    /* TOMBOL */
+    .ref-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 14px;
+      border-radius: 11px;
+      font-size: 0.84rem;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: 1px solid transparent;
+      transition: transform 0.2s var(--ease-out-smooth), background 0.2s ease, opacity 0.2s ease;
+    }
+
+    .ref-btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .ref-btn-solid {
+      background: var(--accent-blue);
+      color: #ffffff;
+    }
+
+    .ref-btn-ghost {
+      background: rgba(255, 255, 255, 0.14);
+      border-color: rgba(255, 255, 255, 0.35);
+      color: #ffffff;
+    }
+
+    .ref-btn-dark {
+      background: var(--ink-dark);
+      color: #ffffff;
+    }
+
+    .ref-btn-outline {
+      background: #ffffff;
+      border-color: #d5dde8;
+      color: var(--ink-dark);
+    }
+
+    .ref-btn-maps {
+      background: #16a34a;
+      color: #ffffff;
+    }
+
+    .ref-row-btns {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-bottom: 14px;
+      margin-top: 8px;
     }
 
-    .feature-tab {
-      appearance: none;
-      padding: 9px 16px;
-      border-radius: 14px;
-      border: 1px solid var(--line-soft);
-      background: var(--surface-1);
-      color: var(--text-dim);
+    .ref-status-note {
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: #15803d;
+    }
+
+    /* REVEAL */
+    .ref-reveal {
+      opacity: 0;
+      transform: translateY(16px);
+      transition: opacity 0.65s var(--ease-out-smooth), transform 0.65s var(--ease-out-smooth);
+    }
+
+    .ref-reveal.shown {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* FOOTER */
+    .ref-footer {
+      background: #ffffff;
+      border-top: 1px solid var(--line-light);
+      padding: 20px 0;
       font-size: 0.86rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.22s var(--ease-smooth);
+      color: var(--ink-muted);
     }
 
-    .feature-tab.active {
-      background: rgba(76, 227, 232, 0.16);
-      border-color: rgba(76, 227, 232, 0.55);
-      color: #fff;
-    }
-
-    .feature-panel {
-      display: none;
-      border-radius: 22px;
-      background: var(--surface-1);
-      border: 1px solid var(--line-soft);
-      padding: 22px;
-      box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32);
-      animation: panelSmoothIn 0.32s var(--ease-smooth);
-    }
-
-    .feature-panel.active {
-      display: block;
-    }
-
-    @keyframes panelSmoothIn {
-      from { opacity: 0; transform: translateY(8px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .panel-heading {
-      margin: 0 0 4px;
-      font-size: 1.12rem;
-      font-weight: 800;
-      color: #fff;
-    }
-
-    .panel-sub {
-      margin: 0 0 16px;
-      font-size: 0.88rem;
-      color: var(--text-dim);
-    }
-
-    .form-row-3 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .form-row-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .input-group label {
-      display: block;
-      font-size: 0.8rem;
-      font-weight: 700;
-      color: var(--aqua-mc);
-      margin-bottom: 6px;
-    }
-
-    .s-input, .s-select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      background: rgba(14, 17, 23, 0.92);
-      color: #fff;
-      font-size: 0.9rem;
-      outline: none;
-      transition: border-color 0.2s ease;
-    }
-
-    .s-input:focus, .s-select:focus {
-      border-color: var(--aqua-mc);
-    }
-
-    .output-card {
-      margin-top: 16px;
-      padding: 16px 18px;
-      border-radius: 16px;
-      background: rgba(14, 17, 23, 0.78);
-      border: 1px solid var(--line-soft);
-    }
-
-    .output-top {
+    .ref-footer-row {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 10px;
     }
 
-    .output-kicker {
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 0.06em;
-      color: var(--text-dim);
-    }
-
-    .output-main {
-      font-size: 1rem;
-      font-weight: 800;
-      color: #fff;
-      margin-top: 2px;
-    }
-
-    .output-big {
-      font-size: 1.25rem;
-      font-weight: 900;
-      color: var(--aqua-mc);
-    }
-
-    .smooth-bar-bg {
-      width: 100%;
-      height: 10px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      overflow: hidden;
-      margin: 10px 0 8px;
-    }
-
-    .smooth-bar-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, var(--emerald-mc), var(--gold-mc), #ff6b6b);
-      transition: width 0.5s var(--ease-smooth);
-    }
-
-    .output-desc {
-      margin: 0;
-      font-size: 0.86rem;
-      color: var(--text-dim);
-      line-height: 1.5;
-    }
-
-    .output-highlight {
-      margin: 8px 0 0;
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--gold-mc);
-    }
-
-    .quiz-item-box {
-      padding: 14px 16px;
-      border-radius: 16px;
-      background: rgba(14, 17, 23, 0.72);
-      border: 1px solid var(--line-soft);
-      margin-bottom: 10px;
-    }
-
-    .quiz-opts-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 8px;
-      margin-top: 9px;
-    }
-
-    .quiz-choice {
-      appearance: none;
-      text-align: left;
-      padding: 9px 12px;
-      border-radius: 12px;
-      border: 1px solid var(--line-soft);
-      background: var(--surface-2);
-      color: var(--text-main);
-      font-size: 0.85rem;
-      font-weight: 600;
-      cursor: pointer;
-      transition: all 0.18s var(--ease-smooth);
-    }
-
-    .quiz-choice:hover {
-      border-color: rgba(76, 227, 232, 0.45);
-    }
-
-    .quiz-choice.picked {
-      background: rgba(78, 201, 104, 0.2);
-      border-color: var(--emerald-mc);
-      color: #c7ffd2;
-    }
-
     /* MODAL */
-    .smooth-modal {
+    .ref-modal {
       position: fixed;
       inset: 0;
-      z-index: 9995;
+      z-index: 999;
       display: none;
       align-items: center;
       justify-content: center;
       padding: 16px;
-      background: rgba(6, 8, 12, 0.82);
-      backdrop-filter: blur(8px);
+      background: rgba(15, 23, 42, 0.68);
+      backdrop-filter: blur(6px);
     }
 
-    .smooth-modal.open {
+    .ref-modal.open {
       display: flex;
-      animation: modalFadeIn 0.24s var(--ease-smooth);
+      animation: panelSlide 0.24s var(--ease-out-smooth);
     }
 
-    @keyframes modalFadeIn {
-      from { opacity: 0; transform: scale(0.96); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .smooth-modal-box {
+    .ref-modal-box {
       width: 100%;
-      max-width: 680px;
+      max-width: 640px;
+      background: #ffffff;
       border-radius: 22px;
-      background: #171b24;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.65);
       padding: 20px;
-      color: #fff;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.3);
     }
 
-    .modal-head {
+    .ref-modal-top {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
 
-    .modal-preview-img {
+    .ref-modal-img {
       width: 100%;
-      max-height: 54vh;
+      max-height: 52vh;
       object-fit: contain;
       border-radius: 14px;
-      background: #0d1016;
-      border: 1px solid var(--line-soft);
-      margin-bottom: 12px;
+      background: #f3f5f9;
+      margin-bottom: 10px;
       display: block;
     }
 
-    .modal-title {
+    .ref-modal-sub {
       margin: 0 0 6px;
-      font-size: 1.15rem;
-      font-weight: 800;
-    }
-
-    .modal-sub {
-      margin: 0 0 6px;
-      font-size: 0.85rem;
-      color: var(--aqua-mc);
-    }
-
-    .modal-desc {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--text-dim);
-      line-height: 1.55;
-    }
-
-    .smooth-footer {
-      margin-top: 28px;
-      padding: 22px 0 32px;
-      border-top: 1px solid var(--line-soft);
-      text-align: center;
-      color: var(--text-dim);
-      font-size: 0.85rem;
+      font-size: 0.84rem;
+      color: var(--accent-blue);
+      font-weight: 600;
     }
   `;
   document.head.appendChild(style);
 }
 
 // ==========================================
-// RENDER KARTU PENDIDIKAN & HOBI/FAVORIT
+// RENDER KOMPONEN HALAMAN
 // ==========================================
-const detailModal = document.getElementById("detail-modal");
+const refModal = document.getElementById("ref-modal");
 
-function openDetailModal({ badge, image, title, sub = "", desc = "", extraHtml = "" }) {
-  if (!detailModal) return;
-  const badgeEl = document.getElementById("modal-badge");
-  const imgEl = document.getElementById("modal-img");
-  const titleEl = document.getElementById("modal-title");
-  const subEl = document.getElementById("modal-sub");
-  const descEl = document.getElementById("modal-desc");
-  const extraEl = document.getElementById("modal-extra");
+function openRefModal({ badge, image, title, sub = "", desc = "", extraHtml = "" }) {
+  if (!refModal) return;
+  const b = document.getElementById("ref-modal-badge");
+  const img = document.getElementById("ref-modal-img");
+  const t = document.getElementById("ref-modal-title");
+  const s = document.getElementById("ref-modal-sub");
+  const d = document.getElementById("ref-modal-desc");
+  const ex = document.getElementById("ref-modal-extra");
 
-  if (badgeEl) badgeEl.textContent = badge || "Detail";
-  if (imgEl) {
-    imgEl.src = image || "";
-    imgEl.alt = title || "";
+  if (b) b.textContent = badge || "Detail";
+  if (img) {
+    img.src = image || "";
+    img.alt = title || "";
   }
-  if (titleEl) titleEl.textContent = title || "";
-  if (subEl) {
-    subEl.textContent = sub;
-    subEl.style.display = sub ? "block" : "none";
+  if (t) t.textContent = title || "";
+  if (s) {
+    s.textContent = sub;
+    s.style.display = sub ? "block" : "none";
   }
-  if (descEl) descEl.textContent = desc;
-  if (extraEl) extraEl.innerHTML = extraHtml;
+  if (d) d.textContent = desc;
+  if (ex) ex.innerHTML = extraHtml;
 
-  detailModal.classList.add("open");
-  detailModal.setAttribute("aria-hidden", "false");
+  refModal.classList.add("open");
+  refModal.setAttribute("aria-hidden", "false");
 }
 
-function closeDetailModal() {
-  if (!detailModal) return;
-  detailModal.classList.remove("open");
-  detailModal.setAttribute("aria-hidden", "true");
+function closeRefModal() {
+  if (!refModal) return;
+  refModal.classList.remove("open");
+  refModal.setAttribute("aria-hidden", "true");
 }
 
-function renderEducationSection(filter = "all") {
-  const grid = document.getElementById("edu-cards-grid");
-  if (!grid) return;
+function renderRefEducation(filter = "all") {
+  const wrap = document.getElementById("ref-edu-list");
+  if (!wrap) return;
+  const list = filter === "all"
+    ? PORTFOLIO_DATA.education
+    : PORTFOLIO_DATA.education.filter((x) => x.level === filter);
 
-  const items = filter === "all"
-    ? SITE_DATA.education
-    : SITE_DATA.education.filter((x) => x.level === filter);
-
-  grid.innerHTML = items
+  wrap.innerHTML = list
     .map(
       (item) => `
-      <article class="smooth-card">
-        <div class="card-img-box" data-edu-img="${esc(item.id)}" title="Klik untuk memperbesar">
+      <div class="ref-item-row">
+        <div class="ref-thumb" data-open-edu="${escHtml(item.id)}" title="Klik untuk detail">
           <img
-            src="${esc(item.image)}"
-            alt="${esc(item.title)}"
+            src="${escHtml(item.image)}"
+            alt="${escHtml(item.title)}"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <div class="img-slot-fallback">
-            <strong>${esc(item.title)}</strong>
-            <span>Taruh di <code>${esc(item.image)}</code></span>
+          <div class="ref-img-fallback"><span>${escHtml(item.level.toUpperCase())}</span></div>
+        </div>
+        <div style="min-width:0;">
+          <div class="ref-muted-sm" style="font-weight:700;color:#1677ff;">${escHtml(item.badge)}</div>
+          <div style="font-weight:800;font-size:0.98rem;">${escHtml(item.title)}</div>
+          <div class="ref-muted-sm" style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">${escHtml(item.address)}</div>
+          <div class="ref-row-btns">
+            <button type="button" class="ref-chip" data-open-edu="${escHtml(item.id)}">Detail</button>
+            <a class="ref-btn ref-btn-maps" style="padding:4px 10px;font-size:0.76rem;" href="${mapsSearch(item.address)}" target="_blank" rel="noopener noreferrer">📍 Google Maps</a>
           </div>
         </div>
-        <div class="card-content">
-          <span class="s-badge">${esc(item.badge)} • ${esc(item.period)}</span>
-          <h3 class="card-heading">${esc(item.title)}</h3>
-          <p class="card-copy">${esc(item.address)}</p>
-          <div class="btn-row">
-            <button type="button" class="s-btn" data-edu-detail="${esc(item.id)}">Detail &amp; Salin</button>
-            <a
-              class="s-btn s-btn-maps"
-              href="${mapsSearchUrl(item.address)}"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              📍 Google Maps
-            </a>
-          </div>
-        </div>
-      </article>
+      </div>
     `
     )
     .join("");
 
-  const openEdu = (id) => {
-    const target = SITE_DATA.education.find((d) => d.id === id);
-    if (!target) return;
-    openDetailModal({
-      badge: `${target.badge} • ${target.period}`,
-      image: target.image,
-      title: target.title,
-      sub: target.address,
-      desc: target.note,
-      extraHtml: `
-        <button type="button" class="s-btn" id="btn-copy-edu-addr">📋 Salin Alamat</button>
-        <a class="s-btn s-btn-maps" href="${mapsSearchUrl(target.address)}" target="_blank" rel="noopener noreferrer">📍 Buka di Google Maps</a>
-        <a class="s-btn" href="${mapsDirUrl(target.address)}" target="_blank" rel="noopener noreferrer">🧭 Petunjuk Arah</a>
-        <span id="edu-copy-status" style="font-size:0.84rem;color:#8df0a2;align-self:center;"></span>
-      `
+  wrap.querySelectorAll("[data-open-edu]").forEach((el) => {
+    el.addEventListener("click", () => {
+      const target = PORTFOLIO_DATA.education.find((d) => d.id === el.dataset.openEdu);
+      if (!target) return;
+      openRefModal({
+        badge: target.badge,
+        image: target.image,
+        title: target.title,
+        sub: target.address,
+        desc: target.note,
+        extraHtml: `
+          <a class="ref-btn ref-btn-maps" href="${mapsSearch(target.address)}" target="_blank" rel="noopener noreferrer">📍 Buka di Google Maps</a>
+          <a class="ref-btn ref-btn-outline" href="${mapsDir(target.address)}" target="_blank" rel="noopener noreferrer">🧭 Petunjuk Arah</a>
+        `
+      });
     });
+  });
+}
 
-    document.getElementById("btn-copy-edu-addr")?.addEventListener("click", async () => {
-      const st = document.getElementById("edu-copy-status");
-      try {
-        await navigator.clipboard.writeText(target.address);
-        if (st) st.textContent = "Alamat disalin!";
-      } catch {
-        if (st) st.textContent = "Gagal menyalin.";
+function renderRefHighlightsAndGallery() {
+  const hlWrap = document.getElementById("ref-highlights-list");
+  const galGrid = document.getElementById("ref-hobbies-grid");
+
+  if (hlWrap) {
+    hlWrap.innerHTML = PORTFOLIO_DATA.highlights
+      .map(
+        (h) => `
+        <div class="ref-item-row" style="cursor:pointer;" data-open-hl="${escHtml(h.id)}">
+          <div class="ref-thumb">
+            <img
+              src="${escHtml(h.image)}"
+              alt="${escHtml(h.title)}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="ref-img-fallback"><span>ASSET</span></div>
+          </div>
+          <div>
+            <div class="ref-muted-sm" style="font-weight:700;color:#111827;">${escHtml(h.tag)}</div>
+            <div style="font-weight:800;font-size:0.98rem;">${escHtml(h.title)}</div>
+            <div class="ref-muted-sm">${escHtml(h.note)}</div>
+          </div>
+        </div>
+      `
+      )
+      .join("");
+  }
+
+  if (galGrid) {
+    galGrid.innerHTML = PORTFOLIO_DATA.highlights
+      .map(
+        (h) => `
+        <article class="ref-gallery-card">
+          <div class="ref-gallery-media" data-open-hl="${escHtml(h.id)}">
+            <img
+              src="${escHtml(h.image)}"
+              alt="${escHtml(h.title)}"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+            />
+            <div class="ref-img-fallback">
+              <strong>${escHtml(h.title)}</strong>
+              <span>Taruh foto di <code>${escHtml(h.image)}</code></span>
+            </div>
+          </div>
+          <div class="ref-gallery-body">
+            <span class="ref-pill-tag">${escHtml(h.tag)}</span>
+            <h3 class="ref-h3">${escHtml(h.title)}</h3>
+            <p class="ref-text" style="flex:1;">${escHtml(h.note)}</p>
+            <div class="ref-row-btns">
+              <button type="button" class="ref-btn ref-btn-outline" data-open-hl="${escHtml(h.id)}">Lihat Gambar</button>
+            </div>
+          </div>
+        </article>
+      `
+      )
+      .join("");
+  }
+
+  document.querySelectorAll("[data-open-hl]").forEach((el) => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const found = PORTFOLIO_DATA.highlights.find((x) => x.id === el.dataset.openHl);
+      if (found) {
+        openRefModal({
+          badge: found.tag,
+          image: found.image,
+          title: found.title,
+          desc: found.note
+        });
       }
     });
-  };
-
-  grid.querySelectorAll("[data-edu-detail]").forEach((btn) => {
-    btn.addEventListener("click", () => openEdu(btn.dataset.eduDetail));
-  });
-  grid.querySelectorAll("[data-edu-img]").forEach((box) => {
-    box.addEventListener("click", () => openEdu(box.dataset.eduImg));
   });
 }
 
-function renderHobbiesAndFoodSection() {
-  const grid = document.getElementById("hobby-food-grid");
-  if (!grid) return;
-
-  grid.innerHTML = SITE_DATA.hobbiesAndFood
-    .map(
-      (item) => `
-      <article class="smooth-card">
-        <div class="card-img-box" data-hf-img="${esc(item.id)}" title="Klik untuk memperbesar gambar">
-          <img
-            src="${esc(item.image)}"
-            alt="${esc(item.title)}"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="img-slot-fallback">
-            <strong>${esc(item.title)}</strong>
-            <span>Taruh di <code>${esc(item.image)}</code></span>
-          </div>
-        </div>
-        <div class="card-content">
-          <span class="s-badge">${esc(item.badge)}</span>
-          <h3 class="card-heading">${esc(item.title)}</h3>
-          <p class="card-copy">${esc(item.note)}</p>
-          <div class="btn-row">
-            <button type="button" class="s-btn" data-hf-open="${esc(item.id)}">Lihat Gambar</button>
-          </div>
-        </div>
-      </article>
-    `
-    )
-    .join("");
-
-  const openHf = (id) => {
-    const found = SITE_DATA.hobbiesAndFood.find((x) => x.id === id);
-    if (!found) return;
-    openDetailModal({
-      badge: found.badge,
-      image: found.image,
-      title: found.title,
-      desc: found.note
-    });
-  };
-
-  grid.querySelectorAll("[data-hf-open]").forEach((btn) => {
-    btn.addEventListener("click", () => openHf(btn.dataset.hfOpen));
-  });
-  grid.querySelectorAll("[data-hf-img]").forEach((box) => {
-    box.addEventListener("click", () => openHf(box.dataset.hfImg));
-  });
-}
-
-// ==========================================
-// FITUR TAMBAHAN: IDEAL TB/BB, BPM & KUESIONER
-// ==========================================
-function setupExtraFeatures() {
-  // Tab switch
-  document.querySelectorAll(".feature-tab[data-tab]").forEach((tab) => {
-    tab.addEventListener("click", () => {
-      const target = tab.dataset.tab;
-      if (!target) return;
-      document.querySelectorAll(".feature-tab[data-tab]").forEach((t) => t.classList.remove("active"));
-      document.querySelectorAll(".feature-panel").forEach((p) => p.classList.remove("active"));
-      tab.classList.add("active");
-      document.getElementById(`panel-${target}`)?.classList.add("active");
+function initRefTools() {
+  // Folder tabs
+  document.querySelectorAll(".ref-folder-btn[data-pf-tab]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const t = btn.dataset.pfTab;
+      document.querySelectorAll(".ref-folder-btn").forEach((b) => b.classList.remove("active"));
+      document.querySelectorAll(".ref-pf-panel").forEach((p) => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(`pf-panel-${t}`)?.classList.add("active");
     });
   });
 
-  // 1. Cek Ideal TB & BB
-  const hInput = document.getElementById("input-height");
-  const wInput = document.getElementById("input-weight");
-  const gSelect = document.getElementById("input-gender");
+  // BMI
+  const hEl = document.getElementById("ref-bmi-h");
+  const wEl = document.getElementById("ref-bmi-w");
+  const bmiOut = document.getElementById("ref-bmi-out");
 
-  function updateBmi() {
-    const h = Math.max(100, Math.min(240, Number(hInput?.value) || 170));
-    const w = Math.max(25, Math.min(250, Number(wInput?.value) || 62));
-    const gender = gSelect?.value === "female" ? "female" : "male";
-
+  function calcRefBmi() {
+    const h = Math.max(100, Math.min(240, Number(hEl?.value) || 170));
+    const w = Math.max(25, Math.min(250, Number(wEl?.value) || 62));
     const m = h / 100;
-    const bmi = w / (m * m);
-    const broca = gender === "male" ? (h - 100) * 0.9 : (h - 100) * 0.85;
-    const minW = (18.5 * m * m).toFixed(1);
-    const maxW = (24.9 * m * m).toFixed(1);
-
-    let cat = "Normal / Ideal";
-    if (bmi < 18.5) cat = "Kurang Berat Badan";
-    else if (bmi >= 25 && bmi < 30) cat = "Berat Berlebih";
-    else if (bmi >= 30) cat = "Obesitas";
-
-    const pct = Math.max(6, Math.min(100, ((bmi - 14) / (36 - 14)) * 100));
-
-    const stEl = document.getElementById("bmi-status-label");
-    const valEl = document.getElementById("bmi-value-label");
-    const barEl = document.getElementById("bmi-bar-fill");
-    const noteEl = document.getElementById("bmi-note-label");
-
-    if (stEl) stEl.textContent = `${cat} • TB ${h} cm • BB ${w} kg`;
-    if (valEl) valEl.textContent = bmi.toFixed(1);
-    if (barEl) barEl.style.width = `${pct}%`;
-    if (noteEl) {
-      noteEl.textContent = `Perkiraan berat ideal (Broca): ±${broca.toFixed(1)} kg • Rentang berat sehat umum: ${minW} – ${maxW} kg.`;
+    const bmi = (w / (m * m)).toFixed(1);
+    const ideal = ((h - 100) * 0.9).toFixed(1);
+    let status = "Normal / Ideal";
+    if (Number(bmi) < 18.5) status = "Kurang Berat";
+    else if (Number(bmi) >= 25) status = "Berat Berlebih";
+    if (bmiOut) {
+      bmiOut.innerHTML = `<strong>BMI: ${bmi} (${status})</strong><br/>Perkiraan berat badan ideal (Broca): ±${ideal} kg.`;
     }
   }
+  hEl?.addEventListener("input", calcRefBmi);
+  wEl?.addEventListener("input", calcRefBmi);
+  calcRefBmi();
 
-  document.getElementById("btn-hitung-bmi")?.addEventListener("click", updateBmi);
-  hInput?.addEventListener("input", updateBmi);
-  wInput?.addEventListener("input", updateBmi);
-  gSelect?.addEventListener("change", updateBmi);
-  updateBmi();
+  // BPM
+  const ageEl = document.getElementById("ref-bpm-age");
+  const actEl = document.getElementById("ref-bpm-act");
+  const bpmOut = document.getElementById("ref-bpm-out");
+  let taps = [];
 
-  // 2. Detak Jantung (BPM)
-  const ageInput = document.getElementById("input-age");
-  const actSelect = document.getElementById("input-activity");
-  let pulseTimes = [];
-
-  function updateBpmZone() {
-    const age = Math.max(10, Math.min(100, Number(ageInput?.value) || 19));
+  function calcRefBpm() {
+    const age = Math.max(10, Math.min(100, Number(ageEl?.value) || 19));
     const maxHr = 220 - age;
-    const act = actSelect?.value || "rest";
+    const act = actEl?.value || "rest";
+    let zoneText = "Istirahat: 60 – 100 BPM";
+    if (act === "light") zoneText = `Ringan: ${Math.round(maxHr * 0.5)} – ${Math.round(maxHr * 0.6)} BPM`;
+    else if (act === "moderate") zoneText = `Sedang: ${Math.round(maxHr * 0.6)} – ${Math.round(maxHr * 0.7)} BPM`;
+    else if (act === "vigorous") zoneText = `Intens: ${Math.round(maxHr * 0.7)} – ${Math.round(maxHr * 0.85)} BPM`;
 
-    let label = "Istirahat (Resting)";
-    let low = 60;
-    let high = 100;
-    let info = "Detak jantung istirahat dewasa umumnya 60–100 BPM.";
-
-    if (act === "light") {
-      label = "Aktivitas Ringan (50%–60% HRmax)";
-      low = Math.round(maxHr * 0.5);
-      high = Math.round(maxHr * 0.6);
-      info = "Cocok untuk gerak santai atau jalan kaki.";
-    } else if (act === "moderate") {
-      label = "Olahraga Sedang (60%–70% HRmax)";
-      low = Math.round(maxHr * 0.6);
-      high = Math.round(maxHr * 0.7);
-      info = "Zona nyaman untuk menjaga kebugaran kardio.";
-    } else if (act === "vigorous") {
-      label = "Latihan Intens (70%–85% HRmax)";
-      low = Math.round(maxHr * 0.7);
-      high = Math.round(maxHr * 0.85);
-      info = "Latihan berat; perhatikan pemanasan & hidrasi.";
+    let tapText = `Ketukan: ${taps.length}x (ketuk 2x+ untuk hitung BPM)`;
+    if (taps.length >= 2) {
+      const diffs = [];
+      for (let i = 1; i < taps.length; i++) diffs.push(taps[i] - taps[i - 1]);
+      const avg = diffs.reduce((a, b) => a + b, 0) / diffs.length;
+      const bpm = Math.round(60000 / Math.max(250, avg));
+      tapText = `Ketukan: ${taps.length}x • Rata-rata: <strong>${bpm} BPM</strong>`;
     }
-
-    const headEl = document.getElementById("bpm-headline");
-    const subEl = document.getElementById("bpm-subtext");
-    if (headEl) headEl.textContent = `${label}: ${low} – ${high} BPM (Est. Maks: ${maxHr} BPM)`;
-    if (subEl) subEl.textContent = info;
+    if (bpmOut) bpmOut.innerHTML = `<strong>${zoneText}</strong> (Est. Maks: ${maxHr} BPM)<br/>${tapText}`;
   }
 
-  function updateTapPulseLabel() {
-    const outEl = document.getElementById("bpm-tap-info");
-    if (!outEl) return;
-    if (pulseTimes.length < 2) {
-      outEl.textContent = `Ketukan manual: ${pulseTimes.length}x • Rata-rata: - BPM (ketuk minimal 2x)`;
-      return;
-    }
-    const gaps = [];
-    for (let i = 1; i < pulseTimes.length; i++) gaps.push(pulseTimes[i] - pulseTimes[i - 1]);
-    const avgMs = gaps.reduce((a, b) => a + b, 0) / gaps.length;
-    const bpm = Math.round(60000 / Math.max(250, avgMs));
-    outEl.textContent = `Ketukan manual: ${pulseTimes.length}x • Estimasi denyut: ${bpm} BPM`;
-  }
-
-  document.getElementById("btn-hitung-bpm")?.addEventListener("click", updateBpmZone);
-  ageInput?.addEventListener("input", updateBpmZone);
-  actSelect?.addEventListener("change", updateBpmZone);
-
-  document.getElementById("btn-tap-pulse")?.addEventListener("click", () => {
+  ageEl?.addEventListener("input", calcRefBpm);
+  actEl?.addEventListener("change", calcRefBpm);
+  document.getElementById("ref-tap-btn")?.addEventListener("click", () => {
     const now = performance.now();
-    if (pulseTimes.length && now - pulseTimes[pulseTimes.length - 1] > 3500) pulseTimes = [];
-    pulseTimes.push(now);
-    if (pulseTimes.length > 12) pulseTimes.shift();
-    updateTapPulseLabel();
+    if (taps.length && now - taps[taps.length - 1] > 3500) taps = [];
+    taps.push(now);
+    if (taps.length > 12) taps.shift();
+    calcRefBpm();
   });
-
-  document.getElementById("btn-reset-pulse")?.addEventListener("click", () => {
-    pulseTimes = [];
-    updateTapPulseLabel();
+  document.getElementById("ref-tap-reset")?.addEventListener("click", () => {
+    taps = [];
+    calcRefBpm();
   });
+  calcRefBpm();
 
-  updateBpmZone();
-  updateTapPulseLabel();
-
-  // 3. Kuesioner Umum
-  const qWrap = document.getElementById("quiz-questions-wrap");
-  const selectedAns = {};
-
+  // Quiz
+  const qWrap = document.getElementById("ref-quiz-list");
+  const picked = {};
   if (qWrap) {
-    qWrap.innerHTML = SITE_DATA.questions
+    qWrap.innerHTML = PORTFOLIO_DATA.quiz
       .map(
         (item) => `
-        <div class="quiz-item-box">
-          <div style="font-weight:700;color:#fff;font-size:0.92rem;">${esc(item.q)}</div>
-          <div class="quiz-opts-grid">
+        <div class="ref-quiz-q">
+          <div style="font-weight:700;font-size:0.9rem;">${escHtml(item.q)}</div>
+          <div class="ref-quiz-opts">
             ${item.opts
               .map(
-                (opt, idx) => `
-              <button type="button" class="quiz-choice" data-qid="${esc(item.id)}" data-idx="${idx}">
-                ${esc(opt.label)}
-              </button>
+                (o, i) => `
+              <button type="button" class="ref-opt" data-qid="${escHtml(item.id)}" data-idx="${i}">${escHtml(o.label)}</button>
             `
               )
               .join("")}
@@ -1404,148 +1162,187 @@ function setupExtraFeatures() {
       )
       .join("");
 
-    qWrap.querySelectorAll(".quiz-choice").forEach((btn) => {
+    qWrap.querySelectorAll(".ref-opt").forEach((btn) => {
       btn.addEventListener("click", () => {
         const qid = btn.dataset.qid;
         const idx = Number(btn.dataset.idx);
-        const qObj = SITE_DATA.questions.find((x) => x.id === qid);
+        const qObj = PORTFOLIO_DATA.quiz.find((x) => x.id === qid);
         if (!qObj || !qObj.opts[idx]) return;
-        selectedAns[qid] = qObj.opts[idx];
-        qWrap.querySelectorAll(`.quiz-choice[data-qid="${qid}"]`).forEach((b) => b.classList.remove("picked"));
-        btn.classList.add("picked");
+        picked[qid] = qObj.opts[idx];
+        qWrap.querySelectorAll(`.ref-opt[data-qid="${qid}"]`).forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
       });
     });
   }
 
-  document.getElementById("btn-cek-quiz")?.addEventListener("click", () => {
-    const list = Object.values(selectedAns);
-    const outBox = document.getElementById("quiz-output-card");
-    const outTitle = document.getElementById("quiz-output-title");
-    const outDesc = document.getElementById("quiz-output-desc");
-    if (!outBox || !outTitle || !outDesc) return;
-
-    if (list.length < SITE_DATA.questions.length) {
-      outBox.style.display = "block";
-      outTitle.textContent = "Lengkapi Semua Pertanyaan Dulu";
-      outDesc.textContent = `Baru ${list.length} dari ${SITE_DATA.questions.length} pertanyaan terjawab.`;
+  document.getElementById("ref-quiz-submit")?.addEventListener("click", () => {
+    const list = Object.values(picked);
+    const out = document.getElementById("ref-quiz-out");
+    if (!out) return;
+    out.style.display = "block";
+    if (list.length < PORTFOLIO_DATA.quiz.length) {
+      out.innerHTML = `Jawab semua pertanyaan dulu (${list.length}/${PORTFOLIO_DATA.quiz.length}).`;
       return;
     }
-
-    const total = list.reduce((a, b) => a + b.pts, 0);
-    const max = SITE_DATA.questions.length * 30;
+    const pts = list.reduce((a, b) => a + b.pts, 0);
     const tags = list.map((x) => x.tag).join(" • ");
-    outBox.style.display = "block";
-    outTitle.textContent = `Hasil Kuesioner: ${total}/${max} Poin`;
-    outDesc.textContent = `Ringkasan jawabanmu: ${tags}`;
+    out.innerHTML = `<strong>Skor: ${pts}/${PORTFOLIO_DATA.quiz.length * 30} Poin</strong><br/>Profil: ${escHtml(tags)}`;
   });
 
-  document.getElementById("btn-reset-quiz")?.addEventListener("click", () => {
-    Object.keys(selectedAns).forEach((k) => delete selectedAns[k]);
-    qWrap?.querySelectorAll(".quiz-choice").forEach((b) => b.classList.remove("picked"));
-    const outBox = document.getElementById("quiz-output-card");
-    if (outBox) outBox.style.display = "none";
+  document.getElementById("ref-quiz-reset")?.addEventListener("click", () => {
+    Object.keys(picked).forEach((k) => delete picked[k]);
+    qWrap?.querySelectorAll(".ref-opt").forEach((b) => b.classList.remove("active"));
+    const out = document.getElementById("ref-quiz-out");
+    if (out) out.style.display = "none";
   });
-}
 
-// ==========================================
-// SCROLL REVEAL & INTERAKSI GLOBAL
-// ==========================================
-function setupSmoothReveal() {
-  const els = Array.from(document.querySelectorAll(".smooth-reveal"));
-  if (!("IntersectionObserver" in window)) {
-    els.forEach((el) => el.classList.add("visible"));
-    return;
+  // Form pesan & komentar
+  document.getElementById("ref-msg-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const st = document.getElementById("msg-status");
+    if (st) st.textContent = "Pesan tercatat! Terima kasih sudah menghubungi.";
+    e.target.reset();
+  });
+
+  const comments = [...PORTFOLIO_DATA.initialComments];
+  const cList = document.getElementById("ref-comment-list");
+  const cCount = document.getElementById("ref-comment-count");
+
+  function drawComments() {
+    if (cCount) cCount.textContent = String(comments.length);
+    if (!cList) return;
+    cList.innerHTML = comments
+      .map((c) => {
+        const init = (c.name || "?").trim().charAt(0).toUpperCase();
+        const avatarHtml = c.photoUrl
+          ? `<img class="ref-comment-avatar" src="${escHtml(c.photoUrl)}" alt="${escHtml(c.name)}" />`
+          : `<span class="ref-comment-avatar">${escHtml(init)}</span>`;
+        return `
+          <div class="ref-comment-item">
+            ${avatarHtml}
+            <div style="min-width:0;flex:1;">
+              <div style="display:flex;justify-content:space-between;gap:8px;font-size:0.84rem;">
+                <strong>${escHtml(c.name)}</strong>
+                <span class="ref-muted-sm">${escHtml(c.date)}</span>
+              </div>
+              <p class="ref-text" style="margin-top:3px;">${escHtml(c.text)}</p>
+            </div>
+          </div>
+        `;
+      })
+      .join("");
   }
-  const io = new IntersectionObserver(
-    (entries) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add("visible");
-          io.unobserve(entry.target);
-        }
+
+  document.getElementById("ref-comment-form")?.addEventListener("submit", (e) => {
+    e.preventDefault();
+    const nameInput = document.getElementById("cmt-name");
+    const bodyInput = document.getElementById("cmt-body");
+    const fileInput = document.getElementById("cmt-photo");
+    const nameVal = (nameInput?.value || "").trim();
+    const bodyVal = (bodyInput?.value || "").trim();
+    if (!nameVal || !bodyVal) return;
+
+    const addItem = (photoUrl = "") => {
+      comments.unshift({
+        name: nameVal,
+        date: "Baru saja",
+        text: bodyVal,
+        photoUrl
       });
-    },
-    { threshold: 0.06 }
-  );
-  els.forEach((el) => {
-    io.observe(el);
-    if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
-      el.classList.add("visible");
+      drawComments();
+      e.target.reset();
+    };
+
+    const file = fileInput?.files?.[0];
+    if (file) {
+      const reader = new FileReader();
+      reader.onload = () => addItem(String(reader.result || ""));
+      reader.readAsDataURL(file);
+    } else {
+      addItem("");
     }
   });
+
+  drawComments();
 }
 
-(function initSite() {
-  injectSmoothCraftStyles();
-  renderEducationSection("all");
-  renderHobbiesAndFoodSection();
-  setupExtraFeatures();
-  setupSmoothReveal();
+function initRefScrollAndNav() {
+  const reveals = Array.from(document.querySelectorAll(".ref-reveal"));
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (en.isIntersecting) {
+            en.target.classList.add("shown");
+            io.unobserve(en.target);
+          }
+        });
+      },
+      { threshold: 0.06 }
+    );
+    reveals.forEach((el) => {
+      io.observe(el);
+      if (el.getBoundingClientRect().top < window.innerHeight * 0.96) el.classList.add("shown");
+    });
+  } else {
+    reveals.forEach((el) => el.classList.add("shown"));
+  }
 
-  // Animasi buka halaman halus
-  requestAnimationFrame(() => {
-    setTimeout(() => {
-      document.body.classList.add("site-ready");
-      playMcSound("open");
-    }, 180);
+  const navLinks = Array.from(document.querySelectorAll(".ref-nav-link[data-nav]"));
+  const mascot = document.getElementById("ref-mascot");
+
+  window.addEventListener(
+    "scroll",
+    () => {
+      let current = "home";
+      ["home", "about", "portfolio", "contact"].forEach((id) => {
+        const sec = document.getElementById(id);
+        if (!sec) return;
+        const top = sec.getBoundingClientRect().top;
+        if (top <= 180) current = id;
+      });
+
+      navLinks.forEach((a) => {
+        a.classList.toggle("active", a.dataset.nav === current);
+      });
+      if (mascot) {
+        const labels = { home: "••", about: "^ ^", portfolio: "◈ ◈", contact: "✉" };
+        mascot.textContent = labels[current] || "••";
+      }
+    },
+    { passive: true }
+  );
+}
+
+(function startReferencePortfolio() {
+  injectReferenceStyles();
+  renderRefEducation("all");
+  renderRefHighlightsAndGallery();
+  initRefTools();
+  initRefScrollAndNav();
+
+  document.querySelectorAll("[data-edu-filter]").forEach((chip) => {
+    chip.addEventListener("click", () => {
+      document.querySelectorAll("[data-edu-filter]").forEach((c) => c.classList.remove("active"));
+      chip.classList.add("active");
+      renderRefEducation(chip.dataset.eduFilter || "all");
+    });
   });
 
-  // Tombol SFX & Roblox Drop
-  const sfxBtn = document.getElementById("btn-mc-sfx");
-  sfxBtn?.addEventListener("click", () => {
-    sfxEnabled = !sfxEnabled;
-    sfxBtn.textContent = sfxEnabled ? "🔊 SFX: ON" : "🔇 SFX: OFF";
-    if (sfxEnabled) playMcSound("drop");
-  });
-
-  const runBurst = () => {
-    playMcSound("drop");
-    triggerRobloxFall(18);
-  };
-  document.getElementById("btn-rbx-burst")?.addEventListener("click", runBurst);
-  document.getElementById("btn-drop-coins")?.addEventListener("click", runBurst);
-
-  // Suara klik halus di elemen interaktif
-  document.addEventListener("click", (e) => {
-    const el = e.target.closest("button, a, .mini-tile, .card-img-box, .avatar-ring-wrap");
-    if (el && el.id !== "btn-rbx-burst" && el.id !== "btn-drop-coins" && el.id !== "btn-mc-sfx") {
-      playMcSound("tap");
-    }
-  });
-
-  // Foto profil preview
   const openAvatar = () => {
-    openDetailModal({
-      badge: "FOTO PROFIL • ALFREDO",
-      image: SITE_DATA.profile.avatar,
-      title: SITE_DATA.profile.name,
-      sub: SITE_DATA.profile.role,
-      desc: `Taruh foto profilmu di ${SITE_DATA.profile.avatar} agar muncul di sini.`
+    openRefModal({
+      badge: "FOTO PROFIL",
+      image: PORTFOLIO_DATA.profile.avatar,
+      title: PORTFOLIO_DATA.profile.name,
+      sub: PORTFOLIO_DATA.profile.role,
+      desc: `Taruh foto profilmu di ${PORTFOLIO_DATA.profile.avatar} agar tampil di sini.`
     });
   };
-  document.getElementById("avatar-card-btn")?.addEventListener("click", openAvatar);
-  document.getElementById("btn-open-avatar")?.addEventListener("click", openAvatar);
+  document.getElementById("ref-avatar-trigger")?.addEventListener("click", openAvatar);
+  document.getElementById("ref-btn-avatar-view")?.addEventListener("click", openAvatar);
 
-  // Scroll halus dari tile profil
-  document.querySelectorAll("[data-scroll-target]").forEach((tile) => {
-    tile.addEventListener("click", () => {
-      const target = document.querySelector(tile.dataset.scrollTarget);
-      target?.scrollIntoView({ behavior: "smooth", block: "start" });
-    });
-  });
-
-  // Filter pendidikan
-  document.querySelectorAll("[data-edu-filter]").forEach((pill) => {
-    pill.addEventListener("click", () => {
-      document.querySelectorAll("[data-edu-filter]").forEach((p) => p.classList.remove("active"));
-      pill.classList.add("active");
-      renderEducationSection(pill.dataset.eduFilter || "all");
-    });
-  });
-
-  // Tutup modal
-  document.getElementById("btn-close-modal")?.addEventListener("click", closeDetailModal);
-  detailModal?.addEventListener("click", (e) => {
-    if (e.target === detailModal) closeDetailModal();
+  document.getElementById("ref-modal-close")?.addEventListener("click", closeRefModal);
+  refModal?.addEventListener("click", (e) => {
+    if (e.target === refModal) closeRefModal();
   });
 })();

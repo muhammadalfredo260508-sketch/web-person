@@ -3,256 +3,266 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Alfredo • Smooth Craft &amp; Roblox Site</title>
+  <title>Muhammad Alfredo • Portfolio</title>
 </head>
 <body>
-  <!-- Layer Jatuh Elemen Roblox -->
-  <div id="roblox-drop-layer" aria-hidden="true"></div>
-
-  <!-- Animasi Pembuka (Smooth Gate Open) -->
-  <div class="smooth-open-backdrop" id="smooth-open-backdrop" aria-hidden="true">
-    <div class="smooth-open-card">
-      <div class="smooth-open-cube"></div>
-      <div class="smooth-open-label">ALFREDO • LOADING WORLD...</div>
-    </div>
-  </div>
-
-  <!-- Navigasi Atas -->
-  <header class="smooth-header">
-    <div class="smooth-container smooth-header-row">
-      <a href="#sec-profil" class="smooth-brand">
-        <span class="smooth-brand-icon" aria-hidden="true"></span>
-        <span>ALFREDO.SITE</span>
-      </a>
-
-      <nav class="smooth-nav" aria-label="Navigasi Halaman">
-        <a href="#sec-profil">Profil</a>
-        <a href="#sec-pendidikan">Pendidikan</a>
-        <a href="#sec-hobi-favorit">Hobi &amp; Favorit</a>
-        <a href="#sec-fitur-lain">Kesehatan &amp; Kuesioner</a>
-      </nav>
-
-      <div class="smooth-top-actions">
-        <button type="button" id="btn-rbx-burst" class="s-btn s-btn-rbx">💎 Roblox Drop</button>
-        <button type="button" id="btn-mc-sfx" class="s-btn s-btn-accent">🔊 SFX: ON</button>
-      </div>
-    </div>
+  <!-- Floating Pill Navbar ala Referensi Video -->
+  <header class="ref-nav-wrap">
+    <div class="ref-mascot-pill" id="ref-mascot" title="Alfredo Bot">••</div>
+    <nav class="ref-pill-nav" aria-label="Navigasi Utama">
+      <a href="#home" class="ref-nav-link active" data-nav="home">Home</a>
+      <a href="#about" class="ref-nav-link" data-nav="about">About</a>
+      <a href="#portfolio" class="ref-nav-link" data-nav="portfolio">Portfolio</a>
+      <a href="#contact" class="ref-nav-link" data-nav="contact">Contact</a>
+    </nav>
   </header>
 
-  <main class="smooth-container">
-    <!-- 1. FOTO PROFIL (PALING ATAS) -->
-    <section id="sec-profil" class="smooth-section smooth-reveal">
-      <div class="hero-glass-box">
-        <div class="hero-profile-layout">
-          <div class="avatar-ring-wrap" id="avatar-card-btn" title="Klik untuk memperbesar foto profil">
-            <img
-              id="profile-avatar-img"
-              src="assets/profile-alfredo.jpg"
-              alt="Foto Profil Muhammad Alfredo"
-              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-            />
-            <div class="img-slot-fallback">
-              <strong>Foto Profil</strong>
-              <span>Taruh di <code>assets/profile-alfredo.jpg</code></span>
+  <!-- 1. HERO FULL-BLEED -->
+  <section id="home" class="ref-hero">
+    <div class="ref-hero-overlay"></div>
+    <div class="ref-hero-content">
+      <span class="ref-hero-kicker">PERSONAL PORTFOLIO • MUHAMMAD ALFREDO</span>
+      <h1 class="ref-hero-title">WELCOME TO MY PORTFOLIO</h1>
+      <p class="ref-hero-sub">
+        Mahasiswa S1 Informatika • Kreator Web &amp; Visual — Ngabers &amp; Modif Motor, Menggambar, dan Nasi Goreng.
+      </p>
+      <div class="ref-hero-actions">
+        <a href="#about" class="ref-btn ref-btn-solid">Explore About &amp; Education</a>
+        <a href="#portfolio" class="ref-btn ref-btn-ghost">Lihat Hobi &amp; Karya</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. ABOUT + FOTO PROFIL + PENDIDIKAN (DI ATAS KUESIONER/FITUR LAIN) -->
+  <main class="ref-light-stage">
+    <section id="about" class="ref-section ref-container ref-reveal">
+      <div class="ref-center-head">
+        <h2 class="ref-h2">About Me</h2>
+        <p class="ref-lead">
+          Halo, saya <strong>Muhammad Alfredo</strong> — mahasiswa S1 Informatika yang fokus membangun web interaktif dengan UI yang rapi, hidup, dan fungsional.
+        </p>
+      </div>
+
+      <!-- Kartu Profil Utama -->
+      <div class="ref-profile-banner">
+        <div class="ref-avatar-box" id="ref-avatar-trigger" title="Klik untuk memperbesar foto profil">
+          <img
+            src="assets/profile-alfredo.jpg"
+            alt="Foto Profil Muhammad Alfredo"
+            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+          />
+          <div class="ref-img-fallback">
+            <strong>Foto Profil</strong>
+            <span>Taruh di <code>assets/profile-alfredo.jpg</code></span>
+          </div>
+        </div>
+
+        <div class="ref-profile-meta">
+          <span class="ref-pill-tag">MUHAMMAD ALFREDO</span>
+          <h3 class="ref-h3">Mahasiswa S1 Informatika • Web &amp; Visual</h3>
+          <p class="ref-text">
+            Menyukai dunia <strong>ngabers &amp; modifikasi motor</strong>, <strong>menggambar</strong>, serta makanan favorit <strong>nasi goreng</strong>.
+          </p>
+          <div class="ref-row-btns">
+            <button type="button" id="ref-btn-avatar-view" class="ref-btn ref-btn-dark">🖼️ Lihat Foto Profil</button>
+            <a href="#contact" class="ref-btn ref-btn-outline">Hubungi Saya</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2 Kolom: Education (dengan Google Maps) & Highlights / Hobi Favorit -->
+      <div class="ref-two-col">
+        <div class="ref-card-panel">
+          <div class="ref-panel-top">
+            <h3 class="ref-h3">Education</h3>
+            <div class="ref-mini-filters">
+              <button type="button" class="ref-chip active" data-edu-filter="all">Semua</button>
+              <button type="button" class="ref-chip" data-edu-filter="kuliah">Kuliah</button>
+              <button type="button" class="ref-chip" data-edu-filter="sma">SMA</button>
+              <button type="button" class="ref-chip" data-edu-filter="smp">SMP</button>
+              <button type="button" class="ref-chip" data-edu-filter="sd">SD</button>
             </div>
           </div>
+          <div id="ref-edu-list" class="ref-timeline-list"></div>
+        </div>
 
-          <div class="hero-profile-info">
-            <span class="hero-chip">✨ Smooth Craft &amp; Roblox Vibe</span>
-            <h1 id="profile-name-heading" class="hero-title">Muhammad Alfredo</h1>
-            <p id="profile-role-text" class="hero-subtitle">
-              Mahasiswa S1 Informatika • Kreator Web &amp; Visual — Menyukai suasana ngabers/modif motor, menggambar, dan nasi goreng.
-            </p>
-            <div class="hero-btn-group">
-              <button type="button" id="btn-open-avatar" class="s-btn">🖼️ Lihat Foto Profil</button>
-              <button type="button" id="btn-drop-coins" class="s-btn s-btn-rbx">🪙 Jatuhkan Robux</button>
+        <div class="ref-card-panel">
+          <div class="ref-panel-top">
+            <h3 class="ref-h3">Highlights &amp; Kesukaan</h3>
+            <span class="ref-muted-sm">Klik untuk lihat detail</span>
+          </div>
+          <div id="ref-highlights-list" class="ref-timeline-list"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PORTFOLIO (FOLDER / TAB INTERAKTIF: HOBI & FAVORIT, KESEHATAN, KUESIONER) -->
+    <section id="portfolio" class="ref-section ref-container ref-reveal">
+      <div class="ref-center-head">
+        <h2 class="ref-h2">Portfolio</h2>
+        <p class="ref-lead">Pilih folder/tab di bawah untuk melihat galeri hobi &amp; makanan favorit atau fitur interaktif.</p>
+      </div>
+
+      <div class="ref-folder-tabs" role="tablist">
+        <button type="button" class="ref-folder-btn active" data-pf-tab="hobbies">
+          <span>📁</span>
+          <span>Hobi &amp; Favorit</span>
+          <small>3</small>
+        </button>
+        <button type="button" class="ref-folder-btn" data-pf-tab="health">
+          <span>⚖️</span>
+          <span>Cek TB/BB &amp; BPM</span>
+          <small>2</small>
+        </button>
+        <button type="button" class="ref-folder-btn" data-pf-tab="quiz">
+          <span>📝</span>
+          <span>Kuesioner Umum</span>
+          <small>4</small>
+        </button>
+      </div>
+
+      <!-- Tab 1: Galeri Hobi (Ngabers & Modif Motor + Menggambar) & Makanan Favorit (Nasi Goreng) -->
+      <div id="pf-panel-hobbies" class="ref-pf-panel active">
+        <div id="ref-hobbies-grid" class="ref-grid-3"></div>
+      </div>
+
+      <!-- Tab 2: Cek Ideal TB/BB & Detak Jantung BPM -->
+      <div id="pf-panel-health" class="ref-pf-panel">
+        <div class="ref-grid-2">
+          <div class="ref-card-panel">
+            <h3 class="ref-h3">Cek Ideal Tinggi &amp; Berat Badan</h3>
+            <p class="ref-text">Hitung BMI, berat ideal Broca, dan rentang sehat.</p>
+            <div class="ref-form-grid">
+              <div>
+                <label class="ref-label" for="ref-bmi-h">Tinggi Badan (cm)</label>
+                <input type="number" id="ref-bmi-h" class="ref-input" value="170" min="100" max="240" />
+              </div>
+              <div>
+                <label class="ref-label" for="ref-bmi-w">Berat Badan (kg)</label>
+                <input type="number" id="ref-bmi-w" class="ref-input" value="62" min="25" max="250" />
+              </div>
             </div>
+            <div id="ref-bmi-out" class="ref-out-box"></div>
+          </div>
+
+          <div class="ref-card-panel">
+            <h3 class="ref-h3">Detak Jantung (BPM) &amp; Tap Denyut</h3>
+            <p class="ref-text">Cek zona BPM dari usia atau ketuk tombol mengikuti denyut.</p>
+            <div class="ref-form-grid">
+              <div>
+                <label class="ref-label" for="ref-bpm-age">Usia (Tahun)</label>
+                <input type="number" id="ref-bpm-age" class="ref-input" value="19" min="10" max="100" />
+              </div>
+              <div>
+                <label class="ref-label" for="ref-bpm-act">Kondisi</label>
+                <select id="ref-bpm-act" class="ref-input">
+                  <option value="rest">Istirahat (60–100 BPM)</option>
+                  <option value="light">Ringan (50–60%)</option>
+                  <option value="moderate">Sedang (60–70%)</option>
+                  <option value="vigorous">Intens (70–85%)</option>
+                </select>
+              </div>
+            </div>
+            <div class="ref-row-btns" style="margin-bottom:10px;">
+              <button type="button" id="ref-tap-btn" class="ref-btn ref-btn-dark">👆 Ketuk Denyut</button>
+              <button type="button" id="ref-tap-reset" class="ref-btn ref-btn-outline">Reset</button>
+            </div>
+            <div id="ref-bpm-out" class="ref-out-box"></div>
           </div>
         </div>
+      </div>
 
-        <!-- Ringkasan Hobi & Makanan Favorit di dekat profil -->
-        <div class="mini-highlights">
-          <button type="button" class="mini-tile" data-scroll-target="#sec-hobi-favorit">
-            <span class="mini-tile-tag">🏍️ HOBI</span>
-            <strong class="mini-tile-title">Ngabers &amp; Modif Motor</strong>
-            <span class="mini-tile-sub">Detail rombakan &amp; gaya motor</span>
-          </button>
-          <button type="button" class="mini-tile" data-scroll-target="#sec-hobi-favorit">
-            <span class="mini-tile-tag">🎨 HOBI</span>
-            <strong class="mini-tile-title">Menggambar</strong>
-            <span class="mini-tile-sub">Sketsa &amp; ide visual</span>
-          </button>
-          <button type="button" class="mini-tile" data-scroll-target="#sec-hobi-favorit">
-            <span class="mini-tile-tag">🍛 FAVORIT</span>
-            <strong class="mini-tile-title">Nasi Goreng</strong>
-            <span class="mini-tile-sub">Makanan favorit andalan</span>
-          </button>
+      <!-- Tab 3: Kuesioner Pertanyaan Umum -->
+      <div id="pf-panel-quiz" class="ref-pf-panel">
+        <div class="ref-card-panel">
+          <h3 class="ref-h3">Kuesioner Pertanyaan Umum</h3>
+          <p class="ref-text">Jawab pertanyaan umum berikut lalu klik cek hasil.</p>
+          <div id="ref-quiz-list"></div>
+          <div class="ref-row-btns">
+            <button type="button" id="ref-quiz-submit" class="ref-btn ref-btn-dark">Lihat Hasil Kuesioner</button>
+            <button type="button" id="ref-quiz-reset" class="ref-btn ref-btn-outline">Reset</button>
+          </div>
+          <div id="ref-quiz-out" class="ref-out-box" style="display:none;"></div>
         </div>
       </div>
     </section>
 
-    <!-- 2. PENDIDIKAN (LANGSUNG SETELAH FOTO PROFIL) -->
-    <section id="sec-pendidikan" class="smooth-section smooth-reveal">
-      <div class="sec-head">
-        <div>
-          <h2 class="sec-title">Riwayat Pendidikan</h2>
-          <p class="sec-desc">Urutan pendidikan lengkap dengan foto, detail, dan tautan Google Maps.</p>
-        </div>
+    <!-- 4. CONTACT & KOMENTAR (ALA BAGIAN AKHIR VIDEO) -->
+    <section id="contact" class="ref-section ref-container ref-reveal">
+      <div class="ref-center-head">
+        <h2 class="ref-h2">Hubungi Saya</h2>
+        <p class="ref-lead">Ada yang bisa didiskusikan? Kirim pesan atau tinggalkan komentar di bawah.</p>
       </div>
 
-      <div class="filter-pills" role="tablist" aria-label="Filter Pendidikan">
-        <button type="button" class="filter-pill active" data-edu-filter="all">Semua</button>
-        <button type="button" class="filter-pill" data-edu-filter="kuliah">Kuliah</button>
-        <button type="button" class="filter-pill" data-edu-filter="sma">SMA</button>
-        <button type="button" class="filter-pill" data-edu-filter="smp">SMP</button>
-        <button type="button" class="filter-pill" data-edu-filter="sd">SD</button>
-      </div>
-
-      <div id="edu-cards-grid" class="cards-grid-3"></div>
-    </section>
-
-    <!-- 3. HOBI & MAKANAN FAVORIT (SETELAH PENDIDIKAN) -->
-    <section id="sec-hobi-favorit" class="smooth-section smooth-reveal">
-      <div class="sec-head">
-        <div>
-          <h2 class="sec-title">Hobi &amp; Makanan Favorit</h2>
-          <p class="sec-desc">Hobi ngabers/modif motor, menggambar, dan makanan favorit nasi goreng beserta slot fotonya.</p>
-        </div>
-      </div>
-
-      <div id="hobby-food-grid" class="cards-grid-3"></div>
-    </section>
-
-    <!-- 4. FITUR LAINNYA (CEK IDEAL TB/BB, DETAK JANTUNG BPM, & KUESIONER UMUM) -->
-    <section id="sec-fitur-lain" class="smooth-section smooth-reveal">
-      <div class="sec-head">
-        <div>
-          <h2 class="sec-title">Cek Kesehatan &amp; Kuesioner Umum</h2>
-          <p class="sec-desc">Fitur tambahan untuk cek ideal tinggi &amp; berat badan, detak jantung (BPM), dan kuesioner.</p>
-        </div>
-      </div>
-
-      <div class="feature-tabs" role="tablist" aria-label="Pilih Fitur">
-        <button type="button" class="feature-tab active" data-tab="bmi">⚖️ Cek Ideal TB &amp; BB</button>
-        <button type="button" class="feature-tab" data-tab="bpm">💓 Detak Jantung (BPM)</button>
-        <button type="button" class="feature-tab" data-tab="quiz">📝 Kuesioner Umum</button>
-      </div>
-
-      <!-- Tab 1: Cek Ideal TB & BB -->
-      <div id="panel-bmi" class="feature-panel active">
-        <h3 class="panel-heading">Cek Ideal Tinggi Badan &amp; Berat Badan</h3>
-        <p class="panel-sub">Hitung BMI, perkiraan berat ideal (Broca), dan rentang berat badan sehat.</p>
-
-        <div class="form-row-3">
-          <div class="input-group">
-            <label for="input-height">Tinggi Badan (cm)</label>
-            <input type="number" id="input-height" class="s-input" min="100" max="240" value="170" />
-          </div>
-          <div class="input-group">
-            <label for="input-weight">Berat Badan (kg)</label>
-            <input type="number" id="input-weight" class="s-input" min="25" max="250" value="62" />
-          </div>
-          <div class="input-group">
-            <label for="input-gender">Gender</label>
-            <select id="input-gender" class="s-select">
-              <option value="male">Laki-laki</option>
-              <option value="female">Perempuan</option>
-            </select>
-          </div>
-        </div>
-
-        <button type="button" id="btn-hitung-bmi" class="s-btn s-btn-accent">⚖️ Hitung Ideal</button>
-
-        <div class="output-card">
-          <div class="output-top">
+      <div class="ref-two-col">
+        <div class="ref-card-panel">
+          <h3 class="ref-h3">Kirim Pesan</h3>
+          <form id="ref-msg-form" class="ref-stack-form">
             <div>
-              <div class="output-kicker">HASIL PERHITUNGAN</div>
-              <div id="bmi-status-label" class="output-main">-</div>
+              <label class="ref-label" for="msg-name">Nama Anda</label>
+              <input type="text" id="msg-name" class="ref-input" placeholder="Masukkan nama kamu" required />
             </div>
-            <div style="text-align:right;">
-              <div class="output-kicker">SKOR BMI</div>
-              <div id="bmi-value-label" class="output-big">-</div>
+            <div>
+              <label class="ref-label" for="msg-email">Email Anda</label>
+              <input type="email" id="msg-email" class="ref-input" placeholder="nama@email.com" required />
             </div>
+            <div>
+              <label class="ref-label" for="msg-text">Pesan Anda</label>
+              <textarea id="msg-text" class="ref-input ref-textarea" placeholder="Tulis pesanmu di sini..." required></textarea>
+            </div>
+            <button type="submit" class="ref-btn ref-btn-dark">✉️ Kirim Pesan</button>
+            <div id="msg-status" class="ref-status-note"></div>
+          </form>
+        </div>
+
+        <div class="ref-card-panel">
+          <h3 class="ref-h3">Tulis Komentar</h3>
+          <form id="ref-comment-form" class="ref-stack-form">
+            <div>
+              <label class="ref-label" for="cmt-name">Nama</label>
+              <input type="text" id="cmt-name" class="ref-input" placeholder="Masukkan nama kamu" required />
+            </div>
+            <div>
+              <label class="ref-label" for="cmt-body">Komentar</label>
+              <textarea id="cmt-body" class="ref-input ref-textarea" placeholder="Tulis komentar kamu di sini..." required></textarea>
+            </div>
+            <div>
+              <label class="ref-label" for="cmt-photo">Foto Profil (opsional)</label>
+              <input type="file" id="cmt-photo" class="ref-input" accept="image/*" />
+            </div>
+            <button type="submit" class="ref-btn ref-btn-dark">💬 Kirim Komentar</button>
+          </form>
+
+          <div class="ref-comments-wrap">
+            <div class="ref-comments-head">
+              <strong>Komentar (<span id="ref-comment-count">0</span>)</strong>
+            </div>
+            <div id="ref-comment-list" class="ref-comment-list"></div>
           </div>
-          <div class="smooth-bar-bg">
-            <div id="bmi-bar-fill" class="smooth-bar-fill"></div>
-          </div>
-          <p id="bmi-note-label" class="output-desc"></p>
-        </div>
-      </div>
-
-      <!-- Tab 2: Detak Jantung (BPM) -->
-      <div id="panel-bpm" class="feature-panel">
-        <h3 class="panel-heading">Cek Detak Jantung (BPM)</h3>
-        <p class="panel-sub">Lihat estimasi zona BPM berdasarkan usia &amp; aktivitas, atau ketuk tombol denyut nadimu.</p>
-
-        <div class="form-row-2">
-          <div class="input-group">
-            <label for="input-age">Usia (Tahun)</label>
-            <input type="number" id="input-age" class="s-input" min="10" max="100" value="19" />
-          </div>
-          <div class="input-group">
-            <label for="input-activity">Aktivitas</label>
-            <select id="input-activity" class="s-select">
-              <option value="rest">Istirahat / Santai</option>
-              <option value="light">Aktivitas Ringan</option>
-              <option value="moderate">Olahraga Sedang</option>
-              <option value="vigorous">Latihan Intens</option>
-            </select>
-          </div>
-        </div>
-
-        <div class="btn-row">
-          <button type="button" id="btn-hitung-bpm" class="s-btn s-btn-accent">💓 Hitung Zona BPM</button>
-          <button type="button" id="btn-tap-pulse" class="s-btn s-btn-rbx">👆 Ketuk Denyut</button>
-          <button type="button" id="btn-reset-pulse" class="s-btn">Reset Ketukan</button>
-        </div>
-
-        <div class="output-card">
-          <div id="bpm-headline" class="output-main">-</div>
-          <p id="bpm-subtext" class="output-desc"></p>
-          <p id="bpm-tap-info" class="output-highlight"></p>
-        </div>
-      </div>
-
-      <!-- Tab 3: Kuesioner Umum -->
-      <div id="panel-quiz" class="feature-panel">
-        <h3 class="panel-heading">Kuesioner Pertanyaan Umum</h3>
-        <p class="panel-sub">Jawab pertanyaan umum berikut untuk melihat rangkuman ritme dan gaya aktivitasmu.</p>
-
-        <div id="quiz-questions-wrap"></div>
-
-        <div class="btn-row">
-          <button type="button" id="btn-cek-quiz" class="s-btn s-btn-accent">📜 Lihat Hasil Kuesioner</button>
-          <button type="button" id="btn-reset-quiz" class="s-btn">Reset Jawaban</button>
-        </div>
-
-        <div id="quiz-output-card" class="output-card" style="display:none;">
-          <div id="quiz-output-title" class="output-main"></div>
-          <p id="quiz-output-desc" class="output-desc"></p>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="smooth-footer">
-    <div class="smooth-container">
-      Muhammad Alfredo • Smooth Craft &amp; Roblox Site
+  <footer class="ref-footer">
+    <div class="ref-container ref-footer-row">
+      <span>Muhammad Alfredo • Portfolio</span>
+      <span>Ngabers &amp; Modif Motor • Menggambar • Nasi Goreng</span>
     </div>
   </footer>
 
   <!-- Modal Detail & Preview Gambar -->
-  <div id="detail-modal" class="smooth-modal" aria-hidden="true">
-    <div class="smooth-modal-box">
-      <div class="modal-head">
-        <span id="modal-badge" class="s-badge">Detail</span>
-        <button type="button" id="btn-close-modal" class="s-btn">✕ Tutup</button>
+  <div id="ref-modal" class="ref-modal" aria-hidden="true">
+    <div class="ref-modal-box">
+      <div class="ref-modal-top">
+        <span id="ref-modal-badge" class="ref-pill-tag">Detail</span>
+        <button type="button" id="ref-modal-close" class="ref-btn ref-btn-outline">✕ Tutup</button>
       </div>
-      <img id="modal-img" class="modal-preview-img" src="" alt="" />
-      <h3 id="modal-title" class="modal-title"></h3>
-      <p id="modal-sub" class="modal-sub"></p>
-      <p id="modal-desc" class="modal-desc"></p>
-      <div id="modal-extra" class="btn-row"></div>
+      <img id="ref-modal-img" class="ref-modal-img" src="" alt="" />
+      <h3 id="ref-modal-title" class="ref-h3" style="margin-bottom:4px;"></h3>
+      <p id="ref-modal-sub" class="ref-modal-sub"></p>
+      <p id="ref-modal-desc" class="ref-text"></p>
+      <div id="ref-modal-extra" class="ref-row-btns" style="margin-top:12px;"></div>
     </div>
   </div>
 
