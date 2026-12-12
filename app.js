@@ -1,4 +1,31 @@
 // ==========================================
+// PROFIL PERSONAL ALFREDO (HOBI & FAVORIT)
+// ==========================================
+const ALFREDO_PROFILE_HOBBIES = [
+  {
+    id: "lokomotif",
+    badge: "HOBI • LOKOMOTIF",
+    title: "Lokomotif & Perkeretaapian",
+    image: "assets/hobby-lokomotif.jpg",
+    note: "Senang memperhatikan lokomotif, detail rangkaian kereta api, dan suasananya."
+  },
+  {
+    id: "menggambar",
+    badge: "HOBI • MENGGAMBAR",
+    title: "Menggambar & Ilustrasi",
+    image: "assets/hobby-gambar.jpg",
+    note: "Suka menuangkan ide, karakter, dan coretan visual lewat gambar."
+  }
+];
+
+const ALFREDO_FAVORITE_FOOD = {
+  badge: "MAKANAN FAVORIT",
+  title: "Nasi Goreng",
+  image: "assets/nasi-goreng.jpg",
+  note: "Menu favorit Alfredo—simpel, gurih, dan selalu pas kapan saja."
+};
+
+// ==========================================
 // DATA RIWAYAT PENDIDIKAN (GUNAKAN FOTO ANDA)
 // ==========================================
 const EDUCATION_DATA = [
@@ -41,41 +68,6 @@ const EDUCATION_DATA = [
     address: "Jl. Sirsak No. 67, RT. 001/RW. 002, Jagakarsa, Kec. Jagakarsa, Kota Jakarta Selatan, DKI Jakarta 12620",
     image: "assets/sdn05.jpeg",
     note: "Pendidikan dasar di SDN Jagakarsa 05 Pagi, Jakarta Selatan."
-  }
-];
-
-// ==========================================
-// DATA AWAL HALAMAN HOBBY (GAMBAR, LOKOMOTIF, MOTOR ROMBAK)
-// ==========================================
-const HOBBY_STORAGE_KEY = "alfredo_hobby_gallery_v1";
-
-const DEFAULT_HOBBY_ITEMS = [
-  {
-    id: "h-gambar-1",
-    category: "gambar",
-    categoryLabel: "🎨 Hobby • Hasil Gambar",
-    title: "Karya Ilustrasi & Digital Sketch",
-    tag: "Hasil Gambar",
-    image: "assets/hobby-gambar.jpg",
-    note: "Ruang pajang hasil gambar dan sketsa. Klik 'Ganti Foto' untuk memasang gambar terbaru."
-  },
-  {
-    id: "h-lokomotif-1",
-    category: "lokomotif",
-    categoryLabel: "🚂 Hobby • Lokomotif",
-    title: "Lokomotif & Perkeretaapian",
-    tag: "Lokomotif",
-    image: "assets/hobby-lokomotif.jpg",
-    note: "Dokumentasi lokomotif, stasiun, dan detail teknis rangkaian kereta api."
-  },
-  {
-    id: "h-motor-1",
-    category: "motor",
-    categoryLabel: "🏍️ Hobby • Motor Rombak",
-    title: "Custom / Motor Rombak Build",
-    tag: "Motor Rombak",
-    image: "assets/hobby-motor-rombak.jpg",
-    note: "Catatan & foto konsep rombakan bodi, kaki-kaki, dan detail modifikasi motor."
   }
 ];
 
@@ -623,6 +615,46 @@ function injectDojoStyles() {
       box-shadow: 0 20px 48px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.06);
       color: #f9eff5;
     }
+
+    /* KARTU RINGKAS PROFIL ALFREDO (HOBI & MAKANAN FAVORIT) */
+    .alfredo-about-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .alfredo-info-box {
+      padding: 14px 16px;
+      border-radius: 16px;
+      border: 1.5px solid rgba(255, 158, 198, 0.28);
+      background: rgba(31, 21, 36, 0.92);
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+    .alfredo-info-box:hover {
+      transform: translateY(-2px);
+      border-color: rgba(255, 158, 198, 0.65);
+    }
+    .alfredo-info-label {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: #ff9ec6;
+      margin-bottom: 6px;
+    }
+    .alfredo-info-main {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 700;
+      color: #fff;
+    }
+    .alfredo-info-sub {
+      margin: 0;
+      font-size: 0.85rem;
+      color: #d8c3cf;
+      line-height: 1.4;
+    }
+
     .dojo-page-switch {
       display: flex;
       flex-wrap: wrap;
@@ -1021,66 +1053,27 @@ function injectDojoStyles() {
       font-size: 0.9rem;
     }
 
-    /* HALAMAN HOBBY */
-    .hobby-toolbar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      margin-bottom: 16px;
-    }
-    .hobby-filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-    }
-    .hobby-slot-builder {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      padding: 16px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(255, 158, 198, 0.3);
-      background: rgba(29, 20, 34, 0.92);
-      margin-bottom: 18px;
-    }
-    .hobby-field label {
-      display: block;
-      font-size: 0.8rem;
-      color: #f3c8dc;
-      margin-bottom: 5px;
-      font-weight: 600;
-    }
-    .hobby-input, .hobby-select {
-      width: 100%;
-      padding: 9px 12px;
-      border-radius: 10px;
-      border: 1.5px solid rgba(255, 158, 198, 0.28);
-      background: rgba(17, 11, 20, 0.95);
-      color: #fff;
-      font-size: 0.88rem;
-    }
-    .hobby-grid {
+    /* HALAMAN PROFIL HOBI & MAKANAN FAVORIT ALFREDO */
+    .alfredo-showcase-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
       gap: 16px;
     }
-    .hobby-card {
+    .alfredo-showcase-card {
       border-radius: 18px;
-      border: 1.5px solid rgba(255, 158, 198, 0.3);
+      border: 1.5px solid rgba(255, 158, 198, 0.32);
       background: rgba(20, 14, 24, 0.95);
       overflow: hidden;
       display: flex;
       flex-direction: column;
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.22s ease, box-shadow 0.22s ease;
     }
-    .hobby-card:hover {
+    .alfredo-showcase-card:hover {
       transform: translateY(-4px);
       border-color: rgba(255, 158, 198, 0.72);
       box-shadow: 0 14px 28px rgba(0, 0, 0, 0.42);
     }
-    .hobby-img-slot {
+    .alfredo-photo-frame {
       position: relative;
       width: 100%;
       height: 205px;
@@ -1092,61 +1085,54 @@ function injectDojoStyles() {
       overflow: hidden;
       cursor: pointer;
     }
-    .hobby-img-slot img {
+    .alfredo-photo-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
       transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .hobby-card:hover .hobby-img-slot img {
+    .alfredo-showcase-card:hover .alfredo-photo-frame img {
       transform: scale(1.04);
     }
-    .hobby-slot-placeholder {
+    .alfredo-photo-fallback {
+      padding: 14px;
       text-align: center;
-      padding: 16px;
-      color: #e8bfd3;
-      font-size: 0.86rem;
+      font-size: 0.85rem;
+      color: #e6bfd2;
     }
-    .hobby-card-body {
+    .alfredo-showcase-body {
       padding: 14px 16px 16px;
       display: flex;
       flex-direction: column;
       gap: 8px;
       flex: 1;
     }
-    .hobby-badge {
+    .alfredo-pill {
       display: inline-block;
       width: fit-content;
       padding: 4px 10px;
       border-radius: 999px;
-      font-size: 0.76rem;
+      font-size: 0.75rem;
       font-weight: 700;
       border: 1px solid rgba(255, 158, 198, 0.35);
       background: rgba(255, 121, 172, 0.16);
       color: #ffc5de;
     }
-    .hobby-card-title {
+    .alfredo-showcase-title {
       margin: 0;
-      font-size: 1.05rem;
+      font-size: 1.06rem;
       color: #fff;
     }
-    .hobby-card-note {
+    .alfredo-showcase-note {
       margin: 0;
-      font-size: 0.86rem;
+      font-size: 0.87rem;
       color: #d6c1ce;
       line-height: 1.45;
       flex: 1;
     }
-    .hobby-card-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      padding-top: 8px;
-      border-top: 1px solid rgba(255, 158, 198, 0.14);
-    }
 
-    /* LIGHTBOX PREVIEW GAMBAR HOBBY */
+    /* LIGHTBOX PREVIEW FOTO */
     .hobby-lightbox {
       position: fixed;
       inset: 0;
@@ -1187,9 +1173,9 @@ function injectDojoStyles() {
 }
 
 // ==========================================
-// BUILD UI UTAMA: DOJO GAMES + HALAMAN HOBBY
+// BUILD UI UTAMA: DOJO GAMES + PROFIL HOBI & MAKANAN FAVORIT
 // ==========================================
-function buildDojoAndHobbyUI() {
+function buildDojoAndProfileUI() {
   injectDojoStyles();
 
   let host =
@@ -1209,14 +1195,30 @@ function buildDojoAndHobbyUI() {
     }
   }
 
+  const allPersonalCards = [...ALFREDO_PROFILE_HOBBIES, ALFREDO_FAVORITE_FOOD];
+
   host.innerHTML = `
     <div class="dojo-shell">
-      <div class="dojo-page-switch">
-        <div class="dojo-page-buttons" role="tablist" aria-label="Navigasi Halaman">
-          <button type="button" class="dojo-page-btn active" data-view="games">🎮 Dojo Mini-Games</button>
-          <button type="button" class="dojo-page-btn" data-view="hobby">✨ Halaman Hobby (Gambar • Lokomotif • Motor Rombak)</button>
+      <!-- RINGKASAN PROFIL ALFREDO (HOBI & MAKANAN FAVORIT) -->
+      <div class="alfredo-about-strip" aria-label="Profil Singkat Alfredo">
+        <div class="alfredo-info-box">
+          <span class="alfredo-info-label">🚂 🎨 HOBI ALFREDO</span>
+          <p class="alfredo-info-main">Lokomotif &amp; Menggambar</p>
+          <p class="alfredo-info-sub">Tertarik pada dunia perkeretaapian/lokomotif dan menuangkan ide lewat gambar.</p>
         </div>
-        <span style="font-size:0.82rem;color:#e7c5d6;">UI &amp; Animasi Interaktif</span>
+        <div class="alfredo-info-box">
+          <span class="alfredo-info-label">🍳 MAKANAN FAVORIT ALFREDO</span>
+          <p class="alfredo-info-main">Nasi Goreng</p>
+          <p class="alfredo-info-sub">Makanan favorit andalan Alfredo yang selalu bikin nagih.</p>
+        </div>
+      </div>
+
+      <div class="dojo-page-switch">
+        <div class="dojo-page-buttons" role="tablist" aria-label="Navigasi Bagian">
+          <button type="button" class="dojo-page-btn active" data-view="games">🎮 Dojo Mini-Games</button>
+          <button type="button" class="dojo-page-btn" data-view="about-alfredo">🚂 🎨 🍳 Hobi &amp; Makanan Favorit Alfredo</button>
+        </div>
+        <span style="font-size:0.82rem;color:#e7c5d6;">Profil Alfredo</span>
       </div>
 
       <!-- VIEW 1: DOJO MINI-GAMES -->
@@ -1361,59 +1363,49 @@ function buildDojoAndHobbyUI() {
         </div>
       </div>
 
-      <!-- VIEW 2: HALAMAN HOBBY (GAMBAR / HASIL GAMBAR, LOKOMOTIF, MOTOR ROMBAK) -->
-      <div id="view-hobby" class="dojo-view">
-        <div class="hobby-toolbar">
-          <div class="hobby-filter-row" role="tablist" aria-label="Filter Hobi">
-            <button type="button" class="dojo-tab-btn active" data-hobby-filter="all">Semua Hobi</button>
-            <button type="button" class="dojo-tab-btn" data-hobby-filter="gambar">🎨 Hobby • Hasil Gambar</button>
-            <button type="button" class="dojo-tab-btn" data-hobby-filter="lokomotif">🚂 Hobby • Lokomotif</button>
-            <button type="button" class="dojo-tab-btn" data-hobby-filter="motor">🏍️ Hobby • Motor Rombak</button>
-          </div>
-          <button type="button" id="btn-reset-hobby" class="dojo-sub-btn">Reset Galeri Awal</button>
-        </div>
+      <!-- VIEW 2: PROFIL HOBI & MAKANAN FAVORIT ALFREDO -->
+      <div id="view-about-alfredo" class="dojo-view">
+        <p class="dojo-desc">
+          Hal personal tentang Alfredo: hobi di bidang <strong>Lokomotif</strong> dan <strong>Menggambar</strong>, serta makanan favorit <strong>Nasi Goreng</strong>.
+        </p>
 
-        <!-- PANEL RUANG TAMBAH / PASANG GAMBAR HOBBY -->
-        <div class="hobby-slot-builder">
-          <div class="hobby-field">
-            <label for="hobby-cat-select">Kategori Hobi</label>
-            <select id="hobby-cat-select" class="hobby-select">
-              <option value="gambar">🎨 Hobby - Gambar / Hasil Gambar</option>
-              <option value="lokomotif">🚂 Hobby - Lokomotif</option>
-              <option value="motor">🏍️ Hobby - Motor Rombak</option>
-            </select>
-          </div>
-          <div class="hobby-field">
-            <label for="hobby-title-input">Judul / Nama Karya</label>
-            <input type="text" id="hobby-title-input" class="hobby-input" placeholder="Contoh: Hasil Gambar Sketsa / Lokomotif CC206 / Vario Rombak" />
-          </div>
-          <div class="hobby-field">
-            <label for="hobby-note-input">Catatan / Detail</label>
-            <input type="text" id="hobby-note-input" class="hobby-input" placeholder="Tulis keterangan singkat..." />
-          </div>
-          <div class="hobby-field">
-            <label for="hobby-file-input">Pilih File Gambar (atau Path assets/...)</label>
-            <input type="file" id="hobby-file-input" class="hobby-input" accept="image/*" />
-          </div>
-          <div class="hobby-field" style="display:flex;align-items:flex-end;">
-            <button type="button" id="btn-add-hobby-item" class="dojo-start-btn" style="width:100%;border-radius:12px;">
-              + Tambah ke Ruang Hobi
-            </button>
-          </div>
+        <div class="alfredo-showcase-grid">
+          ${allPersonalCards
+            .map(
+              (item) => `
+            <article class="alfredo-showcase-card" data-showcase-id="${escapeHtml(item.id)}">
+              <div class="alfredo-photo-frame" title="Klik untuk memperbesar gambar">
+                <img
+                  src="${escapeHtml(item.image)}"
+                  alt="${escapeHtml(item.title)}"
+                  onerror="this.style.display='none'; this.nextElementSibling.style.display='block';"
+                />
+                <div class="alfredo-photo-fallback" style="display:none;">
+                  🖼️ <strong>${escapeHtml(item.title)}</strong><br/>
+                  Taruh file gambarmu di <code>${escapeHtml(item.image)}</code>
+                </div>
+              </div>
+              <div class="alfredo-showcase-body">
+                <span class="alfredo-pill">${escapeHtml(item.badge)}</span>
+                <h3 class="alfredo-showcase-title">${escapeHtml(item.title)}</h3>
+                <p class="alfredo-showcase-note">${escapeHtml(item.note)}</p>
+              </div>
+            </article>
+          `
+            )
+            .join("")}
         </div>
-
-        <div id="hobby-grid" class="hobby-grid"></div>
       </div>
     </div>
 
-    <!-- LIGHTBOX MODAL PREVIEW GAMBAR HOBBY -->
+    <!-- LIGHTBOX PREVIEW FOTO -->
     <div id="hobby-lightbox" class="hobby-lightbox" aria-hidden="true">
       <div class="hobby-lightbox-box">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
-          <span id="hobby-lb-badge" class="hobby-badge">Hobby</span>
+          <span id="hobby-lb-badge" class="alfredo-pill">Profil Alfredo</span>
           <button type="button" id="btn-close-hobby-lb" class="dojo-sub-btn">✕ Tutup</button>
         </div>
-        <img id="hobby-lb-img" class="hobby-lightbox-img" src="" alt="Preview Hobby" />
+        <img id="hobby-lb-img" class="hobby-lightbox-img" src="" alt="Preview" />
         <h3 id="hobby-lb-title" style="margin:0 0 6px;font-size:1.15rem;"></h3>
         <p id="hobby-lb-note" style="margin:0;color:#dcc7d4;font-size:0.9rem;"></p>
       </div>
@@ -1428,7 +1420,7 @@ function buildDojoAndHobbyUI() {
 
   playerNameInput?.addEventListener("input", () => fetchLeaderboard(currentGame));
 
-  // Switch Halaman (Dojo Games vs Halaman Hobby)
+  // Switch Bagian (Dojo Games vs Hobi & Makanan Favorit Alfredo)
   document.querySelectorAll(".dojo-page-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const targetView = btn.dataset.view;
@@ -1438,6 +1430,45 @@ function buildDojoAndHobbyUI() {
       document.querySelectorAll(".dojo-view").forEach((v) => v.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById(`view-${targetView}`)?.classList.add("active");
+    });
+  });
+
+  // Lightbox klik foto hobi / nasi goreng
+  const hobbyLightbox = document.getElementById("hobby-lightbox");
+  const hobbyLbImg = document.getElementById("hobby-lb-img");
+  const hobbyLbBadge = document.getElementById("hobby-lb-badge");
+  const hobbyLbTitle = document.getElementById("hobby-lb-title");
+  const hobbyLbNote = document.getElementById("hobby-lb-note");
+
+  function openShowcaseLightbox(item) {
+    if (!hobbyLightbox || !item) return;
+    playKotoTone(783.99, 0.14);
+    if (hobbyLbBadge) hobbyLbBadge.textContent = item.badge;
+    if (hobbyLbImg) {
+      hobbyLbImg.src = item.image;
+      hobbyLbImg.alt = item.title;
+    }
+    if (hobbyLbTitle) hobbyLbTitle.textContent = item.title;
+    if (hobbyLbNote) hobbyLbNote.textContent = item.note;
+    hobbyLightbox.classList.add("open");
+    hobbyLightbox.setAttribute("aria-hidden", "false");
+  }
+
+  function closeShowcaseLightbox() {
+    if (!hobbyLightbox) return;
+    hobbyLightbox.classList.remove("open");
+    hobbyLightbox.setAttribute("aria-hidden", "true");
+  }
+
+  document.getElementById("btn-close-hobby-lb")?.addEventListener("click", closeShowcaseLightbox);
+  hobbyLightbox?.addEventListener("click", (e) => {
+    if (e.target === hobbyLightbox) closeShowcaseLightbox();
+  });
+
+  document.querySelectorAll(".alfredo-showcase-card").forEach((card) => {
+    card.querySelector(".alfredo-photo-frame")?.addEventListener("click", () => {
+      const found = allPersonalCards.find((it) => it.id === card.dataset.showcaseId);
+      if (found) openShowcaseLightbox(found);
     });
   });
 
@@ -1457,242 +1488,7 @@ function buildDojoAndHobbyUI() {
   });
 }
 
-buildDojoAndHobbyUI();
-
-// ==========================================
-// LOGIKA HALAMAN HOBBY + SLOT GAMBAR
-// ==========================================
-const hobbyGrid = document.getElementById("hobby-grid");
-const hobbyLightbox = document.getElementById("hobby-lightbox");
-const hobbyLbImg = document.getElementById("hobby-lb-img");
-const hobbyLbBadge = document.getElementById("hobby-lb-badge");
-const hobbyLbTitle = document.getElementById("hobby-lb-title");
-const hobbyLbNote = document.getElementById("hobby-lb-note");
-let activeHobbyFilter = "all";
-let pendingUploadDataUrl = "";
-let replaceTargetHobbyId = null;
-
-function getCategoryMeta(cat) {
-  if (cat === "lokomotif") return { label: "🚂 Hobby • Lokomotif", tag: "Lokomotif" };
-  if (cat === "motor") return { label: "🏍️ Hobby • Motor Rombak", tag: "Motor Rombak" };
-  return { label: "🎨 Hobby • Hasil Gambar", tag: "Hasil Gambar" };
-}
-
-function loadHobbyItems() {
-  try {
-    const raw = localStorage.getItem(HOBBY_STORAGE_KEY);
-    if (!raw) return [...DEFAULT_HOBBY_ITEMS];
-    const parsed = JSON.parse(raw);
-    return Array.isArray(parsed) && parsed.length ? parsed : [...DEFAULT_HOBBY_ITEMS];
-  } catch {
-    return [...DEFAULT_HOBBY_ITEMS];
-  }
-}
-
-let hobbyItems = loadHobbyItems();
-
-function saveHobbyItems() {
-  try {
-    localStorage.setItem(HOBBY_STORAGE_KEY, JSON.stringify(hobbyItems));
-  } catch {
-    // Abaikan jika ukuran data melebihi batas localStorage
-  }
-}
-
-function openHobbyLightbox(item) {
-  if (!hobbyLightbox || !item) return;
-  playKotoTone(783.99, 0.14);
-  if (hobbyLbBadge) hobbyLbBadge.textContent = item.categoryLabel || getCategoryMeta(item.category).label;
-  if (hobbyLbImg) {
-    hobbyLbImg.src = item.image || "";
-    hobbyLbImg.alt = item.title || "Hobby";
-  }
-  if (hobbyLbTitle) hobbyLbTitle.textContent = item.title || "";
-  if (hobbyLbNote) hobbyLbNote.textContent = item.note || "";
-  hobbyLightbox.classList.add("open");
-  hobbyLightbox.setAttribute("aria-hidden", "false");
-}
-
-function closeHobbyLightbox() {
-  if (!hobbyLightbox) return;
-  hobbyLightbox.classList.remove("open");
-  hobbyLightbox.setAttribute("aria-hidden", "true");
-}
-
-document.getElementById("btn-close-hobby-lb")?.addEventListener("click", closeHobbyLightbox);
-hobbyLightbox?.addEventListener("click", (e) => {
-  if (e.target === hobbyLightbox) closeHobbyLightbox();
-});
-
-const hiddenSlotFileInput = document.createElement("input");
-hiddenSlotFileInput.type = "file";
-hiddenSlotFileInput.accept = "image/*";
-hiddenSlotFileInput.style.display = "none";
-document.body.appendChild(hiddenSlotFileInput);
-
-hiddenSlotFileInput.addEventListener("change", (e) => {
-  const file = e.target.files && e.target.files[0];
-  if (!file || !replaceTargetHobbyId) return;
-  const reader = new FileReader();
-  reader.onload = () => {
-    const idx = hobbyItems.findIndex((it) => it.id === replaceTargetHobbyId);
-    if (idx !== -1 && typeof reader.result === "string") {
-      hobbyItems[idx].image = reader.result;
-      saveHobbyItems();
-      renderHobbyGallery();
-      playKotoTone(659.25, 0.14);
-    }
-    replaceTargetHobbyId = null;
-    hiddenSlotFileInput.value = "";
-  };
-  reader.readAsDataURL(file);
-});
-
-function renderHobbyGallery() {
-  if (!hobbyGrid) return;
-  const filtered = activeHobbyFilter === "all"
-    ? hobbyItems
-    : hobbyItems.filter((item) => item.category === activeHobbyFilter);
-
-  hobbyGrid.innerHTML = filtered
-    .map((item) => {
-      const meta = getCategoryMeta(item.category);
-      const hasImg = Boolean(item.image);
-      return `
-        <article class="hobby-card" data-hobby-id="${escapeHtml(item.id)}">
-          <div class="hobby-img-slot" title="Klik untuk lihat preview besar">
-            ${
-              hasImg
-                ? `<img src="${escapeHtml(item.image)}" alt="${escapeHtml(item.title)}" onerror="this.style.display='none'; this.nextElementSibling.style.display='block';" />
-                   <div class="hobby-slot-placeholder" style="display:none;">
-                     🖼️ <strong>Ruang Gambar (${escapeHtml(meta.tag)})</strong><br/>
-                     Klik <em>Ganti Foto</em> untuk upload gambar dari perangkat.
-                   </div>`
-                : `<div class="hobby-slot-placeholder">
-                     🖼️ <strong>Ruang Gambar (${escapeHtml(meta.tag)})</strong><br/>
-                     Klik <em>Ganti Foto</em> untuk upload gambar dari perangkat.
-                   </div>`
-            }
-          </div>
-          <div class="hobby-card-body">
-            <span class="hobby-badge">${escapeHtml(item.categoryLabel || meta.label)}</span>
-            <h3 class="hobby-card-title">${escapeHtml(item.title)}</h3>
-            <p class="hobby-card-note">${escapeHtml(item.note)}</p>
-            <div class="hobby-card-actions">
-              <button type="button" class="dojo-sub-btn" data-replace-hobby="${escapeHtml(item.id)}">📷 Ganti Foto</button>
-              <button type="button" class="dojo-sub-btn" data-preview-hobby="${escapeHtml(item.id)}">🔍 Lihat</button>
-              ${
-                hobbyItems.length > 1
-                  ? `<button type="button" class="dojo-sub-btn" data-delete-hobby="${escapeHtml(item.id)}">🗑️ Hapus</button>`
-                  : ""
-              }
-            </div>
-          </div>
-        </article>
-      `;
-    })
-    .join("");
-
-  hobbyGrid.querySelectorAll(".hobby-img-slot").forEach((slot) => {
-    slot.addEventListener("click", () => {
-      const card = slot.closest("[data-hobby-id]");
-      const item = hobbyItems.find((it) => it.id === card?.dataset.hobbyId);
-      if (item) openHobbyLightbox(item);
-    });
-  });
-
-  hobbyGrid.querySelectorAll("[data-replace-hobby]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      replaceTargetHobbyId = btn.dataset.replaceHobby || null;
-      hiddenSlotFileInput.click();
-    });
-  });
-
-  hobbyGrid.querySelectorAll("[data-preview-hobby]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const item = hobbyItems.find((it) => it.id === btn.dataset.previewHobby);
-      if (item) openHobbyLightbox(item);
-    });
-  });
-
-  hobbyGrid.querySelectorAll("[data-delete-hobby]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      hobbyItems = hobbyItems.filter((it) => it.id !== btn.dataset.deleteHobby);
-      saveHobbyItems();
-      renderHobbyGallery();
-      playKotoTone(330, 0.12);
-    });
-  });
-}
-
-document.querySelectorAll("[data-hobby-filter]").forEach((btn) => {
-  btn.addEventListener("click", () => {
-    activeHobbyFilter = btn.dataset.hobbyFilter || "all";
-    document.querySelectorAll("[data-hobby-filter]").forEach((b) => b.classList.remove("active"));
-    btn.classList.add("active");
-    playKotoTone(523.25, 0.1);
-    renderHobbyGallery();
-  });
-});
-
-document.getElementById("hobby-file-input")?.addEventListener("change", (e) => {
-  const file = e.target.files && e.target.files[0];
-  if (!file) {
-    pendingUploadDataUrl = "";
-    return;
-  }
-  const reader = new FileReader();
-  reader.onload = () => {
-    pendingUploadDataUrl = typeof reader.result === "string" ? reader.result : "";
-  };
-  reader.readAsDataURL(file);
-});
-
-document.getElementById("btn-add-hobby-item")?.addEventListener("click", () => {
-  const catEl = document.getElementById("hobby-cat-select");
-  const titleEl = document.getElementById("hobby-title-input");
-  const noteEl = document.getElementById("hobby-note-input");
-  const fileEl = document.getElementById("hobby-file-input");
-
-  const cat = catEl?.value || "gambar";
-  const meta = getCategoryMeta(cat);
-  const title = (titleEl?.value || "").trim() || `${meta.tag} Baru`;
-  const note = (noteEl?.value || "").trim() || `Koleksi ${meta.tag.toLowerCase()} tersimpan di ruang hobi.`;
-  const defaultPath =
-    cat === "lokomotif"
-      ? "assets/hobby-lokomotif.jpg"
-      : cat === "motor"
-      ? "assets/hobby-motor-rombak.jpg"
-      : "assets/hobby-gambar.jpg";
-
-  hobbyItems.unshift({
-    id: `h-${Date.now()}`,
-    category: cat,
-    categoryLabel: meta.label,
-    title,
-    tag: meta.tag,
-    image: pendingUploadDataUrl || defaultPath,
-    note
-  });
-
-  saveHobbyItems();
-  renderHobbyGallery();
-  playKotoTone(783.99, 0.15);
-
-  if (titleEl) titleEl.value = "";
-  if (noteEl) noteEl.value = "";
-  if (fileEl) fileEl.value = "";
-  pendingUploadDataUrl = "";
-});
-
-document.getElementById("btn-reset-hobby")?.addEventListener("click", () => {
-  hobbyItems = [...DEFAULT_HOBBY_ITEMS];
-  saveHobbyItems();
-  renderHobbyGallery();
-  playKotoTone(587.33, 0.14);
-});
-
-renderHobbyGallery();
+buildDojoAndProfileUI();
 
 // ==========================================
 // GAME 1: SAKURA SLASH (SMOOTH + KOMBO + JEDA)
@@ -1749,7 +1545,7 @@ function createSakuraTarget() {
   }
 
   const xPct = 10 + Math.random() * 80;
-  let yPct = 12 + Math.random() * 48;
+  const yPct = 12 + Math.random() * 48;
   el.textContent = symbol;
   el.dataset.born = String(performance.now());
   el.style.left = `${xPct}%`;
