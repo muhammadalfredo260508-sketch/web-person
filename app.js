@@ -1207,7 +1207,7 @@ function buildMinecraftRobloxSite() {
 
     <footer class="mc-footer">
       <div class="mc-container">
-        ${escapeHtml(ALFREDO_PROFILE.name)} • Tema Minecraft &amp; Roblox • Semua Slot Aset Gambar Aktif
+        ${escapeHtml(ALFREDO_PROFILE.name)} 
       </div>
     </footer>
 
