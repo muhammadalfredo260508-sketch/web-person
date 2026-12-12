@@ -1,21 +1,22 @@
 // ==========================================
-// DATA PROFIL UTAMA ALFREDO
+// DATA PROFIL UTAMA ALFREDO (TERMASUK FOTO PROFIL)
 // ==========================================
 const ALFREDO_PROFILE = {
   name: "Muhammad Alfredo",
   role: "Mahasiswa S1 Informatika • Web & Visual Enthusiast",
-  motto: "Membangun portofolio yang berkarakter, hidup, dan fungsional.",
+  motto: "Membangun web kreatif dengan nuansa Minecraft & Roblox yang hidup.",
+  avatar: "assets/profile-alfredo.jpg",
   hobbies: [
     {
       id: "modif-motor",
-      badge: "HOBI • NGABERS & MODIF MOTOR",
+      badge: "ITEM • NGABERS & MODIF MOTOR",
       title: "Ngabers & Modifikasi Motor",
       image: "assets/hobby-motor.jpg",
-      note: "Menikmati suasana ngabers serta detail rombakan tampilan motor, kaki-kaki, dan gaya modifikasi yang bersih."
+      note: "Menikmati suasana ngabers serta detail rombakan tampilan motor dan gaya modifikasi yang bersih."
     },
     {
       id: "menggambar",
-      badge: "HOBI • MENGGAMBAR",
+      badge: "ITEM • MENGGAMBAR",
       title: "Menggambar & Visual Sketch",
       image: "assets/hobby-gambar.jpg",
       note: "Menuangkan ide, karakter, dan konsep visual ke dalam bentuk gambar dan sketsa."
@@ -23,7 +24,7 @@ const ALFREDO_PROFILE = {
   ],
   favoriteFood: {
     id: "nasi-goreng",
-    badge: "MAKANAN FAVORIT",
+    badge: "FOOD • MAKANAN FAVORIT",
     title: "Nasi Goreng",
     image: "assets/nasi-goreng.jpg",
     note: "Makanan favorit utama Alfredo—gurih, praktis, dan selalu pas kapan saja."
@@ -91,7 +92,7 @@ const QUESTIONNAIRE_ITEMS = [
   },
   {
     id: "q2",
-    question: "2. Gaya istirahat / recharge favorit setelah aktivitas padat?",
+    question: "2. Gaya recharge favorit setelah aktivitas padat?",
     options: [
       { label: "Ngabers / jalan santai menikmati suasana", tag: "Road & Vibe", points: 25 },
       { label: "Menggambar / bikin sketsa & desain", tag: "Visual Mind", points: 25 },
@@ -140,24 +141,113 @@ function escapeHtml(str) {
 }
 
 // ==========================================
-// TEMA CLASSIC GLADIATOR + ANIMASI OPEN & UI MEWAH
+// EFEK SUARA ALA MINECRAFT (WEB AUDIO API)
 // ==========================================
-function injectGladiatorLuxuryStyles() {
-  if (document.getElementById("gladiator-luxury-style")) return;
+let mcSoundOn = true;
+let mcAudioCtx = null;
+
+function getMcAudio() {
+  if (typeof window === "undefined") return null;
+  const Ctx = window.AudioContext || window.webkitAudioContext;
+  if (!Ctx) return null;
+  if (!mcAudioCtx) mcAudioCtx = new Ctx();
+  if (mcAudioCtx.state === "suspended") mcAudioCtx.resume().catch(() => {});
+  return mcAudioCtx;
+}
+
+function playMinecraftClick(type = "click") {
+  if (!mcSoundOn) return;
+  try {
+    const ctx = getMcAudio();
+    if (!ctx) return;
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+
+    if (type === "pop") {
+      osc.type = "triangle";
+      osc.frequency.setValueAtTime(340, now);
+      osc.frequency.exponentialRampToValueAtTime(760, now + 0.075);
+      gain.gain.setValueAtTime(0.11, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.085);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.09);
+    } else if (type === "orb") {
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(587.33, now);
+      osc.frequency.setValueAtTime(880, now + 0.055);
+      gain.gain.setValueAtTime(0.1, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.14);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.15);
+    } else {
+      // Suara ketukan blok/tombol ala Minecraft
+      osc.type = "square";
+      osc.frequency.setValueAtTime(520, now);
+      osc.frequency.exponentialRampToValueAtTime(210, now + 0.045);
+      gain.gain.setValueAtTime(0.065, now);
+      gain.gain.exponentialRampToValueAtTime(0.001, now + 0.05);
+      osc.connect(gain);
+      gain.connect(ctx.destination);
+      osc.start(now);
+      osc.stop(now + 0.055);
+    }
+  } catch {
+    // Abaikan jika browser memblokir audio
+  }
+}
+
+// ==========================================
+// EFEK JATUH ELEMEN ROBLOX (ROBUX / GEM / COIN)
+// ==========================================
+function spawnRobloxDropBurst(count = 14) {
+  const container = document.getElementById("roblox-drop-layer");
+  if (!container) return;
+  const glyphs = ["R$", "💎", "🪙", "🟩", "⚡"];
+
+  for (let i = 0; i < count; i++) {
+    const el = document.createElement("div");
+    el.className = "rbx-falling-token";
+    el.textContent = glyphs[Math.floor(Math.random() * glyphs.length)];
+    const startX = 6 + Math.random() * 88;
+    const drift = (Math.random() - 0.5) * 110;
+    const dur = 1.15 + Math.random() * 0.9;
+    const delay = Math.random() * 0.25;
+    const rot = (Math.random() > 0.5 ? 1 : -1) * (180 + Math.random() * 320);
+
+    el.style.left = `${startX}%`;
+    el.style.setProperty("--rbx-drift", `${drift}px`);
+    el.style.setProperty("--rbx-rot", `${rot}deg`);
+    el.style.animation = `rbxDropAnim ${dur}s cubic-bezier(0.22, 0.8, 0.36, 1) ${delay}s forwards`;
+    container.appendChild(el);
+
+    setTimeout(() => el.remove(), (dur + delay) * 1000 + 80);
+  }
+}
+
+// ==========================================
+// TEMA MINECRAFT + ELEMEN ROBLOX + ANIMASI OPEN
+// ==========================================
+function injectMinecraftRobloxStyles() {
+  if (document.getElementById("mc-rbx-theme-style")) return;
   const style = document.createElement("style");
-  style.id = "gladiator-luxury-style";
+  style.id = "mc-rbx-theme-style";
   style.textContent = `
     :root {
-      --glad-bg: #0c0907;
-      --glad-surface: rgba(24, 18, 14, 0.94);
-      --glad-surface-2: rgba(35, 26, 20, 0.96);
-      --glad-gold: #e2b84b;
-      --glad-gold-bright: #ffe08a;
-      --glad-gold-line: rgba(226, 184, 75, 0.34);
-      --glad-crimson: #9e2424;
-      --glad-emerald: #2b8a5b;
-      --glad-text: #f8f1e6;
-      --glad-muted: #cbbba6;
+      --mc-bg: #121214;
+      --mc-panel: #1d1d22;
+      --mc-slot: #282830;
+      --mc-grass: #5da636;
+      --mc-grass-dark: #3b7320;
+      --mc-diamond: #4be8dc;
+      --mc-gold: #ffd23f;
+      --mc-rbx-green: #00b06f;
+      --mc-text: #f7f7fa;
+      --mc-muted: #c2c2cf;
     }
 
     *, *::before, *::after {
@@ -168,962 +258,1044 @@ function injectGladiatorLuxuryStyles() {
       scroll-behavior: smooth;
     }
 
-    body.glad-body {
+    body.mc-rbx-body {
       margin: 0;
-      font-family: "Georgia", "Times New Roman", serif;
-      color: var(--glad-text);
+      font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+      color: var(--mc-text);
       background:
-        radial-gradient(ellipse at 50% -8%, rgba(226, 184, 75, 0.16), transparent 52%),
-        radial-gradient(circle at 85% 20%, rgba(158, 36, 36, 0.12), transparent 40%),
-        linear-gradient(180deg, #0b0806 0%, #140f0c 48%, #090705 100%);
+        linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        radial-gradient(circle at top, rgba(93, 166, 54, 0.16), transparent 48%),
+        #101013;
+      background-size: 32px 32px, 32px 32px, 100% 100%, 100% 100%;
       min-height: 100vh;
       overflow-x: hidden;
     }
 
-    /* ANIMASI GERBANG / TIRAI PEMBUKA HALAMAN (OPEN CURTAIN) */
-    .glad-curtain-overlay {
+    /* ANIMASI GERBANG / BLOK PEMBUKA (OPEN) */
+    .mc-open-gate {
       position: fixed;
       inset: 0;
       z-index: 10000;
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-rows: 1fr 1fr;
       pointer-events: none;
     }
 
-    .glad-curtain-panel {
-      background: linear-gradient(180deg, #17110d 0%, #0d0907 100%);
-      border-bottom: 2px solid var(--glad-gold);
-      transition: transform 0.95s cubic-bezier(0.77, 0, 0.175, 1);
-      position: relative;
+    .mc-gate-half {
+      background: #17171c;
+      border-bottom: 4px solid var(--mc-grass);
+      transition: transform 0.85s cubic-bezier(0.75, 0, 0.25, 1);
     }
 
-    .glad-curtain-panel.left {
-      border-right: 1px solid rgba(226, 184, 75, 0.45);
+    .mc-gate-half.top {
+      border-bottom: 4px solid var(--mc-grass);
     }
 
-    .glad-curtain-panel.right {
-      border-left: 1px solid rgba(226, 184, 75, 0.45);
+    .mc-gate-half.bottom {
+      border-top: 4px solid var(--mc-diamond);
+      border-bottom: none;
     }
 
-    .glad-curtain-emblem {
+    .mc-gate-badge {
       position: fixed;
       left: 50%;
       top: 50%;
       transform: translate(-50%, -50%) scale(1);
       z-index: 10001;
-      padding: 14px 26px;
-      border-radius: 999px;
-      border: 1.5px solid var(--glad-gold);
-      background: rgba(18, 13, 10, 0.96);
-      color: var(--glad-gold-bright);
-      letter-spacing: 0.18em;
-      font-size: 0.85rem;
-      font-weight: 700;
-      box-shadow: 0 0 36px rgba(226, 184, 75, 0.28);
+      padding: 12px 22px;
+      background: #23232b;
+      border: 3px solid var(--mc-diamond);
+      box-shadow: 0 0 0 3px #0c0c0f, 0 12px 28px rgba(0, 0, 0, 0.65);
+      color: #fff;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      font-size: 0.9rem;
       pointer-events: none;
-      transition: opacity 0.45s ease, transform 0.65s cubic-bezier(0.22, 1, 0.36, 1);
+      transition: opacity 0.4s ease, transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    body.glad-opened .glad-curtain-panel.left {
-      transform: translateX(-100%);
+    body.mc-is-open .mc-gate-half.top {
+      transform: translateY(-100%);
     }
 
-    body.glad-opened .glad-curtain-panel.right {
-      transform: translateX(100%);
+    body.mc-is-open .mc-gate-half.bottom {
+      transform: translateY(100%);
     }
 
-    body.glad-opened .glad-curtain-emblem {
+    body.mc-is-open .mc-gate-badge {
       opacity: 0;
-      transform: translate(-50%, -50%) scale(1.18);
+      transform: translate(-50%, -50%) scale(1.15);
     }
 
-    .glad-container {
+    /* LAYER JATUH ELEMEN ROBLOX */
+    #roblox-drop-layer {
+      position: fixed;
+      inset: 0;
+      z-index: 9995;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .rbx-falling-token {
+      position: fixed;
+      top: -40px;
+      padding: 4px 8px;
+      border-radius: 8px;
+      background: rgba(24, 24, 30, 0.92);
+      border: 2px solid var(--mc-rbx-green);
+      box-shadow: 0 0 14px rgba(0, 176, 111, 0.45);
+      color: #7dffbe;
+      font-weight: 900;
+      font-size: 0.95rem;
+      user-select: none;
+    }
+
+    @keyframes rbxDropAnim {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, -20px, 0) rotate(0deg) scale(0.95);
+      }
+      85% {
+        opacity: 1;
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--rbx-drift, 0px), 102vh, 0) rotate(var(--rbx-rot, 180deg)) scale(1.08);
+      }
+    }
+
+    .mc-container {
       width: 100%;
-      max-width: 1160px;
+      max-width: 1140px;
       margin: 0 auto;
-      padding: 0 20px;
+      padding: 0 18px;
     }
 
-    /* HEADER / TOPBAR */
-    .glad-topbar {
+    /* TOPBAR GAYA BLOCK / HOTBAR */
+    .mc-topbar {
       position: sticky;
       top: 0;
       z-index: 80;
-      background: rgba(12, 9, 7, 0.88);
-      backdrop-filter: blur(12px);
-      border-bottom: 1.5px solid var(--glad-gold-line);
-      box-shadow: 0 8px 28px rgba(0, 0, 0, 0.45);
+      background: rgba(20, 20, 25, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 4px solid var(--mc-grass);
+      box-shadow: 0 6px 24px rgba(0, 0, 0, 0.5);
     }
 
-    .glad-topbar-inner {
+    .mc-topbar-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-      padding: 13px 0;
-    }
-
-    .glad-brand {
-      display: inline-flex;
-      align-items: center;
-      gap: 11px;
-      text-decoration: none;
-      color: var(--glad-text);
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      font-size: 1rem;
-    }
-
-    .glad-shield {
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1.5px solid var(--glad-gold);
-      background: linear-gradient(145deg, rgba(158, 36, 36, 0.45), rgba(226, 184, 75, 0.18));
-      color: var(--glad-gold-bright);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 700;
-      box-shadow: 0 0 18px rgba(226, 184, 75, 0.2);
-    }
-
-    .glad-nav {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 14px;
-    }
-
-    .glad-nav a {
-      position: relative;
-      color: var(--glad-muted);
-      text-decoration: none;
-      font-size: 0.88rem;
-      padding: 6px 10px;
-      border-radius: 8px;
-      transition: color 0.22s ease, background 0.22s ease;
-    }
-
-    .glad-nav a:hover {
-      color: var(--glad-gold-bright);
-      background: rgba(226, 184, 75, 0.1);
-    }
-
-    /* HERO PROFIL + HOBI & MAKANAN FAVORIT */
-    .glad-hero {
-      padding: 36px 0 18px;
-    }
-
-    .glad-hero-card {
-      position: relative;
-      border-radius: 22px;
-      border: 1.5px solid var(--glad-gold-line);
-      background:
-        linear-gradient(135deg, rgba(226, 184, 75, 0.08), transparent 42%),
-        linear-gradient(170deg, rgba(29, 22, 17, 0.96), rgba(15, 11, 9, 0.98));
-      padding: 30px;
-      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 232, 163, 0.15);
-      overflow: hidden;
-    }
-
-    .glad-hero-card::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(115deg, transparent 35%, rgba(255, 224, 138, 0.07) 50%, transparent 65%);
-      transform: translateX(-100%);
-      animation: gladShineSweep 5.5s ease-in-out infinite;
-      pointer-events: none;
-    }
-
-    @keyframes gladShineSweep {
-      0%, 70% { transform: translateX(-100%); }
-      100% { transform: translateX(100%); }
-    }
-
-    .glad-tag {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 13px;
-      border-radius: 999px;
-      border: 1px solid rgba(226, 184, 75, 0.45);
-      background: rgba(226, 184, 75, 0.12);
-      color: var(--glad-gold-bright);
-      font-size: 0.75rem;
-      font-weight: 700;
-      letter-spacing: 0.09em;
-      text-transform: uppercase;
-      margin-bottom: 12px;
-    }
-
-    .glad-hero-title {
-      margin: 0 0 10px;
-      font-size: clamp(1.9rem, 4.2vw, 2.9rem);
-      line-height: 1.14;
-      color: #fff9ee;
-    }
-
-    .glad-hero-desc {
-      margin: 0 0 22px;
-      max-width: 760px;
-      color: var(--glad-muted);
-      font-size: 1rem;
-      line-height: 1.65;
-    }
-
-    .glad-highlight-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(245px, 1fr));
-      gap: 14px;
-    }
-
-    .glad-highlight-box {
-      padding: 16px 18px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(226, 184, 75, 0.3);
-      background: rgba(14, 10, 8, 0.88);
-      transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-
-    .glad-highlight-box:hover {
-      transform: translateY(-4px);
-      border-color: var(--glad-gold);
-      box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
-    }
-
-    .glad-highlight-kicker {
-      display: block;
-      font-size: 0.73rem;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      color: var(--glad-gold);
-      margin-bottom: 6px;
-    }
-
-    .glad-highlight-name {
-      margin: 0 0 5px;
-      font-size: 1.08rem;
-      font-weight: 700;
-      color: #fff6e6;
-    }
-
-    .glad-highlight-text {
-      margin: 0;
-      font-size: 0.87rem;
-      color: var(--glad-muted);
-      line-height: 1.48;
-    }
-
-    /* SECTION WRAPPER */
-    .glad-section {
-      padding: 30px 0;
-    }
-
-    .glad-section-header {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
-      padding-bottom: 12px;
-      border-bottom: 1.5px solid rgba(226, 184, 75, 0.28);
+      padding: 12px 0;
     }
 
-    .glad-section-title {
-      margin: 0;
-      font-size: 1.48rem;
-      color: #fff7e8;
+    .mc-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: #fff;
+      font-weight: 900;
+      letter-spacing: 0.04em;
+      font-size: 1rem;
     }
 
-    .glad-section-sub {
-      margin: 4px 0 0;
-      font-size: 0.9rem;
-      color: var(--glad-muted);
+    .mc-grass-cube {
+      width: 34px;
+      height: 34px;
+      border: 2px solid #0e0e11;
+      box-shadow: inset 0 8px 0 var(--mc-grass), inset 0 11px 0 var(--mc-grass-dark), inset 0 -26px 0 #6e472b;
+      display: inline-block;
     }
 
-    /* KARTU GALERI HOBI & MAKANAN FAVORIT */
-    .glad-cards-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-      gap: 18px;
-    }
-
-    .glad-card {
-      border-radius: 18px;
-      border: 1.5px solid rgba(226, 184, 75, 0.32);
-      background: var(--glad-surface);
-      overflow: hidden;
+    .mc-nav {
       display: flex;
-      flex-direction: column;
-      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38);
-      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.28s ease;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
     }
 
-    .glad-card:hover {
-      transform: translateY(-6px);
-      border-color: var(--glad-gold-bright);
-      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.52), 0 0 24px rgba(226, 184, 75, 0.14);
+    .mc-nav a {
+      text-decoration: none;
+      color: var(--mc-muted);
+      font-size: 0.86rem;
+      font-weight: 700;
+      padding: 7px 11px;
+      background: var(--mc-slot);
+      border: 2px solid #3f3f4d;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.08);
+      transition: transform 0.14s ease, border-color 0.14s ease, color 0.14s ease;
     }
 
-    .glad-card-photo {
-      width: 100%;
-      height: 205px;
-      background: var(--glad-surface-2);
-      border-bottom: 1px solid rgba(226, 184, 75, 0.25);
+    .mc-nav a:hover {
+      transform: translateY(-2px);
+      border-color: var(--mc-diamond);
+      color: #fff;
+    }
+
+    /* HERO + FOTO PROFIL + HOBI + MAKANAN FAVORIT */
+    .mc-hero {
+      padding: 28px 0 14px;
+    }
+
+    .mc-hero-box {
+      background: var(--mc-panel);
+      border: 3px solid #454554;
+      box-shadow: 0 0 0 3px #0d0d10, 0 18px 40px rgba(0, 0, 0, 0.55);
+      padding: 24px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .mc-hero-box::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 6px;
+      background: linear-gradient(90deg, var(--mc-grass), var(--mc-diamond), var(--mc-gold), var(--mc-rbx-green));
+    }
+
+    .mc-hero-top {
+      display: grid;
+      grid-template-columns: 165px minmax(0, 1fr);
+      gap: 22px;
+      align-items: center;
+      margin-bottom: 20px;
+    }
+
+    @media (max-width: 680px) {
+      .mc-hero-top {
+        grid-template-columns: 1fr;
+        text-align: center;
+      }
+      .mc-avatar-frame {
+        margin: 0 auto;
+      }
+      .mc-hero-actions {
+        justify-content: center;
+      }
+    }
+
+    .mc-avatar-frame {
+      width: 160px;
+      height: 160px;
+      background: var(--mc-slot);
+      border: 3px solid var(--mc-diamond);
+      box-shadow: 0 0 0 3px #0d0d10, 0 10px 24px rgba(0, 0, 0, 0.5);
       overflow: hidden;
       cursor: pointer;
       position: relative;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
     }
 
-    .glad-card-photo img {
+    .mc-avatar-frame:hover {
+      transform: scale(1.03);
+      border-color: var(--mc-gold);
+    }
+
+    .mc-avatar-frame img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      transition: transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .glad-card:hover .glad-card-photo img {
-      transform: scale(1.06);
-    }
-
-    .glad-photo-empty {
+    .mc-img-placeholder {
       width: 100%;
       height: 100%;
       display: none;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       text-align: center;
-      padding: 16px;
-      font-size: 0.85rem;
-      color: var(--glad-muted);
+      padding: 10px;
+      font-size: 0.78rem;
+      color: var(--mc-muted);
+      background: repeating-linear-gradient(
+        45deg,
+        rgba(255, 255, 255, 0.02),
+        rgba(255, 255, 255, 0.02) 10px,
+        rgba(0, 0, 0, 0.14) 10px,
+        rgba(0, 0, 0, 0.14) 20px
+      );
     }
 
-    .glad-card-content {
-      padding: 16px 18px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-      flex: 1;
-    }
-
-    .glad-pill {
+    .mc-tag {
       display: inline-block;
-      width: fit-content;
       padding: 4px 10px;
-      border-radius: 999px;
-      border: 1px solid rgba(226, 184, 75, 0.4);
-      background: rgba(226, 184, 75, 0.12);
-      color: var(--glad-gold-bright);
-      font-size: 0.72rem;
-      font-weight: 700;
-      letter-spacing: 0.06em;
+      background: rgba(75, 232, 220, 0.14);
+      border: 2px solid var(--mc-diamond);
+      color: var(--mc-diamond);
+      font-size: 0.75rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      margin-bottom: 8px;
     }
 
-    .glad-card-heading {
-      margin: 0;
-      font-size: 1.12rem;
-      color: #fff9ee;
+    .mc-hero-name {
+      margin: 0 0 6px;
+      font-size: clamp(1.7rem, 3.8vw, 2.5rem);
+      font-weight: 900;
+      color: #fff;
     }
 
-    .glad-card-desc {
-      margin: 0;
-      font-size: 0.9rem;
-      color: var(--glad-muted);
-      line-height: 1.5;
-      flex: 1;
+    .mc-hero-sub {
+      margin: 0 0 14px;
+      color: var(--mc-muted);
+      font-size: 0.96rem;
+      line-height: 1.55;
     }
 
-    /* FITUR KESEHATAN & KUESIONER */
-    .glad-tools-tabs {
+    .mc-hero-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 10px;
-      margin-bottom: 16px;
     }
 
-    .glad-tab-btn {
-      appearance: none;
-      border: 1.5px solid rgba(226, 184, 75, 0.32);
-      background: var(--glad-surface);
-      color: var(--glad-muted);
-      padding: 10px 16px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 0.88rem;
-      cursor: pointer;
-      transition: all 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .glad-tab-btn:hover {
-      transform: translateY(-2px);
-      border-color: var(--glad-gold);
-      color: #fff6e5;
-    }
-
-    .glad-tab-btn.active {
-      background: linear-gradient(135deg, #e2b84b, #b58722);
-      border-color: var(--glad-gold-bright);
-      color: #150f09;
-      box-shadow: 0 8px 22px rgba(226, 184, 75, 0.3);
-    }
-
-    .glad-tool-panel {
-      display: none;
-      border-radius: 20px;
-      border: 1.5px solid var(--glad-gold-line);
-      background: var(--glad-surface);
-      padding: 22px;
-      box-shadow: 0 18px 42px rgba(0, 0, 0, 0.45);
-      animation: gladPanelOpen 0.32s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .glad-tool-panel.active {
-      display: block;
-    }
-
-    @keyframes gladPanelOpen {
-      from { opacity: 0; transform: translateY(10px) scale(0.99); }
-      to { opacity: 1; transform: translateY(0) scale(1); }
-    }
-
-    .glad-form-grid {
+    /* KARTU RINGKAS HOBI & MAKANAN FAVORIT DI DEKAT PROFIL */
+    .mc-quick-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 14px;
-      margin-bottom: 16px;
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+      gap: 12px;
     }
 
-    .glad-field label {
+    .mc-quick-slot {
+      background: var(--mc-slot);
+      border: 2px solid #3d3d4b;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.07);
+      padding: 14px 16px;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.18s ease;
+    }
+
+    .mc-quick-slot:hover {
+      transform: translateY(-3px);
+      border-color: var(--mc-gold);
+    }
+
+    .mc-quick-label {
       display: block;
-      font-size: 0.82rem;
-      font-weight: 700;
-      color: var(--glad-gold);
-      margin-bottom: 6px;
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      color: var(--mc-gold);
+      margin-bottom: 5px;
+    }
+
+    .mc-quick-title {
+      margin: 0 0 4px;
+      font-size: 1rem;
+      font-weight: 800;
+      color: #fff;
+    }
+
+    .mc-quick-desc {
+      margin: 0;
+      font-size: 0.84rem;
+      color: var(--mc-muted);
+      line-height: 1.42;
+    }
+
+    /* SECTION UMUM */
+    .mc-section {
+      padding: 26px 0;
+    }
+
+    .mc-section-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding-bottom: 10px;
+      border-bottom: 3px solid #353542;
+    }
+
+    .mc-section-title {
+      margin: 0;
+      font-size: 1.38rem;
+      font-weight: 900;
+      color: #fff;
+    }
+
+    .mc-section-sub {
+      margin: 4px 0 0;
+      font-size: 0.88rem;
+      color: var(--mc-muted);
+    }
+
+    /* KARTU GALERI DENGAN SLOT IMAGE SELALU TERSEDIA */
+    .mc-cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(275px, 1fr));
+      gap: 16px;
+    }
+
+    .mc-card {
+      background: var(--mc-panel);
+      border: 3px solid #3f3f4d;
+      box-shadow: 0 0 0 2px #0d0d10, 0 12px 26px rgba(0, 0, 0, 0.42);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      transition: transform 0.2s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.2s ease;
+    }
+
+    .mc-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--mc-diamond);
+    }
+
+    .mc-card-img-wrap {
+      width: 100%;
+      height: 195px;
+      background: var(--mc-slot);
+      border-bottom: 3px solid #353542;
+      overflow: hidden;
+      cursor: pointer;
+      position: relative;
+    }
+
+    .mc-card-img-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.3s ease;
+    }
+
+    .mc-card:hover .mc-card-img-wrap img {
+      transform: scale(1.04);
+    }
+
+    .mc-card-body {
+      padding: 15px 16px 17px;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      flex: 1;
+    }
+
+    .mc-badge {
+      display: inline-block;
+      width: fit-content;
+      padding: 3px 9px;
+      background: rgba(93, 166, 54, 0.18);
+      border: 1.5px solid var(--mc-grass);
+      color: #9be870;
+      font-size: 0.72rem;
+      font-weight: 800;
       letter-spacing: 0.04em;
     }
 
-    .glad-input, .glad-select {
-      width: 100%;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1.5px solid rgba(226, 184, 75, 0.32);
-      background: #110c09;
-      color: var(--glad-text);
-      font-size: 0.92rem;
-      outline: none;
-      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    .mc-card-title {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      color: #fff;
     }
 
-    .glad-input:focus, .glad-select:focus {
-      border-color: var(--glad-gold-bright);
-      box-shadow: 0 0 0 3px rgba(226, 184, 75, 0.16);
+    .mc-card-text {
+      margin: 0;
+      font-size: 0.88rem;
+      color: var(--mc-muted);
+      line-height: 1.48;
+      flex: 1;
     }
 
-    .glad-result-box {
-      margin-top: 16px;
-      padding: 16px 18px;
-      border-radius: 16px;
-      border: 1.5px solid rgba(226, 184, 75, 0.36);
-      background: rgba(15, 11, 8, 0.92);
-    }
-
-    .glad-meter-track {
-      width: 100%;
-      height: 12px;
-      border-radius: 999px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(226, 184, 75, 0.25);
-      overflow: hidden;
-      margin: 10px 0 8px;
-    }
-
-    .glad-meter-fill {
-      height: 100%;
-      width: 0%;
-      border-radius: 999px;
-      background: linear-gradient(90deg, #4ade80, #e2b84b, #f87171);
-      transition: width 0.55s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-
-    .glad-bpm-pulse {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 56px;
-      height: 56px;
-      border-radius: 50%;
-      border: 2px solid var(--glad-gold);
-      background: rgba(158, 36, 36, 0.28);
-      font-size: 1.5rem;
-      transition: transform 0.14s ease;
-    }
-
-    .glad-bpm-pulse.beat {
-      transform: scale(1.18);
-    }
-
-    .glad-quiz-card {
-      padding: 15px 16px;
-      border-radius: 14px;
-      border: 1px solid rgba(226, 184, 75, 0.25);
-      background: rgba(15, 11, 8, 0.86);
-      margin-bottom: 12px;
-    }
-
-    .glad-quiz-options {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 8px;
-      margin-top: 10px;
-    }
-
-    .glad-option-btn {
-      appearance: none;
-      text-align: left;
-      padding: 10px 12px;
-      border-radius: 11px;
-      border: 1.2px solid rgba(226, 184, 75, 0.26);
-      background: rgba(31, 23, 17, 0.9);
-      color: var(--glad-text);
-      font-size: 0.86rem;
-      cursor: pointer;
-      transition: all 0.18s ease;
-    }
-
-    .glad-option-btn:hover {
-      border-color: var(--glad-gold);
-      background: rgba(226, 184, 75, 0.12);
-    }
-
-    .glad-option-btn.selected {
-      background: linear-gradient(135deg, rgba(226, 184, 75, 0.28), rgba(158, 36, 36, 0.28));
-      border-color: var(--glad-gold-bright);
-      color: #fff9ee;
-      font-weight: 700;
-    }
-
-    /* TOMBOL & FILTER */
-    .glad-filter-row {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-
-    .glad-filter-chip {
-      appearance: none;
-      border: 1.2px solid rgba(226, 184, 75, 0.34);
-      background: var(--glad-surface);
-      color: var(--glad-muted);
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 0.84rem;
-      font-weight: 700;
-      cursor: pointer;
-      transition: all 0.2s ease;
-    }
-
-    .glad-filter-chip.active,
-    .glad-filter-chip:hover {
-      background: var(--glad-gold);
-      border-color: var(--glad-gold-bright);
-      color: #150f09;
-    }
-
-    .glad-btn {
+    /* TOMBOL & FILTER GAYA BLOCK */
+    .mc-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      padding: 9px 14px;
-      border-radius: 11px;
-      border: 1.2px solid rgba(226, 184, 75, 0.45);
-      background: rgba(226, 184, 75, 0.14);
-      color: #fff7e6;
-      font-size: 0.85rem;
-      font-weight: 700;
+      padding: 8px 13px;
+      background: var(--mc-slot);
+      border: 2px solid #555568;
+      box-shadow: inset 0 2px 0 rgba(255, 255, 255, 0.1), 0 3px 0 #0d0d10;
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 800;
       text-decoration: none;
       cursor: pointer;
-      transition: transform 0.18s cubic-bezier(0.22, 1, 0.36, 1), background 0.2s ease, border-color 0.2s ease;
+      transition: transform 0.12s ease, border-color 0.14s ease, background 0.14s ease;
     }
 
-    .glad-btn:hover {
+    .mc-btn:hover {
       transform: translateY(-2px);
-      background: rgba(226, 184, 75, 0.26);
-      border-color: var(--glad-gold-bright);
+      border-color: var(--mc-diamond);
     }
 
-    .glad-btn-primary {
-      background: linear-gradient(135deg, #e2b84b, #b78823);
-      border-color: var(--glad-gold-bright);
-      color: #161009;
+    .mc-btn:active {
+      transform: translateY(1px);
     }
 
-    .glad-btn-primary:hover {
-      background: linear-gradient(135deg, #ecc55d, #c6942a);
+    .mc-btn-grass {
+      background: var(--mc-grass-dark);
+      border-color: #7cd44c;
+      color: #fff;
     }
 
-    .glad-btn-maps {
-      background: linear-gradient(135deg, #2b8a5b, #1d5e3e);
-      border-color: rgba(134, 239, 172, 0.4);
-      color: #ffffff;
+    .mc-btn-rbx {
+      background: #0d6e47;
+      border-color: #36e89d;
+      color: #e9fff5;
     }
 
-    .glad-actions {
+    .mc-btn-maps {
+      background: #1d5c3c;
+      border-color: #5ee69f;
+      color: #fff;
+    }
+
+    .mc-actions {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
-      margin-top: 10px;
+      margin-top: 8px;
+    }
+
+    .mc-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mc-filter-btn {
+      appearance: none;
+      padding: 7px 13px;
+      background: var(--mc-slot);
+      border: 2px solid #434352;
+      color: var(--mc-muted);
+      font-size: 0.83rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.14s ease;
+    }
+
+    .mc-filter-btn.active,
+    .mc-filter-btn:hover {
+      background: var(--mc-grass);
+      border-color: #9be870;
+      color: #0e1709;
+    }
+
+    /* FITUR KESEHATAN & KUESIONER */
+    .mc-tool-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 14px;
+    }
+
+    .mc-tab-btn {
+      appearance: none;
+      padding: 9px 15px;
+      background: var(--mc-slot);
+      border: 2px solid #464657;
+      color: var(--mc-muted);
+      font-size: 0.86rem;
+      font-weight: 800;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .mc-tab-btn.active {
+      background: #1e4d49;
+      border-color: var(--mc-diamond);
+      color: #fff;
+    }
+
+    .mc-tool-panel {
+      display: none;
+      background: var(--mc-panel);
+      border: 3px solid #414150;
+      box-shadow: 0 0 0 2px #0d0d10;
+      padding: 20px;
+      animation: mcFadeIn 0.24s ease;
+    }
+
+    .mc-tool-panel.active {
+      display: block;
+    }
+
+    @keyframes mcFadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .mc-form-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .mc-field label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 800;
+      color: var(--mc-gold);
+      margin-bottom: 5px;
+    }
+
+    .mc-input, .mc-select {
+      width: 100%;
+      padding: 9px 11px;
+      background: #121216;
+      border: 2px solid #444455;
+      color: #fff;
+      font-size: 0.9rem;
+      outline: none;
+    }
+
+    .mc-input:focus, .mc-select:focus {
+      border-color: var(--mc-diamond);
+    }
+
+    .mc-result-box {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #141419;
+      border: 2px solid #464657;
+    }
+
+    .mc-meter-track {
+      width: 100%;
+      height: 12px;
+      background: #25252e;
+      border: 2px solid #494959;
+      margin: 9px 0 7px;
+      overflow: hidden;
+    }
+
+    .mc-meter-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #5da636, #ffd23f, #ff5e5e);
+      transition: width 0.45s ease;
+    }
+
+    .mc-quiz-card {
+      padding: 13px 15px;
+      background: #15151b;
+      border: 2px solid #353543;
+      margin-bottom: 10px;
+    }
+
+    .mc-quiz-opts {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 8px;
+      margin-top: 9px;
+    }
+
+    .mc-opt-btn {
+      appearance: none;
+      text-align: left;
+      padding: 9px 11px;
+      background: var(--mc-slot);
+      border: 2px solid #424252;
+      color: #fff;
+      font-size: 0.84rem;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .mc-opt-btn.selected {
+      background: #224722;
+      border-color: #9be870;
+      color: #e8ffd9;
     }
 
     /* SCROLL REVEAL */
-    .glad-reveal {
+    .mc-reveal {
       opacity: 0;
-      transform: translateY(18px);
-      transition: opacity 0.6s cubic-bezier(0.22, 1, 0.36, 1), transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+      transform: translateY(14px);
+      transition: opacity 0.48s ease, transform 0.48s ease;
     }
 
-    .glad-reveal.shown {
+    .mc-reveal.shown {
       opacity: 1;
       transform: translateY(0);
     }
 
     /* MODAL */
-    .glad-modal {
+    .mc-modal {
       position: fixed;
       inset: 0;
-      z-index: 999;
+      z-index: 9998;
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 18px;
-      background: rgba(7, 5, 4, 0.85);
-      backdrop-filter: blur(6px);
+      padding: 16px;
+      background: rgba(6, 6, 8, 0.84);
+      backdrop-filter: blur(4px);
     }
 
-    .glad-modal.open {
+    .mc-modal.open {
       display: flex;
-      animation: gladModalOpen 0.26s cubic-bezier(0.22, 1, 0.36, 1);
+      animation: mcFadeIn 0.2s ease;
     }
 
-    @keyframes gladModalOpen {
-      from { opacity: 0; transform: scale(0.95); }
-      to { opacity: 1; transform: scale(1); }
-    }
-
-    .glad-modal-card {
+    .mc-modal-card {
       width: 100%;
-      max-width: 700px;
-      border-radius: 20px;
-      border: 1.5px solid var(--glad-gold);
-      background: #17120e;
-      padding: 20px;
-      color: var(--glad-text);
-      box-shadow: 0 26px 64px rgba(0, 0, 0, 0.7);
+      max-width: 680px;
+      background: var(--mc-panel);
+      border: 3px solid var(--mc-diamond);
+      box-shadow: 0 0 0 3px #0c0c0f, 0 24px 60px rgba(0, 0, 0, 0.7);
+      padding: 18px;
+      color: #fff;
     }
 
-    .glad-modal-img {
+    .mc-modal-img {
       width: 100%;
-      max-height: 56vh;
+      max-height: 55vh;
       object-fit: contain;
-      border-radius: 12px;
-      background: #0c0907;
-      border: 1px solid rgba(226, 184, 75, 0.26);
-      margin-bottom: 12px;
+      background: #101014;
+      border: 2px solid #3c3c4b;
+      margin-bottom: 10px;
       display: block;
     }
 
-    .glad-footer {
-      margin-top: 32px;
-      padding: 22px 0 34px;
-      border-top: 1px solid rgba(226, 184, 75, 0.25);
+    .mc-footer {
+      margin-top: 28px;
+      padding: 20px 0 30px;
+      border-top: 3px solid #32323f;
       text-align: center;
-      color: var(--glad-muted);
-      font-size: 0.86rem;
+      color: var(--mc-muted);
+      font-size: 0.84rem;
     }
   `;
   document.head.appendChild(style);
 }
 
 // ==========================================
-// RENDER HALAMAN PORTOFOLIO GLADIATOR LENGKAP
+// RENDER HALAMAN UTAMA (FOTO PROFIL + HOBI + FAVORIT + FITUR + PENDIDIKAN)
 // ==========================================
-function buildGladiatorPortfolio() {
-  injectGladiatorLuxuryStyles();
-  document.body.classList.add("glad-body");
+function buildMinecraftRobloxSite() {
+  injectMinecraftRobloxStyles();
+  document.body.classList.add("mc-rbx-body");
 
   const personalCards = [...ALFREDO_PROFILE.hobbies, ALFREDO_PROFILE.favoriteFood];
 
   document.body.innerHTML = `
-    <!-- ANIMASI TIRAI PEMBUKA HALAMAN -->
-    <div class="glad-curtain-overlay" aria-hidden="true">
-      <div class="glad-curtain-panel left"></div>
-      <div class="glad-curtain-panel right"></div>
-    </div>
-    <div class="glad-curtain-emblem" aria-hidden="true">ALFREDO • GLADIUS</div>
+    <!-- LAYER JATUH ELEMEN ROBLOX -->
+    <div id="roblox-drop-layer" aria-hidden="true"></div>
 
-    <header class="glad-topbar">
-      <div class="glad-container glad-topbar-inner">
-        <a href="#profil" class="glad-brand">
-          <span class="glad-shield">IX</span>
-          <span>ALFREDO.PORTFOLIO</span>
+    <!-- ANIMASI PEMBUKA HALAMAN (OPEN) -->
+    <div class="mc-open-gate" aria-hidden="true">
+      <div class="mc-gate-half top"></div>
+      <div class="mc-gate-half bottom"></div>
+    </div>
+    <div class="mc-gate-badge" aria-hidden="true">⛏️ ALFREDO • CRAFT &amp; ROBLOX MODE</div>
+
+    <header class="mc-topbar">
+      <div class="mc-container mc-topbar-inner">
+        <a href="#profil" class="mc-brand">
+          <span class="mc-grass-cube" aria-hidden="true"></span>
+          <span>ALFREDO.CRAFT</span>
         </a>
-        <nav class="glad-nav" aria-label="Navigasi Utama">
+        <nav class="mc-nav" aria-label="Navigasi Utama">
           <a href="#profil">Profil</a>
           <a href="#hobi-favorit">Hobi &amp; Favorit</a>
-          <a href="#fitur-interaktif">Kesehatan &amp; Kuesioner</a>
+          <a href="#fitur-tambahan">Kesehatan &amp; Kuesioner</a>
           <a href="#pendidikan">Pendidikan &amp; Maps</a>
+          <button type="button" id="mc-btn-rbx-drop" class="mc-btn mc-btn-rbx">💎 Roblox Drop</button>
+          <button type="button" id="mc-btn-sound" class="mc-btn mc-btn-grass">🔊 MC Sound: ON</button>
         </nav>
       </div>
     </header>
 
-    <main class="glad-container">
-      <!-- HERO PROFIL + HOBI & MAKANAN FAVORIT DI HALAMAN UTAMA -->
-      <section id="profil" class="glad-hero glad-reveal">
-        <div class="glad-hero-card">
-          <span class="glad-tag">⚔️ Classic Gladiator Edition • Personal Site</span>
-          <h1 class="glad-hero-title">${escapeHtml(ALFREDO_PROFILE.name)}</h1>
-          <p class="glad-hero-desc">
-            ${escapeHtml(ALFREDO_PROFILE.role)} — ${escapeHtml(ALFREDO_PROFILE.motto)}
-          </p>
+    <main class="mc-container">
+      <!-- HERO + FOTO PROFIL + HOBI & MAKANAN FAVORIT -->
+      <section id="profil" class="mc-hero mc-reveal">
+        <div class="mc-hero-box">
+          <div class="mc-hero-top">
+            <div class="mc-avatar-frame" id="mc-avatar-trigger" title="Klik untuk melihat foto profil">
+              <img
+                src="${escapeHtml(ALFREDO_PROFILE.avatar)}"
+                alt="Foto Profil ${escapeHtml(ALFREDO_PROFILE.name)}"
+                onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
+              />
+              <div class="mc-img-placeholder">
+                <strong>Foto Profil</strong>
+                <span>Taruh di <code>${escapeHtml(ALFREDO_PROFILE.avatar)}</code></span>
+              </div>
+            </div>
 
-          <div class="glad-highlight-grid">
-            <div class="glad-highlight-box">
-              <span class="glad-highlight-kicker">🏍️ HOBI • NGABERS &amp; MODIF MOTOR</span>
-              <p class="glad-highlight-name">Ngabers &amp; Modifikasi Motor</p>
-              <p class="glad-highlight-text">Menyukai suasana ngabers serta rombakan dan detail tampilan motor.</p>
+            <div>
+              <span class="mc-tag">⛏️ MINECRAFT &amp; ROBLOX EDITION</span>
+              <h1 class="mc-hero-name">${escapeHtml(ALFREDO_PROFILE.name)}</h1>
+              <p class="mc-hero-sub">
+                ${escapeHtml(ALFREDO_PROFILE.role)} — ${escapeHtml(ALFREDO_PROFILE.motto)}
+              </p>
+              <div class="mc-hero-actions">
+                <button type="button" id="mc-btn-preview-avatar" class="mc-btn">🖼️ Lihat Foto Profil</button>
+                <button type="button" id="mc-btn-burst-2" class="mc-btn mc-btn-rbx">🪙 Lempar Robux &amp; Gem</button>
+              </div>
             </div>
-            <div class="glad-highlight-box">
-              <span class="glad-highlight-kicker">🎨 HOBI • MENGGAMBAR</span>
-              <p class="glad-highlight-name">Menggambar &amp; Visual Sketch</p>
-              <p class="glad-highlight-text">Senang menuangkan ide, karakter, dan konsep visual ke dalam gambar.</p>
+          </div>
+
+          <!-- HOBI (NGABERS/MODIF MOTOR & MENGGAMBAR) + MAKANAN FAVORIT (NASI GORENG) DI DEKAT PROFIL -->
+          <div class="mc-quick-grid">
+            <div class="mc-quick-slot" data-jump-personal="modif-motor">
+              <span class="mc-quick-label">🏍️ HOBI • NGABERS &amp; MODIF MOTOR</span>
+              <p class="mc-quick-title">Ngabers &amp; Modifikasi Motor</p>
+              <p class="mc-quick-desc">Menyukai suasana ngabers serta detail rombakan dan modifikasi motor.</p>
             </div>
-            <div class="glad-highlight-box">
-              <span class="glad-highlight-kicker">🍛 MAKANAN FAVORIT</span>
-              <p class="glad-highlight-name">${escapeHtml(ALFREDO_PROFILE.favoriteFood.title)}</p>
-              <p class="glad-highlight-text">${escapeHtml(ALFREDO_PROFILE.favoriteFood.note)}</p>
+            <div class="mc-quick-slot" data-jump-personal="menggambar">
+              <span class="mc-quick-label">🎨 HOBI • MENGGAMBAR</span>
+              <p class="mc-quick-title">Menggambar &amp; Visual Sketch</p>
+              <p class="mc-quick-desc">Menuangkan ide, karakter, dan coretan visual ke dalam gambar.</p>
+            </div>
+            <div class="mc-quick-slot" data-jump-personal="nasi-goreng">
+              <span class="mc-quick-label">🍛 MAKANAN FAVORIT</span>
+              <p class="mc-quick-title">${escapeHtml(ALFREDO_PROFILE.favoriteFood.title)}</p>
+              <p class="mc-quick-desc">${escapeHtml(ALFREDO_PROFILE.favoriteFood.note)}</p>
             </div>
           </div>
         </div>
       </section>
 
-      <!-- BAGIAN DETAIL HOBI & MAKANAN FAVORIT -->
-      <section id="hobi-favorit" class="glad-section glad-reveal">
-        <div class="glad-section-header">
+      <!-- DETAIL HOBI & MAKANAN FAVORIT (DENGAN SLOT IMAGE TETAP ADA) -->
+      <section id="hobi-favorit" class="mc-section mc-reveal">
+        <div class="mc-section-head">
           <div>
-            <h2 class="glad-section-title">Hobi &amp; Makanan Favorit Alfredo</h2>
-            <p class="glad-section-sub">Klik gambar atau tombol detail untuk membuka preview dengan animasi halus.</p>
+            <h2 class="mc-section-title">Hobi &amp; Makanan Favorit Alfredo</h2>
+            <p class="mc-section-sub">Slot gambar siap diisi asetmu di folder <code>assets/</code> dan bisa diklik untuk diperbesar.</p>
           </div>
         </div>
-        <div id="glad-personal-grid" class="glad-cards-grid"></div>
+        <div id="mc-personal-grid" class="mc-cards-grid"></div>
       </section>
 
-      <!-- FITUR INTERAKTIF: IDEAL TB/BB, DETAK JANTUNG, & KUESIONER -->
-      <section id="fitur-interaktif" class="glad-section glad-reveal">
-        <div class="glad-section-header">
+      <!-- FITUR TAMBAHAN: IDEAL TB/BB, DETAK JANTUNG (BPM), & KUESIONER UMUM -->
+      <section id="fitur-tambahan" class="mc-section mc-reveal">
+        <div class="mc-section-head">
           <div>
-            <h2 class="glad-section-title">Pusat Cek Kesehatan &amp; Kuesioner</h2>
-            <p class="glad-section-sub">Fitur tambahan untuk cek berat badan ideal, detak jantung (BPM), dan kuesioner umum.</p>
+            <h2 class="mc-section-title">Fitur Cek Kesehatan &amp; Kuesioner</h2>
+            <p class="mc-section-sub">Hitung berat badan ideal, cek detak jantung (BPM), dan isi kuesioner pertanyaan umum.</p>
           </div>
         </div>
 
-        <div class="glad-tools-tabs" role="tablist" aria-label="Pilih Fitur">
-          <button type="button" class="glad-tab-btn active" data-tool="bmi">⚖️ Cek Ideal TB &amp; BB</button>
-          <button type="button" class="glad-tab-btn" data-tool="bpm">💓 Detak Jantung (BPM)</button>
-          <button type="button" class="glad-tab-btn" data-tool="quiz">📝 Kuesioner Umum</button>
+        <div class="mc-tool-tabs" role="tablist" aria-label="Pilih Fitur">
+          <button type="button" class="mc-tab-btn active" data-tool="bmi">⚖️ Cek Ideal TB &amp; BB</button>
+          <button type="button" class="mc-tab-btn" data-tool="bpm">💓 Detak Jantung (BPM)</button>
+          <button type="button" class="mc-tab-btn" data-tool="quiz">📝 Kuesioner Umum</button>
         </div>
 
-        <!-- FITUR 1: CEK IDEAL TINGGI & BERAT BADAN -->
-        <div id="tool-bmi" class="glad-tool-panel active">
-          <h3 style="margin:0 0 6px;color:#fff8eb;">Kalkulator Tinggi Badan, Berat Badan Ideal &amp; BMI</h3>
-          <p class="glad-section-sub" style="margin-bottom:14px;">
-            Masukkan tinggi badan (cm) dan berat badan (kg) untuk melihat perkiraan berat badan ideal dan posisi BMI.
+        <!-- FITUR 1: IDEAL TINGGI & BERAT BADAN -->
+        <div id="tool-bmi" class="mc-tool-panel active">
+          <h3 style="margin:0 0 6px;color:#fff;">Cek Ideal Tinggi Badan &amp; Berat Badan</h3>
+          <p class="mc-section-sub" style="margin-bottom:12px;">
+            Masukkan tinggi badan (cm) dan berat badan (kg) untuk melihat posisi BMI dan perkiraan berat ideal.
           </p>
-          <div class="glad-form-grid">
-            <div class="glad-field">
+          <div class="mc-form-grid">
+            <div class="mc-field">
               <label for="bmi-height">Tinggi Badan (cm)</label>
-              <input type="number" id="bmi-height" class="glad-input" min="100" max="240" value="170" />
+              <input type="number" id="bmi-height" class="mc-input" min="100" max="240" value="170" />
             </div>
-            <div class="glad-field">
+            <div class="mc-field">
               <label for="bmi-weight">Berat Badan (kg)</label>
-              <input type="number" id="bmi-weight" class="glad-input" min="25" max="250" value="62" />
+              <input type="number" id="bmi-weight" class="mc-input" min="25" max="250" value="62" />
             </div>
-            <div class="glad-field">
-              <label for="bmi-gender">Gender (Rumus Broca)</label>
-              <select id="bmi-gender" class="glad-select">
+            <div class="mc-field">
+              <label for="bmi-gender">Gender (Broca)</label>
+              <select id="bmi-gender" class="mc-select">
                 <option value="male">Laki-laki</option>
                 <option value="female">Perempuan</option>
               </select>
             </div>
           </div>
-          <button type="button" id="btn-calc-bmi" class="glad-btn glad-btn-primary">⚖️ Hitung Ideal Sekarang</button>
+          <button type="button" id="btn-calc-bmi" class="mc-btn mc-btn-grass">⚖️ Hitung Ideal</button>
 
-          <div id="bmi-result" class="glad-result-box">
-            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px;">
+          <div id="bmi-result" class="mc-result-box">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px;">
               <div>
-                <div style="font-size:0.8rem;color:#d4af37;font-weight:700;">HASIL ANALISIS</div>
-                <div id="bmi-summary-text" style="font-size:1.05rem;font-weight:700;margin-top:3px;">-</div>
+                <div style="font-size:0.76rem;color:#ffd23f;font-weight:800;">HASIL</div>
+                <div id="bmi-summary-text" style="font-size:1rem;font-weight:800;margin-top:2px;">-</div>
               </div>
               <div style="text-align:right;">
-                <div style="font-size:0.8rem;color:#cbbba6;">Skor BMI</div>
-                <div id="bmi-score-text" style="font-size:1.25rem;font-weight:700;color:#ffe08a;">-</div>
+                <div style="font-size:0.76rem;color:#c2c2cf;">BMI</div>
+                <div id="bmi-score-text" style="font-size:1.2rem;font-weight:900;color:#4be8dc;">-</div>
               </div>
             </div>
-            <div class="glad-meter-track">
-              <div id="bmi-meter-fill" class="glad-meter-fill"></div>
+            <div class="mc-meter-track">
+              <div id="bmi-meter-fill" class="mc-meter-fill"></div>
             </div>
-            <div id="bmi-detail-text" style="font-size:0.88rem;color:#cbbba6;line-height:1.5;"></div>
+            <div id="bmi-detail-text" style="font-size:0.86rem;color:#c2c2cf;line-height:1.45;"></div>
           </div>
         </div>
 
-        <!-- FITUR 2: DETAK JANTUNG (BPM) & ZONA AKTIVITAS -->
-        <div id="tool-bpm" class="glad-tool-panel">
-          <h3 style="margin:0 0 6px;color:#fff8eb;">Cek Detak Jantung (BPM) &amp; Zona Latihan</h3>
-          <p class="glad-section-sub" style="margin-bottom:14px;">
-            Hitung estimasi zona detak jantung berdasarkan usia &amp; aktivitas, atau tekan tombol <strong>Ketuk Denyut</strong> mengikuti detak nadimu.
+        <!-- FITUR 2: DETAK JANTUNG (BPM) -->
+        <div id="tool-bpm" class="mc-tool-panel">
+          <h3 style="margin:0 0 6px;color:#fff;">Cek Detak Jantung (BPM) &amp; Tap Denyut</h3>
+          <p class="mc-section-sub" style="margin-bottom:12px;">
+            Hitung zona BPM berdasarkan usia &amp; kondisi, atau ketuk tombol <strong>Ketuk Denyut</strong> mengikuti nadimu.
           </p>
-          <div class="glad-form-grid">
-            <div class="glad-field">
+          <div class="mc-form-grid">
+            <div class="mc-field">
               <label for="bpm-age">Usia (Tahun)</label>
-              <input type="number" id="bpm-age" class="glad-input" min="10" max="100" value="19" />
+              <input type="number" id="bpm-age" class="mc-input" min="10" max="100" value="19" />
             </div>
-            <div class="glad-field">
-              <label for="bpm-activity">Kondisi Saat Ini</label>
-              <select id="bpm-activity" class="glad-select">
+            <div class="mc-field">
+              <label for="bpm-activity">Kondisi Aktivitas</label>
+              <select id="bpm-activity" class="mc-select">
                 <option value="rest">Istirahat / Santai</option>
-                <option value="light">Aktivitas Ringan / Jalan</option>
-                <option value="moderate">Olahraga Sedang</option>
-                <option value="vigorous">Latihan Intens / Berat</option>
+                <option value="light">Ringan / Jalan</option>
+                <option value="moderate">Sedang / Aerobik</option>
+                <option value="vigorous">Intens / Keras</option>
               </select>
             </div>
           </div>
-
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:12px;">
-            <button type="button" id="btn-calc-bpm-zone" class="glad-btn glad-btn-primary">💓 Hitung Zona BPM</button>
-            <button type="button" id="btn-tap-bpm" class="glad-btn">👆 Ketuk Denyut (Tap BPM)</button>
-            <button type="button" id="btn-reset-tap-bpm" class="glad-btn">Reset Ketukan</button>
-            <div id="bpm-heart-icon" class="glad-bpm-pulse" aria-hidden="true">❤️</div>
+          <div class="mc-actions">
+            <button type="button" id="btn-calc-bpm" class="mc-btn mc-btn-grass">💓 Hitung Zona BPM</button>
+            <button type="button" id="btn-tap-bpm" class="mc-btn mc-btn-rbx">👆 Ketuk Denyut</button>
+            <button type="button" id="btn-reset-bpm" class="mc-btn">Reset Ketukan</button>
           </div>
-
-          <div id="bpm-result" class="glad-result-box">
-            <div id="bpm-zone-headline" style="font-size:1.05rem;font-weight:700;color:#ffe08a;">-</div>
-            <p id="bpm-zone-desc" style="margin:6px 0 0;font-size:0.89rem;color:#cbbba6;line-height:1.5;"></p>
-            <p id="bpm-tap-readout" style="margin:8px 0 0;font-size:0.88rem;color:#f8f1e6;">
-              Ketukan manual: <strong>0</strong> ketukan • Rata-rata: <strong>-</strong> BPM
-            </p>
+          <div id="bpm-result" class="mc-result-box">
+            <div id="bpm-zone-headline" style="font-size:1rem;font-weight:800;color:#ffd23f;">-</div>
+            <p id="bpm-zone-desc" style="margin:5px 0 0;font-size:0.86rem;color:#c2c2cf;line-height:1.45;"></p>
+            <p id="bpm-tap-readout" style="margin:7px 0 0;font-size:0.86rem;color:#fff;"></p>
           </div>
         </div>
 
-        <!-- FITUR 3: KUESIONER / PERTANYAAN UMUM -->
-        <div id="tool-quiz" class="glad-tool-panel">
-          <h3 style="margin:0 0 6px;color:#fff8eb;">Kuesioner Pertanyaan Umum</h3>
-          <p class="glad-section-sub" style="margin-bottom:14px;">
-            Jawab pertanyaan umum di bawah untuk melihat ringkasan gaya keseharian dan fokus aktivitasmu.
+        <!-- FITUR 3: KUESIONER UMUM -->
+        <div id="tool-quiz" class="mc-tool-panel">
+          <h3 style="margin:0 0 6px;color:#fff;">Kuesioner Pertanyaan Umum</h3>
+          <p class="mc-section-sub" style="margin-bottom:12px;">
+            Pilih jawaban yang paling sesuai untuk melihat ringkasan kebiasaan &amp; ritme harianmu.
           </p>
-          <div id="glad-quiz-list"></div>
-          <div class="glad-actions">
-            <button type="button" id="btn-submit-quiz" class="glad-btn glad-btn-primary">📜 Lihat Hasil Kuesioner</button>
-            <button type="button" id="btn-reset-quiz" class="glad-btn">Reset Jawaban</button>
+          <div id="mc-quiz-list"></div>
+          <div class="mc-actions">
+            <button type="button" id="btn-submit-quiz" class="mc-btn mc-btn-grass">📜 Cek Hasil Kuesioner</button>
+            <button type="button" id="btn-reset-quiz" class="mc-btn">Reset</button>
           </div>
-          <div id="quiz-result-box" class="glad-result-box" style="display:none;">
-            <div id="quiz-result-title" style="font-size:1.06rem;font-weight:700;color:#ffe08a;"></div>
-            <p id="quiz-result-desc" style="margin:6px 0 0;font-size:0.89rem;color:#cbbba6;line-height:1.5;"></p>
+          <div id="quiz-result-box" class="mc-result-box" style="display:none;">
+            <div id="quiz-result-title" style="font-size:1rem;font-weight:800;color:#ffd23f;"></div>
+            <p id="quiz-result-desc" style="margin:5px 0 0;font-size:0.86rem;color:#c2c2cf;line-height:1.45;"></p>
           </div>
         </div>
       </section>
 
-      <!-- RIWAYAT PENDIDIKAN + GOOGLE MAPS -->
-      <section id="pendidikan" class="glad-section glad-reveal">
-        <div class="glad-section-header">
+      <!-- RIWAYAT PENDIDIKAN + GOOGLE MAPS (DENGAN SLOT IMAGE TETAP ADA) -->
+      <section id="pendidikan" class="mc-section mc-reveal">
+        <div class="mc-section-head">
           <div>
-            <h2 class="glad-section-title">Riwayat Pendidikan &amp; Google Maps</h2>
-            <p class="glad-section-sub">Filter jenjang pendidikan dan buka lokasi langsung di Google Maps.</p>
+            <h2 class="mc-section-title">Riwayat Pendidikan &amp; Google Maps</h2>
+            <p class="mc-section-sub">Filter jenjang pendidikan, lihat foto lokasi, dan buka Google Maps.</p>
           </div>
         </div>
 
-        <div class="glad-filter-row" role="tablist" aria-label="Filter Jenjang Pendidikan">
-          <button type="button" class="glad-filter-chip active" data-edu-filter="all">Semua</button>
-          <button type="button" class="glad-filter-chip" data-edu-filter="kuliah">Kuliah</button>
-          <button type="button" class="glad-filter-chip" data-edu-filter="sma">SMA</button>
-          <button type="button" class="glad-filter-chip" data-edu-filter="smp">SMP</button>
-          <button type="button" class="glad-filter-chip" data-edu-filter="sd">SD</button>
+        <div class="mc-filter-row" role="tablist" aria-label="Filter Jenjang">
+          <button type="button" class="mc-filter-btn active" data-edu-filter="all">Semua</button>
+          <button type="button" class="mc-filter-btn" data-edu-filter="kuliah">Kuliah</button>
+          <button type="button" class="mc-filter-btn" data-edu-filter="sma">SMA</button>
+          <button type="button" class="mc-filter-btn" data-edu-filter="smp">SMP</button>
+          <button type="button" class="mc-filter-btn" data-edu-filter="sd">SD</button>
         </div>
 
-        <div id="glad-edu-grid" class="glad-cards-grid"></div>
+        <div id="mc-edu-grid" class="mc-cards-grid"></div>
       </section>
     </main>
 
-    <footer class="glad-footer">
-      <div class="glad-container">
-        ${escapeHtml(ALFREDO_PROFILE.name)} • Portofolio Personal • Tema Classic Gladiator
+    <footer class="mc-footer">
+      <div class="mc-container">
+        ${escapeHtml(ALFREDO_PROFILE.name)} • Tema Minecraft &amp; Roblox • Semua Slot Aset Gambar Aktif
       </div>
     </footer>
 
-    <!-- MODAL DETAIL & LIGHTBOX GAMBAR -->
-    <div id="glad-modal" class="glad-modal" aria-hidden="true">
-      <div class="glad-modal-card">
+    <!-- MODAL DETAIL & PREVIEW GAMBAR -->
+    <div id="mc-modal" class="mc-modal" aria-hidden="true">
+      <div class="mc-modal-card">
         <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;">
-          <span id="glad-modal-badge" class="glad-pill">Detail</span>
-          <button type="button" id="glad-modal-close" class="glad-btn">✕ Tutup</button>
+          <span id="mc-modal-badge" class="mc-badge">Detail</span>
+          <button type="button" id="mc-modal-close" class="mc-btn">✕ Tutup</button>
         </div>
-        <img id="glad-modal-img" class="glad-modal-img" src="" alt="" />
-        <h3 id="glad-modal-title" style="margin:0 0 6px;font-size:1.2rem;color:#fff9ee;"></h3>
-        <p id="glad-modal-sub" style="margin:0 0 8px;font-size:0.86rem;color:#e2b84b;"></p>
-        <p id="glad-modal-desc" style="margin:0;font-size:0.92rem;color:#d6c6b2;line-height:1.55;"></p>
-        <div id="glad-modal-extra" class="glad-actions"></div>
+        <img id="mc-modal-img" class="mc-modal-img" src="" alt="" />
+        <h3 id="mc-modal-title" style="margin:0 0 6px;font-size:1.15rem;color:#fff;"></h3>
+        <p id="mc-modal-sub" style="margin:0 0 6px;font-size:0.84rem;color:#4be8dc;"></p>
+        <p id="mc-modal-desc" style="margin:0;font-size:0.9rem;color:#c2c2cf;line-height:1.5;"></p>
+        <div id="mc-modal-extra" class="mc-actions"></div>
       </div>
     </div>
   `;
 
-  // Jalankan animasi pembuka tirai (open) sesaat setelah render
+  // Animasi buka tirai saat halaman dimuat
   requestAnimationFrame(() => {
     setTimeout(() => {
-      document.body.classList.add("glad-opened");
+      document.body.classList.add("mc-is-open");
+      playMinecraftClick("pop");
     }, 180);
   });
 
-  // Navigasi tab fitur (BMI / Detak Jantung / Kuesioner)
-  document.querySelectorAll(".glad-tab-btn[data-tool]").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const target = btn.dataset.tool;
-      if (!target) return;
-      document.querySelectorAll(".glad-tab-btn[data-tool]").forEach((b) => b.classList.remove("active"));
-      document.querySelectorAll(".glad-tool-panel").forEach((p) => p.classList.remove("active"));
-      btn.classList.add("active");
-      document.getElementById(`tool-${target}`)?.classList.add("active");
-    });
+  // Tombol suara & efek jatuh Robux
+  const soundBtn = document.getElementById("mc-btn-sound");
+  soundBtn?.addEventListener("click", () => {
+    mcSoundOn = !mcSoundOn;
+    soundBtn.textContent = mcSoundOn ? "🔊 MC Sound: ON" : "🔇 MC Sound: OFF";
+    if (mcSoundOn) playMinecraftClick("orb");
   });
 
-  // Render kartu hobi & makanan favorit
-  const personalGrid = document.getElementById("glad-personal-grid");
+  const triggerRbx = () => {
+    playMinecraftClick("orb");
+    spawnRobloxDropBurst(16);
+  };
+  document.getElementById("mc-btn-rbx-drop")?.addEventListener("click", triggerRbx);
+  document.getElementById("mc-btn-burst-2")?.addEventListener("click", triggerRbx);
+
+  // Efek suara klik umum saat mencet tombol/kartu/link di web
+  document.addEventListener("click", (e) => {
+    const interactive = e.target.closest("button, a, .mc-quick-slot, .mc-card-img-wrap, .mc-avatar-frame");
+    if (interactive && interactive.id !== "mc-btn-rbx-drop" && interactive.id !== "mc-btn-burst-2") {
+      playMinecraftClick("click");
+    }
+  });
+
+  // Preview foto profil
+  const openAvatarPreview = () => {
+    openMcModal({
+      badge: "FOTO PROFIL • ALFREDO",
+      image: ALFREDO_PROFILE.avatar,
+      title: ALFREDO_PROFILE.name,
+      sub: ALFREDO_PROFILE.role,
+      desc: `Taruh foto profilmu di ${ALFREDO_PROFILE.avatar} agar tampil di sini.`
+    });
+  };
+  document.getElementById("mc-avatar-trigger")?.addEventListener("click", openAvatarPreview);
+  document.getElementById("mc-btn-preview-avatar")?.addEventListener("click", openAvatarPreview);
+
+  // Render kartu hobi & makanan favorit + slot gambar
+  const personalGrid = document.getElementById("mc-personal-grid");
   if (personalGrid) {
     personalGrid.innerHTML = personalCards
       .map(
         (item) => `
-        <article class="glad-card" data-personal-id="${escapeHtml(item.id)}">
-          <div class="glad-card-photo" title="Klik untuk melihat gambar besar">
+        <article class="mc-card" id="card-${escapeHtml(item.id)}">
+          <div class="mc-card-img-wrap" title="Klik untuk memperbesar gambar">
             <img
               src="${escapeHtml(item.image)}"
               alt="${escapeHtml(item.title)}"
               onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <div class="glad-photo-empty">
-              <div>
-                <strong>${escapeHtml(item.title)}</strong><br/>
-                <span>Taruh foto di <code>${escapeHtml(item.image)}</code></span>
-              </div>
+            <div class="mc-img-placeholder">
+              <strong>${escapeHtml(item.title)}</strong>
+              <span>Taruh gambar di <code>${escapeHtml(item.image)}</code></span>
             </div>
           </div>
-          <div class="glad-card-content">
-            <span class="glad-pill">${escapeHtml(item.badge)}</span>
-            <h3 class="glad-card-heading">${escapeHtml(item.title)}</h3>
-            <p class="glad-card-desc">${escapeHtml(item.note)}</p>
-            <div class="glad-actions">
-              <button type="button" class="glad-btn" data-open-personal="${escapeHtml(item.id)}">
-                Buka Detail
+          <div class="mc-card-body">
+            <span class="mc-badge">${escapeHtml(item.badge)}</span>
+            <h3 class="mc-card-title">${escapeHtml(item.title)}</h3>
+            <p class="mc-card-text">${escapeHtml(item.note)}</p>
+            <div class="mc-actions">
+              <button type="button" class="mc-btn" data-open-personal="${escapeHtml(item.id)}">
+                Lihat Gambar
               </button>
             </div>
           </div>
@@ -1132,57 +1304,94 @@ function buildGladiatorPortfolio() {
       )
       .join("");
 
-    personalGrid.querySelectorAll("[data-personal-id]").forEach((card) => {
-      const found = personalCards.find((it) => it.id === card.dataset.personalId);
-      if (!found) return;
-      const openAction = () => {
-        openModalBox({
-          badge: found.badge,
-          image: found.image,
-          title: found.title,
-          desc: found.note
-        });
-      };
-      card.querySelector(".glad-card-photo")?.addEventListener("click", openAction);
-      card.querySelector("[data-open-personal]")?.addEventListener("click", openAction);
+    personalGrid.querySelectorAll("[data-open-personal]").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const found = personalCards.find((it) => it.id === btn.dataset.openPersonal);
+        if (found) {
+          openMcModal({
+            badge: found.badge,
+            image: found.image,
+            title: found.title,
+            desc: found.note
+          });
+        }
+      });
+    });
+
+    personalGrid.querySelectorAll(".mc-card-img-wrap").forEach((wrap) => {
+      wrap.addEventListener("click", () => {
+        const card = wrap.closest(".mc-card");
+        const id = card?.id?.replace("card-", "");
+        const found = personalCards.find((it) => it.id === id);
+        if (found) {
+          openMcModal({
+            badge: found.badge,
+            image: found.image,
+            title: found.title,
+            desc: found.note
+          });
+        }
+      });
     });
   }
 
-  // Render pendidikan + Google Maps
-  renderEducationList("all");
-  document.querySelectorAll("[data-edu-filter]").forEach((chip) => {
-    chip.addEventListener("click", () => {
-      document.querySelectorAll("[data-edu-filter]").forEach((c) => c.classList.remove("active"));
-      chip.classList.add("active");
-      renderEducationList(chip.dataset.eduFilter || "all");
+  // Lompat ke kartu hobi/makanan favorit dari slot cepat di dekat profil
+  document.querySelectorAll("[data-jump-personal]").forEach((slot) => {
+    slot.addEventListener("click", () => {
+      const targetCard = document.getElementById(`card-${slot.dataset.jumpPersonal}`);
+      targetCard?.scrollIntoView({ behavior: "smooth", block: "center" });
     });
   });
 
-  // Inisialisasi fitur BMI, Detak Jantung, Kuesioner, dan Scroll Reveal
-  initBmiCalculator();
-  initHeartRateTool();
-  initQuestionnaireTool();
-  initRevealObserver();
+  // Switch tab fitur (Ideal TB/BB, Detak Jantung, Kuesioner)
+  document.querySelectorAll(".mc-tab-btn[data-tool]").forEach((tab) => {
+    tab.addEventListener("click", () => {
+      const tool = tab.dataset.tool;
+      if (!tool) return;
+      document.querySelectorAll(".mc-tab-btn[data-tool]").forEach((t) => t.classList.remove("active"));
+      document.querySelectorAll(".mc-tool-panel").forEach((p) => p.classList.remove("active"));
+      tab.classList.add("active");
+      document.getElementById(`tool-${tool}`)?.classList.add("active");
+    });
+  });
+
+  // Render riwayat pendidikan + Google Maps
+  renderMcEducation("all");
+  document.querySelectorAll("[data-edu-filter]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll("[data-edu-filter]").forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      renderMcEducation(btn.dataset.eduFilter || "all");
+    });
+  });
+
+  initMcBmi();
+  initMcBpm();
+  initMcQuiz();
+  initMcReveal();
 }
 
 // ==========================================
-// MODAL DETAIL & LIGHTBOX
+// MODAL PREVIEW & DETAIL
 // ==========================================
-const gladModal = document.getElementById("glad-modal");
+const mcModal = document.getElementById("mc-modal");
 
-function openModalBox({ badge, image, title, sub = "", desc = "", extraHtml = "" }) {
-  if (!gladModal) return;
-  const badgeEl = document.getElementById("glad-modal-badge");
-  const imgEl = document.getElementById("glad-modal-img");
-  const titleEl = document.getElementById("glad-modal-title");
-  const subEl = document.getElementById("glad-modal-sub");
-  const descEl = document.getElementById("glad-modal-desc");
-  const extraEl = document.getElementById("glad-modal-extra");
+function openMcModal({ badge, image, title, sub = "", desc = "", extraHtml = "" }) {
+  if (!mcModal) return;
+  const badgeEl = document.getElementById("mc-modal-badge");
+  const imgEl = document.getElementById("mc-modal-img");
+  const titleEl = document.getElementById("mc-modal-title");
+  const subEl = document.getElementById("mc-modal-sub");
+  const descEl = document.getElementById("mc-modal-desc");
+  const extraEl = document.getElementById("mc-modal-extra");
 
   if (badgeEl) badgeEl.textContent = badge || "Detail";
   if (imgEl) {
     imgEl.src = image || "";
     imgEl.alt = title || "";
+    imgEl.onerror = () => {
+      imgEl.alt = "Gambar belum tersedia di folder assets";
+    };
   }
   if (titleEl) titleEl.textContent = title || "";
   if (subEl) {
@@ -1192,59 +1401,58 @@ function openModalBox({ badge, image, title, sub = "", desc = "", extraHtml = ""
   if (descEl) descEl.textContent = desc;
   if (extraEl) extraEl.innerHTML = extraHtml;
 
-  gladModal.classList.add("open");
-  gladModal.setAttribute("aria-hidden", "false");
+  mcModal.classList.add("open");
+  mcModal.setAttribute("aria-hidden", "false");
 }
 
-function closeModalBox() {
-  if (!gladModal) return;
-  gladModal.classList.remove("open");
-  gladModal.setAttribute("aria-hidden", "true");
+function closeMcModal() {
+  if (!mcModal) return;
+  mcModal.classList.remove("open");
+  mcModal.setAttribute("aria-hidden", "true");
 }
 
 document.addEventListener("click", (e) => {
-  if (e.target && e.target.id === "glad-modal-close") closeModalBox();
-  if (e.target && e.target.id === "glad-modal") closeModalBox();
+  if (e.target && (e.target.id === "mc-modal-close" || e.target.id === "mc-modal")) {
+    closeMcModal();
+  }
 });
 
 // ==========================================
-// RENDER PENDIDIKAN & GOOGLE MAPS
+// RENDER PENDIDIKAN + GOOGLE MAPS
 // ==========================================
-function renderEducationList(filter = "all") {
-  const eduGrid = document.getElementById("glad-edu-grid");
-  if (!eduGrid) return;
+function renderMcEducation(filter = "all") {
+  const grid = document.getElementById("mc-edu-grid");
+  if (!grid) return;
 
   const list = filter === "all"
     ? EDUCATION_DATA
     : EDUCATION_DATA.filter((item) => item.level === filter);
 
-  eduGrid.innerHTML = list
+  grid.innerHTML = list
     .map(
       (item) => `
-      <article class="glad-card">
-        <div class="glad-card-photo" title="Klik untuk detail">
+      <article class="mc-card">
+        <div class="mc-card-img-wrap" title="Klik untuk melihat detail">
           <img
             src="${escapeHtml(item.image)}"
             alt="${escapeHtml(item.title)}"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <div class="glad-photo-empty">
-            <div>
-              <strong>${escapeHtml(item.title)}</strong><br/>
-              <span>${escapeHtml(item.period)}</span>
-            </div>
+          <div class="mc-img-placeholder">
+            <strong>${escapeHtml(item.title)}</strong>
+            <span>Taruh di <code>${escapeHtml(item.image)}</code></span>
           </div>
         </div>
-        <div class="glad-card-content">
-          <span class="glad-pill">${escapeHtml(item.badge)} • ${escapeHtml(item.period)}</span>
-          <h3 class="glad-card-heading">${escapeHtml(item.title)}</h3>
-          <p class="glad-card-desc">${escapeHtml(item.address)}</p>
-          <div class="glad-actions">
-            <button type="button" class="glad-btn" data-edu-modal="${escapeHtml(item.id)}">
+        <div class="mc-card-body">
+          <span class="mc-badge">${escapeHtml(item.badge)} • ${escapeHtml(item.period)}</span>
+          <h3 class="mc-card-title">${escapeHtml(item.title)}</h3>
+          <p class="mc-card-text">${escapeHtml(item.address)}</p>
+          <div class="mc-actions">
+            <button type="button" class="mc-btn" data-mc-edu-detail="${escapeHtml(item.id)}">
               Detail &amp; Salin
             </button>
             <a
-              class="glad-btn glad-btn-maps"
+              class="mc-btn mc-btn-maps"
               href="${getGoogleMapsSearchUrl(item.address)}"
               target="_blank"
               rel="noopener noreferrer"
@@ -1258,20 +1466,20 @@ function renderEducationList(filter = "all") {
     )
     .join("");
 
-  eduGrid.querySelectorAll("[data-edu-modal]").forEach((btn) => {
+  grid.querySelectorAll("[data-mc-edu-detail]").forEach((btn) => {
     btn.addEventListener("click", () => {
-      const target = EDUCATION_DATA.find((d) => d.id === btn.dataset.eduModal);
+      const target = EDUCATION_DATA.find((d) => d.id === btn.dataset.mcEduDetail);
       if (!target) return;
-      openModalBox({
+      openMcModal({
         badge: `${target.badge} • ${target.period}`,
         image: target.image,
         title: target.title,
         sub: target.address,
         desc: target.note,
         extraHtml: `
-          <button type="button" class="glad-btn" id="glad-copy-address-btn">📋 Salin Alamat</button>
+          <button type="button" class="mc-btn" id="mc-copy-addr">📋 Salin Alamat</button>
           <a
-            class="glad-btn glad-btn-maps"
+            class="mc-btn mc-btn-maps"
             href="${getGoogleMapsSearchUrl(target.address)}"
             target="_blank"
             rel="noopener noreferrer"
@@ -1279,24 +1487,24 @@ function renderEducationList(filter = "all") {
             📍 Buka di Google Maps
           </a>
           <a
-            class="glad-btn"
+            class="mc-btn"
             href="${getGoogleMapsDirectionsUrl(target.address)}"
             target="_blank"
             rel="noopener noreferrer"
           >
             🧭 Petunjuk Arah
           </a>
-          <span id="glad-copy-msg" style="font-size:0.84rem;color:#ffe08a;align-self:center;"></span>
+          <span id="mc-copy-status" style="font-size:0.84rem;color:#4be8dc;align-self:center;"></span>
         `
       });
 
-      document.getElementById("glad-copy-address-btn")?.addEventListener("click", async () => {
-        const msgEl = document.getElementById("glad-copy-msg");
+      document.getElementById("mc-copy-addr")?.addEventListener("click", async () => {
+        const st = document.getElementById("mc-copy-status");
         try {
           await navigator.clipboard.writeText(target.address);
-          if (msgEl) msgEl.textContent = "Alamat tersalin!";
+          if (st) st.textContent = "Alamat disalin!";
         } catch {
-          if (msgEl) msgEl.textContent = "Gagal menyalin.";
+          if (st) st.textContent = "Gagal menyalin.";
         }
       });
     });
@@ -1304,176 +1512,158 @@ function renderEducationList(filter = "all") {
 }
 
 // ==========================================
-// FITUR 1: CEK IDEAL TINGGI & BERAT BADAN
+// FITUR 1: IDEAL TINGGI & BERAT BADAN
 // ==========================================
-function initBmiCalculator() {
-  const hInput = document.getElementById("bmi-height");
-  const wInput = document.getElementById("bmi-weight");
-  const gSelect = document.getElementById("bmi-gender");
-  const btn = document.getElementById("btn-calc-bmi");
+function initMcBmi() {
+  const hEl = document.getElementById("bmi-height");
+  const wEl = document.getElementById("bmi-weight");
+  const gEl = document.getElementById("bmi-gender");
+  const calcBtn = document.getElementById("btn-calc-bmi");
 
-  function computeBmi() {
-    const heightCm = Math.max(100, Math.min(240, Number(hInput?.value) || 170));
-    const weightKg = Math.max(25, Math.min(250, Number(wInput?.value) || 62));
-    const gender = gSelect?.value === "female" ? "female" : "male";
+  function runBmi() {
+    const hCm = Math.max(100, Math.min(240, Number(hEl?.value) || 170));
+    const wKg = Math.max(25, Math.min(250, Number(wEl?.value) || 62));
+    const gender = gEl?.value === "female" ? "female" : "male";
 
-    const heightM = heightCm / 100;
-    const bmi = weightKg / (heightM * heightM);
+    const hM = hCm / 100;
+    const bmi = wKg / (hM * hM);
+    const broca = gender === "male" ? (hCm - 100) * 0.9 : (hCm - 100) * 0.85;
+    const minKg = (18.5 * hM * hM).toFixed(1);
+    const maxKg = (24.9 * hM * hM).toFixed(1);
 
-    // Rumus Broca sederhana + rentang berat ideal sehat (BMI 18.5 - 24.9)
-    const brocaIdeal = gender === "male"
-      ? (heightCm - 100) * 0.9
-      : (heightCm - 100) * 0.85;
-    const minHealthyKg = (18.5 * heightM * heightM).toFixed(1);
-    const maxHealthyKg = (24.9 * heightM * heightM).toFixed(1);
-
-    let category = "Normal / Ideal";
-    if (bmi < 18.5) category = "Kurang Berat Badan (Underweight)";
-    else if (bmi >= 25 && bmi < 30) category = "Berlebih / Overweight";
-    else if (bmi >= 30) category = "Obesitas";
+    let status = "Normal / Ideal";
+    if (bmi < 18.5) status = "Kurang Berat Badan";
+    else if (bmi >= 25 && bmi < 30) status = "Berat Berlebih";
+    else if (bmi >= 30) status = "Obesitas";
 
     const pct = Math.max(6, Math.min(100, ((bmi - 14) / (36 - 14)) * 100));
 
-    const summaryEl = document.getElementById("bmi-summary-text");
-    const scoreEl = document.getElementById("bmi-score-text");
-    const meterEl = document.getElementById("bmi-meter-fill");
-    const detailEl = document.getElementById("bmi-detail-text");
+    const sumEl = document.getElementById("bmi-summary-text");
+    const scEl = document.getElementById("bmi-score-text");
+    const fillEl = document.getElementById("bmi-meter-fill");
+    const detEl = document.getElementById("bmi-detail-text");
 
-    if (summaryEl) summaryEl.textContent = `${category} (TB ${heightCm} cm • BB ${weightKg} kg)`;
-    if (scoreEl) scoreEl.textContent = bmi.toFixed(1);
-    if (meterEl) meterEl.style.width = `${pct}%`;
-    if (detailEl) {
-      detailEl.textContent =
-        `Estimasi berat badan ideal (Broca): ±${brocaIdeal.toFixed(1)} kg • Rentang berat badan sehat umum: ${minHealthyKg} – ${maxHealthyKg} kg. (Catatan: indikator umum, bukan diagnosis medis.)`;
+    if (sumEl) sumEl.textContent = `${status} • TB ${hCm} cm • BB ${wKg} kg`;
+    if (scEl) scEl.textContent = bmi.toFixed(1);
+    if (fillEl) fillEl.style.width = `${pct}%`;
+    if (detEl) {
+      detEl.textContent = `Perkiraan ideal (Broca): ±${broca.toFixed(1)} kg • Rentang sehat umum: ${minKg} – ${maxKg} kg.`;
     }
   }
 
-  btn?.addEventListener("click", computeBmi);
-  hInput?.addEventListener("input", computeBmi);
-  wInput?.addEventListener("input", computeBmi);
-  gSelect?.addEventListener("change", computeBmi);
-  computeBmi();
+  calcBtn?.addEventListener("click", runBmi);
+  hEl?.addEventListener("input", runBmi);
+  wEl?.addEventListener("input", runBmi);
+  gEl?.addEventListener("change", runBmi);
+  runBmi();
 }
 
 // ==========================================
-// FITUR 2: DETAK JANTUNG (BPM) & TAP DENYUT
+// FITUR 2: DETAK JANTUNG (BPM)
 // ==========================================
-function initHeartRateTool() {
-  const ageInput = document.getElementById("bpm-age");
-  const actSelect = document.getElementById("bpm-activity");
-  const calcBtn = document.getElementById("btn-calc-bpm-zone");
+function initMcBpm() {
+  const ageEl = document.getElementById("bpm-age");
+  const actEl = document.getElementById("bpm-activity");
+  const calcBtn = document.getElementById("btn-calc-bpm");
   const tapBtn = document.getElementById("btn-tap-bpm");
-  const resetTapBtn = document.getElementById("btn-reset-tap-bpm");
-  const heartEl = document.getElementById("bpm-heart-icon");
+  const resetBtn = document.getElementById("btn-reset-bpm");
+  let taps = [];
 
-  let tapTimestamps = [];
-
-  function calcZone() {
-    const age = Math.max(10, Math.min(100, Number(ageInput?.value) || 19));
+  function runZone() {
+    const age = Math.max(10, Math.min(100, Number(ageEl?.value) || 19));
     const maxHr = 220 - age;
-    const act = actSelect?.value || "rest";
+    const act = actEl?.value || "rest";
 
-    let label = "Zona Istirahat (Resting)";
+    let label = "Istirahat (Resting)";
     let low = 60;
     let high = 100;
-    let note = "Detak jantung istirahat dewasa umumnya berada di kisaran 60–100 BPM.";
+    let note = "Rentang detak jantung istirahat umum dewasa berada di 60–100 BPM.";
 
     if (act === "light") {
-      label = "Zona Ringan (50%–60% HRmax)";
+      label = "Aktivitas Ringan (50%–60% HRmax)";
       low = Math.round(maxHr * 0.5);
       high = Math.round(maxHr * 0.6);
-      note = "Cocok untuk pemanasan ringan dan aktivitas santai sehari-hari.";
+      note = "Cocok untuk gerak santai atau pemanasan.";
     } else if (act === "moderate") {
-      label = "Zona Sedang / Aerobik (60%–70% HRmax)";
+      label = "Aktivitas Sedang (60%–70% HRmax)";
       low = Math.round(maxHr * 0.6);
       high = Math.round(maxHr * 0.7);
-      note = "Zona nyaman untuk menjaga daya tahan kardio secara konsisten.";
+      note = "Zona nyaman untuk menjaga daya tahan tubuh.";
     } else if (act === "vigorous") {
-      label = "Zona Intens / Keras (70%–85% HRmax)";
+      label = "Aktivitas Intens (70%–85% HRmax)";
       low = Math.round(maxHr * 0.7);
       high = Math.round(maxHr * 0.85);
-      note = "Latihan intensitas tinggi; pastikan pemanasan cukup dan hidrasi terjaga.";
+      note = "Latihan berat; perhatikan pemanasan dan cairan tubuh.";
     }
 
-    const headlineEl = document.getElementById("bpm-zone-headline");
+    const headEl = document.getElementById("bpm-zone-headline");
     const descEl = document.getElementById("bpm-zone-desc");
-    if (headlineEl) headlineEl.textContent = `${label}: ${low} – ${high} BPM (Est. Maks: ${maxHr} BPM)`;
-    if (descEl) descEl.textContent = `${note} (Informasi edukasi umum, bukan pengganti pemeriksaan medis.)`;
+    if (headEl) headEl.textContent = `${label}: ${low} – ${high} BPM (Est. Maks: ${maxHr} BPM)`;
+    if (descEl) descEl.textContent = note;
   }
 
-  function updateTapReadout() {
-    const readoutEl = document.getElementById("bpm-tap-readout");
-    if (!readoutEl) return;
-    if (tapTimestamps.length < 2) {
-      readoutEl.innerHTML = `Ketukan manual: <strong>${tapTimestamps.length}</strong> ketukan • Rata-rata: <strong>-</strong> BPM (ketuk minimal 2x)`;
+  function renderTap() {
+    const outEl = document.getElementById("bpm-tap-readout");
+    if (!outEl) return;
+    if (taps.length < 2) {
+      outEl.innerHTML = `Ketukan: <strong>${taps.length}</strong> • Rata-rata: <strong>-</strong> BPM (ketuk minimal 2x)`;
       return;
     }
-    const intervals = [];
-    for (let i = 1; i < tapTimestamps.length; i++) {
-      intervals.push(tapTimestamps[i] - tapTimestamps[i - 1]);
-    }
-    const avgMs = intervals.reduce((a, b) => a + b, 0) / intervals.length;
+    const diffs = [];
+    for (let i = 1; i < taps.length; i++) diffs.push(taps[i] - taps[i - 1]);
+    const avgMs = diffs.reduce((a, b) => a + b, 0) / diffs.length;
     const bpm = Math.round(60000 / Math.max(250, avgMs));
-    readoutEl.innerHTML = `Ketukan manual: <strong>${tapTimestamps.length}</strong> ketukan • Rata-rata: <strong>${bpm} BPM</strong>`;
+    outEl.innerHTML = `Ketukan: <strong>${taps.length}</strong> • Rata-rata: <strong>${bpm} BPM</strong>`;
   }
 
-  calcBtn?.addEventListener("click", calcZone);
-  ageInput?.addEventListener("input", calcZone);
-  actSelect?.addEventListener("change", calcZone);
+  calcBtn?.addEventListener("click", runZone);
+  ageEl?.addEventListener("input", runZone);
+  actEl?.addEventListener("change", runZone);
 
   tapBtn?.addEventListener("click", () => {
     const now = performance.now();
-    // Reset jika jeda ketukan lebih dari 3.5 detik
-    if (tapTimestamps.length && now - tapTimestamps[tapTimestamps.length - 1] > 3500) {
-      tapTimestamps = [];
-    }
-    tapTimestamps.push(now);
-    if (tapTimestamps.length > 12) tapTimestamps.shift();
-
-    if (heartEl) {
-      heartEl.classList.remove("beat");
-      void heartEl.offsetWidth;
-      heartEl.classList.add("beat");
-    }
-    updateTapReadout();
+    if (taps.length && now - taps[taps.length - 1] > 3500) taps = [];
+    taps.push(now);
+    if (taps.length > 12) taps.shift();
+    renderTap();
   });
 
-  resetTapBtn?.addEventListener("click", () => {
-    tapTimestamps = [];
-    updateTapReadout();
+  resetBtn?.addEventListener("click", () => {
+    taps = [];
+    renderTap();
   });
 
-  calcZone();
-  updateTapReadout();
+  runZone();
+  renderTap();
 }
 
 // ==========================================
-// FITUR 3: KUESIONER PERTANYAAN UMUM
+// FITUR 3: KUESIONER UMUM
 // ==========================================
-function initQuestionnaireTool() {
-  const quizList = document.getElementById("glad-quiz-list");
+function initMcQuiz() {
+  const listEl = document.getElementById("mc-quiz-list");
   const submitBtn = document.getElementById("btn-submit-quiz");
   const resetBtn = document.getElementById("btn-reset-quiz");
-  const resultBox = document.getElementById("quiz-result-box");
-  const resultTitle = document.getElementById("quiz-result-title");
-  const resultDesc = document.getElementById("quiz-result-desc");
+  const boxEl = document.getElementById("quiz-result-box");
+  const titleEl = document.getElementById("quiz-result-title");
+  const descEl = document.getElementById("quiz-result-desc");
 
-  if (!quizList) return;
-  const answers = {};
+  if (!listEl) return;
+  const chosen = {};
 
-  quizList.innerHTML = QUESTIONNAIRE_ITEMS.map(
+  listEl.innerHTML = QUESTIONNAIRE_ITEMS.map(
     (q) => `
-      <div class="glad-quiz-card" data-qid="${escapeHtml(q.id)}">
-        <div style="font-weight:700;color:#fff8eb;font-size:0.95rem;">${escapeHtml(q.question)}</div>
-        <div class="glad-quiz-options">
+      <div class="mc-quiz-card">
+        <div style="font-weight:800;color:#fff;font-size:0.92rem;">${escapeHtml(q.question)}</div>
+        <div class="mc-quiz-opts">
           ${q.options
             .map(
-              (opt, idx) => `
+              (opt, i) => `
             <button
               type="button"
-              class="glad-option-btn"
+              class="mc-opt-btn"
               data-qid="${escapeHtml(q.id)}"
-              data-opt-idx="${idx}"
+              data-opt="${i}"
             >
               ${escapeHtml(opt.label)}
             </button>
@@ -1485,80 +1675,67 @@ function initQuestionnaireTool() {
     `
   ).join("");
 
-  quizList.querySelectorAll(".glad-option-btn").forEach((btn) => {
+  listEl.querySelectorAll(".mc-opt-btn").forEach((btn) => {
     btn.addEventListener("click", () => {
       const qid = btn.dataset.qid;
-      const optIdx = Number(btn.dataset.optIdx);
-      const qObj = QUESTIONNAIRE_ITEMS.find((item) => item.id === qid);
-      if (!qObj || !qObj.options[optIdx]) return;
-
-      answers[qid] = qObj.options[optIdx];
-      quizList.querySelectorAll(`.glad-option-btn[data-qid="${qid}"]`).forEach((b) => {
-        b.classList.remove("selected");
-      });
+      const idx = Number(btn.dataset.opt);
+      const q = QUESTIONNAIRE_ITEMS.find((it) => it.id === qid);
+      if (!q || !q.options[idx]) return;
+      chosen[qid] = q.options[idx];
+      listEl.querySelectorAll(`.mc-opt-btn[data-qid="${qid}"]`).forEach((b) => b.classList.remove("selected"));
       btn.classList.add("selected");
     });
   });
 
   submitBtn?.addEventListener("click", () => {
-    const picked = Object.values(answers);
+    const picked = Object.values(chosen);
     if (picked.length < QUESTIONNAIRE_ITEMS.length) {
-      if (resultBox) resultBox.style.display = "block";
-      if (resultTitle) resultTitle.textContent = "Lengkapi Semua Pertanyaan Dulu";
-      if (resultDesc) {
-        resultDesc.textContent = `Baru ${picked.length} dari ${QUESTIONNAIRE_ITEMS.length} pertanyaan yang dipilih.`;
-      }
+      if (boxEl) boxEl.style.display = "block";
+      if (titleEl) titleEl.textContent = "Pilih Semua Jawaban Dulu";
+      if (descEl) descEl.textContent = `Terjawab ${picked.length} dari ${QUESTIONNAIRE_ITEMS.length} pertanyaan.`;
       return;
     }
-
-    const totalPts = picked.reduce((acc, item) => acc + item.points, 0);
-    const maxPts = QUESTIONNAIRE_ITEMS.length * 30;
+    const pts = picked.reduce((sum, item) => sum + item.points, 0);
+    const max = QUESTIONNAIRE_ITEMS.length * 30;
     const tags = picked.map((item) => item.tag).join(" • ");
-
-    let moodSummary = "Ritme Keseharian Seimbang";
-    if (totalPts >= 95) moodSummary = "Ritme & Energi Sangat Terjaga";
-    else if (totalPts < 70) moodSummary = "Perlu Perbaiki Waktu Istirahat & Ritme";
-
-    if (resultBox) resultBox.style.display = "block";
-    if (resultTitle) resultTitle.textContent = `${moodSummary} (${totalPts}/${maxPts} Poin)`;
-    if (resultDesc) resultDesc.textContent = `Karakter jawabanmu: ${tags}.`;
+    if (boxEl) boxEl.style.display = "block";
+    if (titleEl) titleEl.textContent = `Skor Kuesioner: ${pts}/${max} Poin`;
+    if (descEl) descEl.textContent = `Profil pilihanmu: ${tags}`;
   });
 
   resetBtn?.addEventListener("click", () => {
-    Object.keys(answers).forEach((k) => delete answers[k]);
-    quizList.querySelectorAll(".glad-option-btn").forEach((b) => b.classList.remove("selected"));
-    if (resultBox) resultBox.style.display = "none";
+    Object.keys(chosen).forEach((k) => delete chosen[k]);
+    listEl.querySelectorAll(".mc-opt-btn").forEach((b) => b.classList.remove("selected"));
+    if (boxEl) boxEl.style.display = "none";
   });
 }
 
 // ==========================================
-// ANIMASI REVEAL SAAT SCROLL
+// SCROLL REVEAL
 // ==========================================
-function initRevealObserver() {
-  const targets = Array.from(document.querySelectorAll(".glad-reveal"));
+function initMcReveal() {
+  const els = Array.from(document.querySelectorAll(".mc-reveal"));
   if (!("IntersectionObserver" in window)) {
-    targets.forEach((el) => el.classList.add("shown"));
+    els.forEach((el) => el.classList.add("shown"));
     return;
   }
-
-  const obs = new IntersectionObserver(
+  const io = new IntersectionObserver(
     (entries) => {
       entries.forEach((entry) => {
         if (entry.isIntersecting) {
           entry.target.classList.add("shown");
-          obs.unobserve(entry.target);
+          io.unobserve(entry.target);
         }
       });
     },
     { threshold: 0.06 }
   );
-
-  targets.forEach((el) => {
-    obs.observe(el);
+  els.forEach((el) => {
+    io.observe(el);
     if (el.getBoundingClientRect().top < window.innerHeight * 0.96) {
       el.classList.add("shown");
     }
   });
 }
 
-buildGladiatorPortfolio();
+buildMinecraftRobloxSite();
