@@ -1,271 +1,70 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Alfredo • Portfolio</title>
-</head>
-<body>
-  <!-- Floating Pill Navbar ala Referensi Video -->
-  <header class="ref-nav-wrap">
-    <div class="ref-mascot-pill" id="ref-mascot" title="Alfredo Bot">••</div>
-    <nav class="ref-pill-nav" aria-label="Navigasi Utama">
-      <a href="#home" class="ref-nav-link active" data-nav="home">Home</a>
-      <a href="#about" class="ref-nav-link" data-nav="about">About</a>
-      <a href="#portfolio" class="ref-nav-link" data-nav="portfolio">Portfolio</a>
-      <a href="#contact" class="ref-nav-link" data-nav="contact">Contact</a>
-    </nav>
-  </header>
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Portofolio Muhammad Alfredo</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<nav><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></nav>
 
-  <!-- 1. HERO FULL-BLEED -->
-  <section id="home" class="ref-hero">
-    <div class="ref-hero-overlay"></div>
-    <div class="ref-hero-content">
-      <span class="ref-hero-kicker">PERSONAL PORTFOLIO • MUHAMMAD ALFREDO</span>
-      <h1 class="ref-hero-title">WELCOME TO MY PORTFOLIO</h1>
-      <p class="ref-hero-sub">
-        Mahasiswa S1 Informatika • Kreator Web &amp; Visual — Ngabers &amp; Modif Motor, Menggambar, dan Nasi Goreng.
-      </p>
-      <div class="ref-hero-actions">
-        <a href="#about" class="ref-btn ref-btn-solid">Explore About &amp; Education</a>
-        <a href="#portfolio" class="ref-btn ref-btn-ghost">Lihat Hobi &amp; Karya</a>
-      </div>
-    </div>
-  </section>
+<header id="home">
+<svg viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Seseorang memandang gunung salju">
+<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f5f75"/><stop offset=".7" stop-color="#b9c3cc"/></linearGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#050a18" stop-opacity="0"/><stop offset=".97" stop-color="#050a18"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff2dc"/><stop offset="1" stop-color="#fff2dc" stop-opacity="0"/></radialGradient></defs>
+<path fill="url(#sky)" d="M0 0H1200V650H0Z"/><circle cx="640" cy="190" r="130" fill="url(#sun)"/>
+<path fill="#56687a" d="M0 470L130 400 260 380 390 270 470 240 560 180 650 195 740 175 830 260 900 275 1010 360 1200 420V650H0Z"/>
+<path fill="#e6edf3" d="M390 270L470 240 560 180 650 195 740 175 830 260 900 275 960 320 880 315 840 350 790 280 750 330 720 260 660 300 610 230 560 320 530 260 470 340 460 280Z"/>
+<path fill="#2b3a4b" d="M0 500Q200 430 380 490T760 480T1200 470V650H0Z"/>
+<path fill="url(#fade)" d="M0 0H1200V650H0Z"/>
+<g fill="#070b14"><circle cx="600" cy="300" r="24"/><path d="M588 322h24l30 18 14 92-17 3-15-66v79l-8 150h-17l1-118-7 118h-17l-6-150v-79l-15 66-17-3 14-92Z"/></g></svg>
+</header>
 
-  <!-- 2. ABOUT + FOTO PROFIL + PENDIDIKAN (DI ATAS KUESIONER/FITUR LAIN) -->
-  <main class="ref-light-stage">
-    <section id="about" class="ref-section ref-container ref-reveal">
-      <div class="ref-center-head">
-        <h2 class="ref-h2">About Me</h2>
-        <p class="ref-lead">
-          Halo, saya <strong>Muhammad Alfredo</strong> — mahasiswa S1 Informatika yang fokus membangun web interaktif dengan UI yang rapi, hidup, dan fungsional.
-        </p>
-      </div>
+<section id="about" class="dark">
+<h2>About Me</h2>
+<div class="intro">
+<div><h3><span>Hai, saya</span>Muhammad Alfredo</h3><a class="btn" href="#contact">Hubungi saya</a></div>
+<div class="ph">Foto profil<br>assets/profile-alfredo.jpg<img src="assets/profile-alfredo.jpg" alt="Foto Muhammad Alfredo" onerror="this.remove()"></div>
+<div><p>Mahasiswa S1 Informatika yang berfokus pada pengembangan web interaktif, UI/UX yang rapi dan fungsional, serta eksplorasi visual.</p><p style="margin:12px 0">Makanan favorit: nasi goreng. Gurih, praktis, dan selalu pas.</p><a class="btn" href="#portfolio">Lihat portofolio</a></div>
+</div>
+<div class="cols"><div><h3>Pendidikan</h3><ol id="edu"></ol></div><div><h3>Hobi &amp; kesukaan</h3><ol><li><b>Ngabers &amp; modifikasi motor</b><p>Suasana ngabers serta detail rombakan tampilan motor.</p></li><li><b>Menggambar &amp; sketsa</b><p>Menuangkan ide, karakter, dan konsep visual.</p></li><li><b>Nasi goreng</b><p>Gurih, praktis, dan selalu pas.</p></li></ol></div></div>
+<div class="folders">
+<button class="folder" data-t="hobi"><i></i><span><b>2</b>Hobi</span></button>
+<button class="folder" data-t="sekolah"><i></i><span><b>4</b>Sekolah</span></button>
+<button class="folder" data-t="favorit"><i></i><span><b>1</b>Makanan favorit</span></button>
+</div>
+</section>
 
-      <!-- Kartu Profil Utama -->
-      <div class="ref-profile-banner">
-        <div class="ref-avatar-box" id="ref-avatar-trigger" title="Klik untuk memperbesar foto profil">
-          <img
-            src="assets/profile-alfredo.jpg"
-            alt="Foto Profil Muhammad Alfredo"
-            onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
-          />
-          <div class="ref-img-fallback">
-            <strong>Foto Profil</strong>
-            <span>Taruh di <code>assets/profile-alfredo.jpg</code></span>
-          </div>
-        </div>
+<section id="portfolio">
+<h2>Portofolio</h2>
+<div class="tabs" role="tablist"><button role="tab" data-t="hobi">Hobi</button><button role="tab" data-t="sekolah">Sekolah</button><button role="tab" data-t="favorit">Favorit</button></div>
+<div class="slider"><button class="arrow prev" aria-label="Sebelumnya">‹</button><div class="row" id="row"></div><button class="arrow next" aria-label="Berikutnya">›</button></div>
+<h2 style="margin-top:60px">Cek diri</h2>
+<div class="grid">
+<div class="card"><h3>Ideal tinggi &amp; berat</h3>
+<label>Jenis kelamin<select id="sex"><option value=".10">Laki-laki</option><option value=".15">Perempuan</option></select></label>
+<label>Tinggi (cm)<input id="tb" type="number"></label><label>Berat (kg)<input id="bb" type="number"></label>
+<button class="btn" id="bmiBtn">Hitung</button><output id="bmiOut"></output><p style="font-size:12px;color:var(--mute)">Untuk usia 18 tahun ke atas. Hanya perkiraan, bukan diagnosis.</p></div>
+<div class="card"><h3>Detak jantung (BPM)</h3>
+<label>Usia<input id="age" type="number"></label>
+<label>Aktivitas<select id="act"><option value="0">Istirahat</option><option value="50,63">Ringan</option><option value="64,76">Sedang</option><option value="77,93">Berat</option></select></label>
+<button class="btn" id="hrBtn">Lihat zona</button><output id="hrOut"></output>
+<button class="btn" id="tap" style="width:100%;padding:22px;background:#e0445a">Ketuk mengikuti denyut</button><output id="tapOut">Ketuk minimal 5 kali.</output></div>
+<div class="card"><h3>Pertanyaan umum</h3><div id="quiz"></div><button class="btn" id="qBtn">Lihat rangkuman</button><output id="qOut"></output></div>
+</div>
+</section>
 
-        <div class="ref-profile-meta">
-          <span class="ref-pill-tag">MUHAMMAD ALFREDO</span>
-          <h3 class="ref-h3">Mahasiswa S1 Informatika • Web &amp; Visual</h3>
-          <p class="ref-text">
-            Menyukai dunia <strong>ngabers &amp; modifikasi motor</strong>, <strong>menggambar</strong>, serta makanan favorit <strong>nasi goreng</strong>.
-          </p>
-          <div class="ref-row-btns">
-            <button type="button" id="ref-btn-avatar-view" class="ref-btn ref-btn-dark">🖼️ Lihat Foto Profil</button>
-            <a href="#contact" class="ref-btn ref-btn-outline">Hubungi Saya</a>
-          </div>
-        </div>
-      </div>
+<section id="contact">
+<h2>Hubungi Saya</h2>
+<div class="grid" style="color:var(--ink)">
+<div class="card"><h3>Tulis pesan</h3>
+<label>Nama<input id="mn"></label><label>Pesan<textarea id="mm" rows="4"></textarea></label>
+<button class="btn" id="copy">Salin pesan</button><output id="mOut">Salin, lalu kirim ke Alfredo lewat chat.</output></div>
+<div class="card"><h3>Komentar</h3>
+<label>Nama<input id="cn" maxlength="40"></label><label>Komentar<textarea id="cm" rows="3" maxlength="300"></textarea></label>
+<label>Foto profil (opsional)<input id="cf" type="file" accept="image/*"></label>
+<button class="btn" id="post">Kirim komentar</button>
+<output id="cOut">Komentar tersimpan di browser ini saja.</output><div id="list"></div></div>
+</div>
+</section>
+<footer>© 2026 Muhammad Alfredo, S1 Informatika</footer>
 
-      <!-- 2 Kolom: Education (dengan Google Maps) & Highlights / Hobi Favorit -->
-      <div class="ref-two-col">
-        <div class="ref-card-panel">
-          <div class="ref-panel-top">
-            <h3 class="ref-h3">Education</h3>
-            <div class="ref-mini-filters">
-              <button type="button" class="ref-chip active" data-edu-filter="all">Semua</button>
-              <button type="button" class="ref-chip" data-edu-filter="kuliah">Kuliah</button>
-              <button type="button" class="ref-chip" data-edu-filter="sma">SMA</button>
-              <button type="button" class="ref-chip" data-edu-filter="smp">SMP</button>
-              <button type="button" class="ref-chip" data-edu-filter="sd">SD</button>
-            </div>
-          </div>
-          <div id="ref-edu-list" class="ref-timeline-list"></div>
-        </div>
-
-        <div class="ref-card-panel">
-          <div class="ref-panel-top">
-            <h3 class="ref-h3">Highlights &amp; Kesukaan</h3>
-            <span class="ref-muted-sm">Klik untuk lihat detail</span>
-          </div>
-          <div id="ref-highlights-list" class="ref-timeline-list"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 3. PORTFOLIO (FOLDER / TAB INTERAKTIF: HOBI & FAVORIT, KESEHATAN, KUESIONER) -->
-    <section id="portfolio" class="ref-section ref-container ref-reveal">
-      <div class="ref-center-head">
-        <h2 class="ref-h2">Portfolio</h2>
-        <p class="ref-lead">Pilih folder/tab di bawah untuk melihat galeri hobi &amp; makanan favorit atau fitur interaktif.</p>
-      </div>
-
-      <div class="ref-folder-tabs" role="tablist">
-        <button type="button" class="ref-folder-btn active" data-pf-tab="hobbies">
-          <span>📁</span>
-          <span>Hobi &amp; Favorit</span>
-          <small>3</small>
-        </button>
-        <button type="button" class="ref-folder-btn" data-pf-tab="health">
-          <span>⚖️</span>
-          <span>Cek TB/BB &amp; BPM</span>
-          <small>2</small>
-        </button>
-        <button type="button" class="ref-folder-btn" data-pf-tab="quiz">
-          <span>📝</span>
-          <span>Kuesioner Umum</span>
-          <small>4</small>
-        </button>
-      </div>
-
-      <!-- Tab 1: Galeri Hobi (Ngabers & Modif Motor + Menggambar) & Makanan Favorit (Nasi Goreng) -->
-      <div id="pf-panel-hobbies" class="ref-pf-panel active">
-        <div id="ref-hobbies-grid" class="ref-grid-3"></div>
-      </div>
-
-      <!-- Tab 2: Cek Ideal TB/BB & Detak Jantung BPM -->
-      <div id="pf-panel-health" class="ref-pf-panel">
-        <div class="ref-grid-2">
-          <div class="ref-card-panel">
-            <h3 class="ref-h3">Cek Ideal Tinggi &amp; Berat Badan</h3>
-            <p class="ref-text">Hitung BMI, berat ideal Broca, dan rentang sehat.</p>
-            <div class="ref-form-grid">
-              <div>
-                <label class="ref-label" for="ref-bmi-h">Tinggi Badan (cm)</label>
-                <input type="number" id="ref-bmi-h" class="ref-input" value="170" min="100" max="240" />
-              </div>
-              <div>
-                <label class="ref-label" for="ref-bmi-w">Berat Badan (kg)</label>
-                <input type="number" id="ref-bmi-w" class="ref-input" value="62" min="25" max="250" />
-              </div>
-            </div>
-            <div id="ref-bmi-out" class="ref-out-box"></div>
-          </div>
-
-          <div class="ref-card-panel">
-            <h3 class="ref-h3">Detak Jantung (BPM) &amp; Tap Denyut</h3>
-            <p class="ref-text">Cek zona BPM dari usia atau ketuk tombol mengikuti denyut.</p>
-            <div class="ref-form-grid">
-              <div>
-                <label class="ref-label" for="ref-bpm-age">Usia (Tahun)</label>
-                <input type="number" id="ref-bpm-age" class="ref-input" value="19" min="10" max="100" />
-              </div>
-              <div>
-                <label class="ref-label" for="ref-bpm-act">Kondisi</label>
-                <select id="ref-bpm-act" class="ref-input">
-                  <option value="rest">Istirahat (60–100 BPM)</option>
-                  <option value="light">Ringan (50–60%)</option>
-                  <option value="moderate">Sedang (60–70%)</option>
-                  <option value="vigorous">Intens (70–85%)</option>
-                </select>
-              </div>
-            </div>
-            <div class="ref-row-btns" style="margin-bottom:10px;">
-              <button type="button" id="ref-tap-btn" class="ref-btn ref-btn-dark">👆 Ketuk Denyut</button>
-              <button type="button" id="ref-tap-reset" class="ref-btn ref-btn-outline">Reset</button>
-            </div>
-            <div id="ref-bpm-out" class="ref-out-box"></div>
-          </div>
-        </div>
-      </div>
-
-      <!-- Tab 3: Kuesioner Pertanyaan Umum -->
-      <div id="pf-panel-quiz" class="ref-pf-panel">
-        <div class="ref-card-panel">
-          <h3 class="ref-h3">Kuesioner Pertanyaan Umum</h3>
-          <p class="ref-text">Jawab pertanyaan umum berikut lalu klik cek hasil.</p>
-          <div id="ref-quiz-list"></div>
-          <div class="ref-row-btns">
-            <button type="button" id="ref-quiz-submit" class="ref-btn ref-btn-dark">Lihat Hasil Kuesioner</button>
-            <button type="button" id="ref-quiz-reset" class="ref-btn ref-btn-outline">Reset</button>
-          </div>
-          <div id="ref-quiz-out" class="ref-out-box" style="display:none;"></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- 4. CONTACT & KOMENTAR (ALA BAGIAN AKHIR VIDEO) -->
-    <section id="contact" class="ref-section ref-container ref-reveal">
-      <div class="ref-center-head">
-        <h2 class="ref-h2">Hubungi Saya</h2>
-        <p class="ref-lead">Ada yang bisa didiskusikan? Kirim pesan atau tinggalkan komentar di bawah.</p>
-      </div>
-
-      <div class="ref-two-col">
-        <div class="ref-card-panel">
-          <h3 class="ref-h3">Kirim Pesan</h3>
-          <form id="ref-msg-form" class="ref-stack-form">
-            <div>
-              <label class="ref-label" for="msg-name">Nama Anda</label>
-              <input type="text" id="msg-name" class="ref-input" placeholder="Masukkan nama kamu" required />
-            </div>
-            <div>
-              <label class="ref-label" for="msg-email">Email Anda</label>
-              <input type="email" id="msg-email" class="ref-input" placeholder="nama@email.com" required />
-            </div>
-            <div>
-              <label class="ref-label" for="msg-text">Pesan Anda</label>
-              <textarea id="msg-text" class="ref-input ref-textarea" placeholder="Tulis pesanmu di sini..." required></textarea>
-            </div>
-            <button type="submit" class="ref-btn ref-btn-dark">✉️ Kirim Pesan</button>
-            <div id="msg-status" class="ref-status-note"></div>
-          </form>
-        </div>
-
-        <div class="ref-card-panel">
-          <h3 class="ref-h3">Tulis Komentar</h3>
-          <form id="ref-comment-form" class="ref-stack-form">
-            <div>
-              <label class="ref-label" for="cmt-name">Nama</label>
-              <input type="text" id="cmt-name" class="ref-input" placeholder="Masukkan nama kamu" required />
-            </div>
-            <div>
-              <label class="ref-label" for="cmt-body">Komentar</label>
-              <textarea id="cmt-body" class="ref-input ref-textarea" placeholder="Tulis komentar kamu di sini..." required></textarea>
-            </div>
-            <div>
-              <label class="ref-label" for="cmt-photo">Foto Profil (opsional)</label>
-              <input type="file" id="cmt-photo" class="ref-input" accept="image/*" />
-            </div>
-            <button type="submit" class="ref-btn ref-btn-dark">💬 Kirim Komentar</button>
-          </form>
-
-          <div class="ref-comments-wrap">
-            <div class="ref-comments-head">
-              <strong>Komentar (<span id="ref-comment-count">0</span>)</strong>
-            </div>
-            <div id="ref-comment-list" class="ref-comment-list"></div>
-          </div>
-        </div>
-      </div>
-    </section>
-  </main>
-
-  <footer class="ref-footer">
-    <div class="ref-container ref-footer-row">
-      <span>Muhammad Alfredo • Portfolio</span>
-      <span>Ngabers &amp; Modif Motor • Menggambar • Nasi Goreng</span>
-    </div>
-  </footer>
-
-  <!-- Modal Detail & Preview Gambar -->
-  <div id="ref-modal" class="ref-modal" aria-hidden="true">
-    <div class="ref-modal-box">
-      <div class="ref-modal-top">
-        <span id="ref-modal-badge" class="ref-pill-tag">Detail</span>
-        <button type="button" id="ref-modal-close" class="ref-btn ref-btn-outline">✕ Tutup</button>
-      </div>
-      <img id="ref-modal-img" class="ref-modal-img" src="" alt="" />
-      <h3 id="ref-modal-title" class="ref-h3" style="margin-bottom:4px;"></h3>
-      <p id="ref-modal-sub" class="ref-modal-sub"></p>
-      <p id="ref-modal-desc" class="ref-text"></p>
-      <div id="ref-modal-extra" class="ref-row-btns" style="margin-top:12px;"></div>
-    </div>
-  </div>
-
-  <script src="app.js"></script>
-</body>
-</html>
+<script src="script.js"></script>
+</body></html>
