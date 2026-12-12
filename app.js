@@ -5,20 +5,20 @@ const ALFREDO_PROFILE = {
   name: "Muhammad Alfredo",
   role: "Mahasiswa S1 Informatika • Web & Visual Enthusiast",
   motto: "Membangun web kreatif dengan nuansa Minecraft & Roblox yang hidup.",
-  avatar: "assets/profile-alfredo.jpg",
+  avatar: "assets/profile-alfredo.jpeg",
   hobbies: [
     {
       id: "modif-motor",
-      badge: "ITEM • NGABERS & MODIF MOTOR",
-      title: "Ngabers & Modifikasi Motor",
-      image: "assets/hobby-motor.jpg",
-      note: "Menikmati suasana ngabers serta detail rombakan tampilan motor dan gaya modifikasi yang bersih."
+      badge: "ITEM • touring",
+      title: "touring",
+      image: "assets/hobby-motor.jpeg",
+      note: "Menikmati suasana kota orang dengan nuansa yang berbeda denngan kota sendiri itu adalah kenikmatan yang wajib disyukuri."
     },
     {
       id: "menggambar",
       badge: "ITEM • MENGGAMBAR",
       title: "Menggambar & Visual Sketch",
-      image: "assets/hobby-gambar.jpg",
+      image: "assets/hobby-mikasa.jpeg",
       note: "Menuangkan ide, karakter, dan konsep visual ke dalam bentuk gambar dan sketsa."
     }
   ],
@@ -26,7 +26,7 @@ const ALFREDO_PROFILE = {
     id: "nasi-goreng",
     badge: "FOOD • MAKANAN FAVORIT",
     title: "Nasi Goreng",
-    image: "assets/nasi-goreng.jpg",
+    image: "assets/nasi-goreng.jpeg",
     note: "Makanan favorit utama Alfredo—gurih, praktis, dan selalu pas kapan saja."
   }
 };
@@ -48,9 +48,9 @@ const EDUCATION_DATA = [
   {
     id: "sma",
     level: "sma",
-    badge: "SMA • LULUSAN 2024",
+    badge: "SMA • LULUSAN 2026",
     title: "SMA Perguruan Rakyat 1 Jakarta",
-    period: "Lulusan 2024",
+    period: "Lulusan 2026",
     address: "Jl. Yon Zikon 14, RT. 04/RW. 06, Srengseng Sawah, Kec. Jagakarsa, Kota Jakarta Selatan, DKI Jakarta 12640",
     image: "assets/smaypr.jpeg",
     note: "Menyelesaikan pendidikan menengah atas di Jakarta Selatan."
@@ -94,7 +94,7 @@ const QUESTIONNAIRE_ITEMS = [
     id: "q2",
     question: "2. Gaya recharge favorit setelah aktivitas padat?",
     options: [
-      { label: "Ngabers / jalan santai menikmati suasana", tag: "Road & Vibe", points: 25 },
+      { label: "touring/ jalan santai menikmati suasana", tag: "Road & Vibe", points: 25 },
       { label: "Menggambar / bikin sketsa & desain", tag: "Visual Mind", points: 25 },
       { label: "Makan nasi goreng & rebahan sebentar", tag: "Comfort First", points: 20 }
     ]
@@ -1043,12 +1043,12 @@ function buildMinecraftRobloxSite() {
             </div>
           </div>
 
-          <!-- HOBI (NGABERS/MODIF MOTOR & MENGGAMBAR) + MAKANAN FAVORIT (NASI GORENG) DI DEKAT PROFIL -->
+          <!-- HOBI (TOURING/MODIF MOTOR & MENGGAMBAR) + MAKANAN FAVORIT (NASI GORENG) DI DEKAT PROFIL -->
           <div class="mc-quick-grid">
-            <div class="mc-quick-slot" data-jump-personal="modif-motor">
-              <span class="mc-quick-label">🏍️ HOBI • NGABERS &amp; MODIF MOTOR</span>
-              <p class="mc-quick-title">Ngabers &amp; Modifikasi Motor</p>
-              <p class="mc-quick-desc">Menyukai suasana ngabers serta detail rombakan dan modifikasi motor.</p>
+            <div class="mc-quick-slot" data-jump-personal="TOURING">
+              <span class="mc-quick-label">🏍️ HOBI • TOURING &amp; TOURING</span>
+              <p class="mc-quick-title">touring &amp; Modifikasi Motor</p>
+              <p class="mc-quick-desc">Menyukai suasana kota orang dengan nuansa yang berbeda denngan kota sendiri itu adalah kenikmatan yang wajib disyukuri.</p>
             </div>
             <div class="mc-quick-slot" data-jump-personal="menggambar">
               <span class="mc-quick-label">🎨 HOBI • MENGGAMBAR</span>
