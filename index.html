@@ -3,266 +3,256 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Muhammad Alfredo — S1 Informatika | Neo-Japan Portfolio</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link
-    href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Noto+Sans+JP:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
-    rel="stylesheet"
-  />
-  <link rel="stylesheet" href="style.css" />
+  <title>Alfredo • Smooth Craft &amp; Roblox Site</title>
 </head>
 <body>
-  <canvas id="sakura-canvas" aria-hidden="true"></canvas>
+  <!-- Layer Jatuh Elemen Roblox -->
+  <div id="roblox-drop-layer" aria-hidden="true"></div>
 
-  <header class="navbar">
-    <div class="container nav-inner">
-      <a href="#top" class="brand">
-        <span class="hanko">アルフレド</span>
-        <span class="brand-text">ALFREDO.DEV</span>
+  <!-- Animasi Pembuka (Smooth Gate Open) -->
+  <div class="smooth-open-backdrop" id="smooth-open-backdrop" aria-hidden="true">
+    <div class="smooth-open-card">
+      <div class="smooth-open-cube"></div>
+      <div class="smooth-open-label">ALFREDO • LOADING WORLD...</div>
+    </div>
+  </div>
+
+  <!-- Navigasi Atas -->
+  <header class="smooth-header">
+    <div class="smooth-container smooth-header-row">
+      <a href="#sec-profil" class="smooth-brand">
+        <span class="smooth-brand-icon" aria-hidden="true"></span>
+        <span>ALFREDO.SITE</span>
       </a>
 
-      <nav class="nav-links" aria-label="Navigasi utama">
-        <a href="#profil">Profil</a>
-        <a href="#pendidikan">Pendidikan</a>
-        <a href="#dojo-games">Dojo Games</a>
+      <nav class="smooth-nav" aria-label="Navigasi Halaman">
+        <a href="#sec-profil">Profil</a>
+        <a href="#sec-pendidikan">Pendidikan</a>
+        <a href="#sec-hobi-favorit">Hobi &amp; Favorit</a>
+        <a href="#sec-fitur-lain">Kesehatan &amp; Kuesioner</a>
       </nav>
 
-      <div class="nav-actions">
-        <button id="btn-sound" class="btn-ghost" type="button" title="Suara Koto">
-          ♪ Suara: ON
-        </button>
-        <button id="btn-open-profile" class="btn-primary" type="button">
-          Kartu Profil
-        </button>
+      <div class="smooth-top-actions">
+        <button type="button" id="btn-rbx-burst" class="s-btn s-btn-rbx">💎 Roblox Drop</button>
+        <button type="button" id="btn-mc-sfx" class="s-btn s-btn-accent">🔊 SFX: ON</button>
       </div>
     </div>
   </header>
 
-  <main id="top">
-    <!-- HERO / PROFIL -->
-    <section id="profil" class="hero section">
-      <div class="container hero-grid">
-        <div class="hero-copy reveal">
-          <div class="badge-row">
-            <span class="pill-tag">東京 × DEPOK • INFORMATIKA</span>
-            <span class="status-dot"><i class="dot"></i> Mahasiswa Aktif</span>
-          </div>
-
-          <h1>Muhammad Alfredo</h1>
-          <p class="subtitle">
-            Mahasiswa <strong>S1 Informatika — Universitas Gunadarma</strong>, lahir di
-            <strong>Jakarta, 26 Mei 2008</strong>. Membangun antarmuka web modern,
-            animasi halus, dan pengalaman interaktif bernuansa budaya Jepang.
-          </p>
-
-          <div class="cta-row">
-            <button id="btn-modal-id" class="btn-primary" type="button">
-              Lihat Profil Lengkap (Meishi)
-            </button>
-            <a href="#dojo-games" class="btn-secondary">Mainkan Dojo Games</a>
-          </div>
-
-          <div class="stats-grid" id="stats-grid">
-            <button class="stat-card active" type="button" data-info="Lahir 26 Mei 2008 di Jakarta, DKI Jakarta.">
-              <span class="stat-num">2008</span>
-              <span class="stat-label">Kelahiran Jakarta</span>
-            </button>
-            <button class="stat-card" type="button" data-info="Mahasiswa S1 Informatika Universitas Gunadarma sejak 2026.">
-              <span class="stat-num">S1</span>
-              <span class="stat-label">Informatika Gunadarma</span>
-            </button>
-            <button class="stat-card" type="button" data-info="4 Jenjang pendidikan: SD, SMP, SMA, dan S1 Kampus.">
-              <span class="stat-num">4</span>
-              <span class="stat-label">Jenjang Pendidikan</span>
-            </button>
-          </div>
-          <p id="stat-detail" class="stat-detail">
-            Lahir 26 Mei 2008 di Jakarta, DKI Jakarta.
-          </p>
-        </div>
-
-        <div class="profile-card-wrap reveal">
-          <div class="profile-card" id="open-profile-from-card" role="button" tabindex="0">
-            <div class="avatar-frame">
-              <img src="assets/alfredo.jpeg" alt="Foto wajah Muhammad Alfredo" />
-              <span class="online-badge">ONLINE</span>
-            </div>
-            <div class="profile-meta">
-              <div class="jp-caption">情報工学 • ムハンマド・アルフレド</div>
-              <h2>Muhammad Alfredo</h2>
-              <p>S1 Informatika • Universitas Gunadarma</p>
-              <ul class="info-list">
-                <li><span>TTL</span><strong>Jakarta, 26 Mei 2008</strong></li>
-                <li><span>Status</span><strong>Mahasiswa (2026 – Sekarang)</strong></li>
-                <li><span>Kampus</span><strong>Jl. Margonda Raya No. 100, Depok</strong></li>
-              </ul>
-              <span class="card-hint">Klik untuk membuka kartu identitas digital →</span>
-            </div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- RIWAYAT PENDIDIKAN -->
-    <section id="pendidikan" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">学歴 • RIWAYAT PENDIDIKAN</span>
-            <h2>Catatan Sekolah &amp; Kampus</h2>
-          </div>
-          <div class="filter-group" role="group" aria-label="Filter jenjang pendidikan">
-            <button class="filter-btn active" data-filter="all" type="button">Semua</button>
-            <button class="filter-btn" data-filter="kuliah" type="button">Kuliah</button>
-            <button class="filter-btn" data-filter="sma" type="button">SMA</button>
-            <button class="filter-btn" data-filter="smp" type="button">SMP</button>
-            <button class="filter-btn" data-filter="sd" type="button">SD</button>
-          </div>
-        </div>
-
-        <div id="edu-grid" class="edu-grid"></div>
-      </div>
-    </section>
-
-    <!-- DOJO MINI GAMES & ONLINE LEADERBOARD -->
-    <section id="dojo-games" class="section">
-      <div class="container">
-        <div class="section-head reveal">
-          <div>
-            <span class="section-kicker">道場アーケード • DOJO MINI GAMES</span>
-            <h2>Permainan &amp; Papan Skor Online</h2>
-          </div>
-          <div class="player-bar">
-            <label for="player-name" class="sr-only">Nama Pemain</label>
-            <input
-              id="player-name"
-              type="text"
-              maxlength="18"
-              placeholder="Nickname pemain..."
-              value="AlfredoSan"
+  <main class="smooth-container">
+    <!-- 1. FOTO PROFIL (PALING ATAS) -->
+    <section id="sec-profil" class="smooth-section smooth-reveal">
+      <div class="hero-glass-box">
+        <div class="hero-profile-layout">
+          <div class="avatar-ring-wrap" id="avatar-card-btn" title="Klik untuk memperbesar foto profil">
+            <img
+              id="profile-avatar-img"
+              src="assets/profile-alfredo.jpg"
+              alt="Foto Profil Muhammad Alfredo"
+              onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
             />
-            <span id="lb-status" class="live-pill">● LOCAL + SYNC READY</span>
+            <div class="img-slot-fallback">
+              <strong>Foto Profil</strong>
+              <span>Taruh di <code>assets/profile-alfredo.jpg</code></span>
+            </div>
+          </div>
+
+          <div class="hero-profile-info">
+            <span class="hero-chip">✨ Smooth Craft &amp; Roblox Vibe</span>
+            <h1 id="profile-name-heading" class="hero-title">Muhammad Alfredo</h1>
+            <p id="profile-role-text" class="hero-subtitle">
+              Mahasiswa S1 Informatika • Kreator Web &amp; Visual — Menyukai suasana ngabers/modif motor, menggambar, dan nasi goreng.
+            </p>
+            <div class="hero-btn-group">
+              <button type="button" id="btn-open-avatar" class="s-btn">🖼️ Lihat Foto Profil</button>
+              <button type="button" id="btn-drop-coins" class="s-btn s-btn-rbx">🪙 Jatuhkan Robux</button>
+            </div>
           </div>
         </div>
 
-        <div class="arcade-layout">
-          <div class="game-panel reveal">
-            <div class="game-tabs" role="tablist">
-              <button class="game-tab active" data-game="sakura" type="button">
-                1. Sakura Slash
-              </button>
-              <button class="game-tab" data-game="reflex" type="button">
-                2. Daruma Reflex
-              </button>
-              <button class="game-tab" data-game="memory" type="button">
-                3. Kanji Code Match
-              </button>
-            </div>
+        <!-- Ringkasan Hobi & Makanan Favorit di dekat profil -->
+        <div class="mini-highlights">
+          <button type="button" class="mini-tile" data-scroll-target="#sec-hobi-favorit">
+            <span class="mini-tile-tag">🏍️ HOBI</span>
+            <strong class="mini-tile-title">Ngabers &amp; Modif Motor</strong>
+            <span class="mini-tile-sub">Detail rombakan &amp; gaya motor</span>
+          </button>
+          <button type="button" class="mini-tile" data-scroll-target="#sec-hobi-favorit">
+            <span class="mini-tile-tag">🎨 HOBI</span>
+            <strong class="mini-tile-title">Menggambar</strong>
+            <span class="mini-tile-sub">Sketsa &amp; ide visual</span>
+          </button>
+          <button type="button" class="mini-tile" data-scroll-target="#sec-hobi-favorit">
+            <span class="mini-tile-tag">🍛 FAVORIT</span>
+            <strong class="mini-tile-title">Nasi Goreng</strong>
+            <span class="mini-tile-sub">Makanan favorit andalan</span>
+          </button>
+        </div>
+      </div>
+    </section>
 
-            <!-- GAME 1: SAKURA SLASH -->
-            <div id="game-sakura" class="game-box active">
-              <div class="game-hud">
-                <span>Skor: <strong id="sakura-score">0</strong></span>
-                <span>Waktu: <strong id="sakura-time">20</strong>s</span>
-                <button id="btn-start-sakura" class="btn-primary sm" type="button">Mulai</button>
-              </div>
-              <p class="game-guide">
-                Klik kelopak <strong>Sakura (+10)</strong> dan bintang <strong>★ (+25)</strong> sebelum jatuh. Hindari bom <strong>💣 (-15)</strong>!
-              </p>
-              <div id="sakura-arena" class="sakura-arena"></div>
-            </div>
+    <!-- 2. PENDIDIKAN (LANGSUNG SETELAH FOTO PROFIL) -->
+    <section id="sec-pendidikan" class="smooth-section smooth-reveal">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Riwayat Pendidikan</h2>
+          <p class="sec-desc">Urutan pendidikan lengkap dengan foto, detail, dan tautan Google Maps.</p>
+        </div>
+      </div>
 
-            <!-- GAME 2: DARUMA REFLEX -->
-            <div id="game-reflex" class="game-box">
-              <div class="game-hud">
-                <span>Ronde: <strong id="reflex-round">0/5</strong></span>
-                <span>Rata-rata: <strong id="reflex-avg">-</strong> ms</span>
-                <button id="btn-start-reflex" class="btn-primary sm" type="button">Mulai</button>
-              </div>
-              <p class="game-guide">
-                Tunggu hingga Daruma berubah menjadi <strong>EMAS (金)</strong> lalu klik secepat mungkin!
-              </p>
-              <button id="daruma-pad" class="daruma-pad waiting" type="button">
-                <span class="daruma-icon">達磨</span>
-                <span id="daruma-text">Tekan "Mulai" untuk menguji refleks</span>
-              </button>
-            </div>
+      <div class="filter-pills" role="tablist" aria-label="Filter Pendidikan">
+        <button type="button" class="filter-pill active" data-edu-filter="all">Semua</button>
+        <button type="button" class="filter-pill" data-edu-filter="kuliah">Kuliah</button>
+        <button type="button" class="filter-pill" data-edu-filter="sma">SMA</button>
+        <button type="button" class="filter-pill" data-edu-filter="smp">SMP</button>
+        <button type="button" class="filter-pill" data-edu-filter="sd">SD</button>
+      </div>
 
-            <!-- GAME 3: KANJI CODE MATCH -->
-            <div id="game-memory" class="game-box">
-              <div class="game-hud">
-                <span>Cocok: <strong id="memory-pairs">0/6</strong></span>
-                <span>Langkah: <strong id="memory-moves">0</strong></span>
-                <button id="btn-start-memory" class="btn-primary sm" type="button">Acak Ulang</button>
-              </div>
-              <p class="game-guide">
-                Cocokkan 6 pasang kartu simbol Jepang &amp; Informatika dengan langkah sesedikit mungkin.
-              </p>
-              <div id="memory-grid" class="memory-grid"></div>
+      <div id="edu-cards-grid" class="cards-grid-3"></div>
+    </section>
+
+    <!-- 3. HOBI & MAKANAN FAVORIT (SETELAH PENDIDIKAN) -->
+    <section id="sec-hobi-favorit" class="smooth-section smooth-reveal">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Hobi &amp; Makanan Favorit</h2>
+          <p class="sec-desc">Hobi ngabers/modif motor, menggambar, dan makanan favorit nasi goreng beserta slot fotonya.</p>
+        </div>
+      </div>
+
+      <div id="hobby-food-grid" class="cards-grid-3"></div>
+    </section>
+
+    <!-- 4. FITUR LAINNYA (CEK IDEAL TB/BB, DETAK JANTUNG BPM, & KUESIONER UMUM) -->
+    <section id="sec-fitur-lain" class="smooth-section smooth-reveal">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-title">Cek Kesehatan &amp; Kuesioner Umum</h2>
+          <p class="sec-desc">Fitur tambahan untuk cek ideal tinggi &amp; berat badan, detak jantung (BPM), dan kuesioner.</p>
+        </div>
+      </div>
+
+      <div class="feature-tabs" role="tablist" aria-label="Pilih Fitur">
+        <button type="button" class="feature-tab active" data-tab="bmi">⚖️ Cek Ideal TB &amp; BB</button>
+        <button type="button" class="feature-tab" data-tab="bpm">💓 Detak Jantung (BPM)</button>
+        <button type="button" class="feature-tab" data-tab="quiz">📝 Kuesioner Umum</button>
+      </div>
+
+      <!-- Tab 1: Cek Ideal TB & BB -->
+      <div id="panel-bmi" class="feature-panel active">
+        <h3 class="panel-heading">Cek Ideal Tinggi Badan &amp; Berat Badan</h3>
+        <p class="panel-sub">Hitung BMI, perkiraan berat ideal (Broca), dan rentang berat badan sehat.</p>
+
+        <div class="form-row-3">
+          <div class="input-group">
+            <label for="input-height">Tinggi Badan (cm)</label>
+            <input type="number" id="input-height" class="s-input" min="100" max="240" value="170" />
+          </div>
+          <div class="input-group">
+            <label for="input-weight">Berat Badan (kg)</label>
+            <input type="number" id="input-weight" class="s-input" min="25" max="250" value="62" />
+          </div>
+          <div class="input-group">
+            <label for="input-gender">Gender</label>
+            <select id="input-gender" class="s-select">
+              <option value="male">Laki-laki</option>
+              <option value="female">Perempuan</option>
+            </select>
+          </div>
+        </div>
+
+        <button type="button" id="btn-hitung-bmi" class="s-btn s-btn-accent">⚖️ Hitung Ideal</button>
+
+        <div class="output-card">
+          <div class="output-top">
+            <div>
+              <div class="output-kicker">HASIL PERHITUNGAN</div>
+              <div id="bmi-status-label" class="output-main">-</div>
+            </div>
+            <div style="text-align:right;">
+              <div class="output-kicker">SKOR BMI</div>
+              <div id="bmi-value-label" class="output-big">-</div>
             </div>
           </div>
+          <div class="smooth-bar-bg">
+            <div id="bmi-bar-fill" class="smooth-bar-fill"></div>
+          </div>
+          <p id="bmi-note-label" class="output-desc"></p>
+        </div>
+      </div>
 
-          <!-- LEADERBOARD -->
-          <aside class="leaderboard-card reveal">
-            <div class="lb-header">
-              <div>
-                <h3>🏆 Papan Skor</h3>
-                <p id="lb-game-label">Game: Sakura Slash</p>
-              </div>
-              <span class="pb-chip">Best Anda: <strong id="personal-best">0</strong></span>
-            </div>
+      <!-- Tab 2: Detak Jantung (BPM) -->
+      <div id="panel-bpm" class="feature-panel">
+        <h3 class="panel-heading">Cek Detak Jantung (BPM)</h3>
+        <p class="panel-sub">Lihat estimasi zona BPM berdasarkan usia &amp; aktivitas, atau ketuk tombol denyut nadimu.</p>
 
-            <div class="lb-config-note">
-              <strong>Mode Online Bersama:</strong> Secara bawaan menyimpan skor lokal &amp; sesi browser.
-              Untuk papan skor global lintas perangkat real-time, isi <code>SUPABASE_URL</code> dan
-              <code>SUPABASE_ANON_KEY</code> di <code>app.js</code>.
-            </div>
+        <div class="form-row-2">
+          <div class="input-group">
+            <label for="input-age">Usia (Tahun)</label>
+            <input type="number" id="input-age" class="s-input" min="10" max="100" value="19" />
+          </div>
+          <div class="input-group">
+            <label for="input-activity">Aktivitas</label>
+            <select id="input-activity" class="s-select">
+              <option value="rest">Istirahat / Santai</option>
+              <option value="light">Aktivitas Ringan</option>
+              <option value="moderate">Olahraga Sedang</option>
+              <option value="vigorous">Latihan Intens</option>
+            </select>
+          </div>
+        </div>
 
-            <ol id="leaderboard-list" class="lb-list"></ol>
-          </aside>
+        <div class="btn-row">
+          <button type="button" id="btn-hitung-bpm" class="s-btn s-btn-accent">💓 Hitung Zona BPM</button>
+          <button type="button" id="btn-tap-pulse" class="s-btn s-btn-rbx">👆 Ketuk Denyut</button>
+          <button type="button" id="btn-reset-pulse" class="s-btn">Reset Ketukan</button>
+        </div>
+
+        <div class="output-card">
+          <div id="bpm-headline" class="output-main">-</div>
+          <p id="bpm-subtext" class="output-desc"></p>
+          <p id="bpm-tap-info" class="output-highlight"></p>
+        </div>
+      </div>
+
+      <!-- Tab 3: Kuesioner Umum -->
+      <div id="panel-quiz" class="feature-panel">
+        <h3 class="panel-heading">Kuesioner Pertanyaan Umum</h3>
+        <p class="panel-sub">Jawab pertanyaan umum berikut untuk melihat rangkuman ritme dan gaya aktivitasmu.</p>
+
+        <div id="quiz-questions-wrap"></div>
+
+        <div class="btn-row">
+          <button type="button" id="btn-cek-quiz" class="s-btn s-btn-accent">📜 Lihat Hasil Kuesioner</button>
+          <button type="button" id="btn-reset-quiz" class="s-btn">Reset Jawaban</button>
+        </div>
+
+        <div id="quiz-output-card" class="output-card" style="display:none;">
+          <div id="quiz-output-title" class="output-main"></div>
+          <p id="quiz-output-desc" class="output-desc"></p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- MODAL KARTU PROFIL (MEISHI) -->
-  <div id="profile-modal" class="modal" aria-hidden="true">
-    <div class="modal-backdrop" data-close-modal="true"></div>
-    <div class="modal-card meishi-card" role="dialog" aria-modal="true" aria-labelledby="meishi-title">
-      <button class="modal-close" type="button" data-close-modal="true" aria-label="Tutup">✕</button>
-      <div class="meishi-header">
-        <img src="assets/alfredo.jpeg" alt="Foto wajah Muhammad Alfredo" class="meishi-avatar" />
-        <div>
-          <span class="pill-tag">DIGITAL MEISHI • 名刺</span>
-          <h3 id="meishi-title">Muhammad Alfredo</h3>
-          <p>Mahasiswa S1 Informatika — Universitas Gunadarma</p>
-        </div>
-      </div>
-      <div class="meishi-body">
-        <div class="meishi-row"><span>Tempat, Tanggal Lahir</span><strong>Jakarta, 26 Mei 2008</strong></div>
-        <div class="meishi-row"><span>Program Studi</span><strong>S1 Informatika (2026 – Sekarang)</strong></div>
-        <div class="meishi-row"><span>Kampus</span><strong>Jl. Margonda Raya No. 100, Pondok Cina, Beji, Depok 16424</strong></div>
-      </div>
+  <footer class="smooth-footer">
+    <div class="smooth-container">
+      Muhammad Alfredo • Smooth Craft &amp; Roblox Site
     </div>
-  </div>
+  </footer>
 
-  <!-- MODAL DETAIL PENDIDIKAN -->
-  <div id="edu-modal" class="modal" aria-hidden="true">
-    <div class="modal-backdrop" data-close-edu="true"></div>
-    <div class="modal-card" role="dialog" aria-modal="true" aria-labelledby="edu-modal-title">
-      <button class="modal-close" type="button" data-close-edu="true" aria-label="Tutup">✕</button>
-      <img id="edu-modal-img" src="" alt="" class="edu-modal-img" />
-      <div class="edu-modal-content">
-        <span id="edu-modal-period" class="pill-tag"></span>
-        <h3 id="edu-modal-title"></h3>
-        <p id="edu-modal-address" class="edu-address"></p>
-        <p id="edu-modal-note" class="edu-note"></p>
-        <div class="modal-actions">
-          <button id="btn-copy-address" class="btn-primary sm" type="button">Salin Alamat</button>
-          <span id="copy-feedback" class="copy-feedback"></span>
-        </div>
+  <!-- Modal Detail & Preview Gambar -->
+  <div id="detail-modal" class="smooth-modal" aria-hidden="true">
+    <div class="smooth-modal-box">
+      <div class="modal-head">
+        <span id="modal-badge" class="s-badge">Detail</span>
+        <button type="button" id="btn-close-modal" class="s-btn">✕ Tutup</button>
       </div>
+      <img id="modal-img" class="modal-preview-img" src="" alt="" />
+      <h3 id="modal-title" class="modal-title"></h3>
+      <p id="modal-sub" class="modal-sub"></p>
+      <p id="modal-desc" class="modal-desc"></p>
+      <div id="modal-extra" class="btn-row"></div>
     </div>
   </div>
 
