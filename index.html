@@ -1,70 +1,396 @@
-<!doctype html>
-<html lang="id"><head><meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Portofolio Muhammad Alfredo</title>
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Muhammad Alfredo | Portofolio</title>
+<meta name="claude:search" content="Halaman portofolio pribadi dengan menu mengambang, foto yang berubah saat disentuh kursor, riwayat pendidikan, hobi, cek BMI, detak jantung, kuesioner, dan komentar.">
+<meta name="keywords" content="Muhammad Alfredo, S1 Informatika, Universitas Gunadarma, SMA Perguruan Rakyat 1 Jakarta, SMP Negeri 254 Jakarta, SDN Jagakarsa 05 Pagi, Depok, Jakarta Selatan, Jagakarsa, Web Developer, Kreator Web & Visual, touring, Menggambar, Sketsa, Nasi Goreng, Google Maps, Cek Ideal TB BB, BMI, Detak Jantung BPM, Kuesioner Umum, Portofolio Personal">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css"></head><body>
-<nav><a href="#home" class="on">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></nav>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Plus Jakarta Sans',system-ui,sans-serif;background:#070b18;color:#eef2ff;line-height:1.6;overflow-x:hidden}
+nav{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));left:50%;transform:translateX(-50%);display:flex;gap:4px;padding:6px;border-radius:40px;background:#ffffff1f;backdrop-filter:blur(12px);z-index:9}
+nav a{color:inherit;text-decoration:none;font-size:13px;font-weight:600;padding:7px 16px;border-radius:30px;text-shadow:0 1px 3px #0008}
+nav a.on{background:#2f66e8;color:#fff}
+section{padding:90px max(20px,calc((100% - 1080px)/2))}
+h1,h2{line-height:1.05;font-weight:800}
+h1{font-size:clamp(38px,6vw,68px)}
+h2{font-size:34px;text-align:center;margin-bottom:36px}
+.blue{color:#4b83ff}
+.btn{display:inline-block;background:#2f66e8;color:#fff;border:0;border-radius:8px;padding:10px 18px;font:600 14px inherit;font-family:inherit;text-decoration:none;cursor:pointer}
+#home{height:100vh;position:relative;background:linear-gradient(#20506b,#d9b9a0);overflow:hidden}
+#home:before{content:"";position:absolute;inset:35% 0 0;background:#e8eef5;clip-path:polygon(0 70%,22% 35%,38% 55%,58% 0,72% 40%,84% 28%,100% 60%,100% 100%,0 100%)}
+#home img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#home:after{content:"";position:absolute;inset:60% 0 0;background:linear-gradient(transparent,#070b18)}
+#about{display:grid;grid-template-columns:1fr 1.2fr 1fr;gap:24px;align-items:center;min-height:100vh}
+#photo{position:relative;aspect-ratio:3/4;touch-action:none;cursor:crosshair;-webkit-mask-image:linear-gradient(#000 78%,transparent);mask-image:linear-gradient(#000 78%,transparent)}
+.layer{position:absolute;inset:0;display:grid;place-items:center;background:#1b2747;border-radius:200px 200px 0 0;overflow:hidden;font-size:12px;text-align:center}
+.layer img{position:absolute;width:100%;height:100%;object-fit:cover}
+#alt{background:#c4121f;-webkit-mask-image:var(--m);mask-image:var(--m);--m:linear-gradient(transparent,transparent)}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:22px}
+.line{border-left:2px solid #2f66e8;padding-left:22px;max-width:720px;margin:auto}
+.edu{display:flex;gap:16px;margin-bottom:30px;flex-wrap:wrap}
+.thumb{width:110px;height:80px;border-radius:10px;background:#1b2747;object-fit:cover}
+.edu div{flex:1;min-width:220px}
+.edu a{color:#7ba6ff}
+small{color:#93a0c0}
+details{background:linear-gradient(#3a3f4d,#171a24);border-radius:4px 16px 16px;margin-top:20px;position:relative;align-self:start}
+details:before{content:"";position:absolute;top:-16px;left:0;width:44%;height:16px;background:#3a3f4d;border-radius:12px 12px 0 0}
+summary{cursor:pointer;padding:60px 20px 18px;font-weight:800;list-style:none}
+details p,details img{padding:0 20px 16px;width:100%}
+details img{border-radius:12px;max-height:240px;object-fit:cover}
+.light{background:#f5f7fb;color:#111a33}
+.card{background:#fff;color:#111a33;border-radius:18px;padding:24px;box-shadow:0 12px 34px #1b2c5c1f}
+.tabs{display:flex;justify-content:center;flex-wrap:wrap;gap:6px;margin-bottom:24px}
+.tabs button{border:0;background:#fff;color:#111a33;padding:12px 24px;border-radius:10px;font:600 14px inherit;cursor:pointer}
+.tabs button.on{background:#2f66e8;color:#fff}
+.pane{max-width:560px;margin:auto}
+input,select,textarea{width:100%;padding:10px;margin:5px 0 12px;border:1px solid #ccd4e6;border-radius:8px;font:inherit}
+.out{margin-top:14px;font-weight:600;white-space:pre-line}
+.com{display:flex;gap:10px;margin-top:14px;overflow-wrap:anywhere}
+.com img,.com b.av{width:38px;height:38px;border-radius:50%;object-fit:cover;background:#dbe5ff;display:grid;place-items:center;flex:none}
+@media(max-width:760px){#about{grid-template-columns:1fr;text-align:center}#photo{width:min(100%,340px);margin:auto}}
+html{background:#12343b}body{background:none}
+#scene,#air{position:fixed;inset:0;width:100%;height:100%;pointer-events:none}
+#scene{z-index:-2;background:linear-gradient(#173a5e 0,#3f7f93 38%,#f3b98b 66%,#ffe3b0)}
+#air{z-index:8}
+#scene svg{position:absolute;bottom:-2%;left:-4%;width:108%;height:75%;transition:translate .6s ease-out}
+.sun{position:absolute;left:68%;top:22%;width:110px;aspect-ratio:1;border-radius:50%;background:#fff1c4;box-shadow:0 0 90px 45px #ffd58a88}
+.cloud{position:absolute;width:260px;height:55px;border-radius:50%;background:#fff6;filter:blur(14px);animation:drift 70s linear infinite}
+@keyframes drift{from{left:-300px}to{left:110%}}
+#home{background:none;display:grid;place-content:center;text-align:center;text-shadow:0 3px 18px #0007}
+#home:before,#home:after{display:none}
+section:not(#home){text-shadow:0 1px 8px #0006}
+.light{background:none;color:#fff}
+.card,.tabs button,#photo~div,#about>div:first-child,.edu{text-shadow:none}
+.card{background:#ffffffe8;backdrop-filter:blur(14px)}
+#about>div:not(#photo),.edu{background:#0b2229b8;backdrop-filter:blur(10px);border-radius:20px;padding:22px}
+.edu{transition:transform .25s ease-out,opacity .8s}
+details{transition:transform .25s ease-out,opacity .8s;box-shadow:0 18px 40px #0005}
+.btn,.tabs button,nav a{transition:.3s}.btn:hover,.tabs button:hover{scale:1.06;box-shadow:0 8px 24px #2f66e877}
+.float{animation:float 6s ease-in-out infinite}
+@keyframes float{50%{translate:0 -16px}}
+h2,.edu,details,.pane,#contact .card{transition:opacity .8s,translate .8s cubic-bezier(.2,.8,.2,1),transform .25s}
+.pre{opacity:0;translate:0 60px}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}#air{display:none}}
+#scene{overflow:hidden;background:#12343b}#bg{width:100%;height:100%;object-fit:cover;scale:1.06;transition:translate .6s ease-out}
+#scene:after{content:"";position:absolute;inset:0;background:#06181c4d}
+#bg{scale:1.12;object-position:50% 50%}
+#gyro{position:fixed;right:14px;bottom:calc(14px + env(safe-area-inset-bottom,0px));z-index:9;display:none}
+@media(pointer:coarse){#gyro{display:block}}
+#arena{position:relative;height:260px;margin:12px 0;border-radius:12px;background:#dcefe0;touch-action:manipulation;overflow:hidden}
+#target{position:absolute;width:64px;height:64px;font-size:40px;border:0;background:none;cursor:pointer}
+.pane ol,.pane ul{padding-left:22px;margin-bottom:12px}
+#ig{display:block;position:relative;max-width:420px;margin:0 auto 28px;padding:10px;border-radius:40px;color:#fff;text-decoration:none;text-align:center;text-shadow:none;overflow:hidden;
+background:linear-gradient(135deg,#ffffff40,#ffffff0d 45%,#ffffff26);border:1px solid #ffffff59;backdrop-filter:blur(18px) saturate(180%);-webkit-backdrop-filter:blur(18px) saturate(180%);
+box-shadow:inset 0 1px 1px #fffc,inset 0 -8px 20px #ffffff1a,0 24px 50px #0007;transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+#ig:after{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(circle 160px at var(--x,30%) var(--y,0%),#ffffff4d,transparent)}
+#ig .ban{display:block;width:100%;border-radius:30px}
+.kaca{position:relative;margin:-36px 10px 4px;padding:0 14px 16px;border-radius:30px;background:#ffffff1f;border:1px solid #ffffff4d;backdrop-filter:blur(22px) saturate(180%);-webkit-backdrop-filter:blur(22px) saturate(180%);box-shadow:inset 0 1px 1px #ffffffb3}
+.ava{width:92px;height:92px;border-radius:50%;margin-top:-46px;border:3px solid #ffffffb3;box-shadow:0 8px 20px #0006}
+.stat{display:flex;justify-content:space-around;margin:8px 0 14px;font-size:13px}.stat b{display:block;font-size:19px}
+.ikuti{display:block;padding:11px;border-radius:30px;font-weight:600;background:#ffffff33;border:1px solid #ffffff66;box-shadow:inset 0 1px 2px #fff9}
+#gantung{position:relative;height:660px;padding:0}
+#tali{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none;fill:none}
+#pita{stroke:#2f66e8;stroke-width:16;stroke-linecap:round}#jahit{stroke:#fff9;stroke-width:2;stroke-dasharray:6 7}
+#ig{position:absolute;left:0;top:0;width:290px;margin:0;overflow:visible;transform-origin:50% 0;transition:none;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;will-change:transform}
+#ig:active{cursor:grabbing}#ig:after{display:none}
+.klip{position:absolute;left:50%;top:-10px;width:44px;height:20px;margin-left:-22px;border-radius:8px;background:linear-gradient(#fff,#9aa6b8);box-shadow:0 3px 8px #0006;z-index:2}
+a.ikuti{color:#fff;text-decoration:none}
+#galeri{position:relative;z-index:2;padding-top:20px}
+.petunjuk{text-align:center;margin:-24px 0 24px}
+.rak{display:flex;flex-wrap:wrap;justify-content:center;gap:40px 30px}
+.map{position:relative;width:300px;height:290px}
+.belakang{position:absolute;inset:90px 0 0;border-radius:6px 20px 20px;background:#1e4fbf}
+.belakang:before{content:"";position:absolute;left:0;top:-20px;width:45%;height:22px;border-radius:14px 14px 0 0;background:#1e4fbf}
+.foto{position:absolute;top:26px;width:150px;height:200px;object-fit:cover;border:5px solid #fff;border-radius:10px;box-shadow:0 10px 24px #0007;cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;rotate:var(--r);z-index:1}
+.depan{position:absolute;left:-4px;right:-4px;bottom:0;height:125px;z-index:2;border-radius:18px 18px 22px 22px;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;font-weight:800;text-shadow:none;background:linear-gradient(160deg,#6d9bffd9,#2f66e8f2);border-top:1px solid #fff8;box-shadow:0 -6px 18px #0004;pointer-events:none}
+.depan small{color:#dce7ff;font-weight:400}
+#bini{position:relative;z-index:3;padding-left:8px;padding-right:8px}
+#bini h2{font-size:44px;text-shadow:0 0 24px #ff6fae}
+.pilar-rak{display:flex;justify-content:center;align-items:flex-end;gap:clamp(8px,6vw,80px)}
+.tiang{position:relative;width:min(47%,280px);display:flex;flex-direction:column;align-items:center}
+.aura{position:absolute;top:8%;width:100%;aspect-ratio:1;border-radius:50%;background:radial-gradient(#ff8fc4aa,#ffd58a44 45%,transparent 70%);animation:float 5s ease-in-out infinite}
+.foto.bini{position:relative;top:auto;width:100%;height:clamp(220px,48vw,350px);object-fit:contain;object-position:bottom;border:0;border-radius:0;box-shadow:none;filter:drop-shadow(0 10px 14px #0008);z-index:2}
+.pilar{width:86%;display:flex;flex-direction:column;align-items:center;text-shadow:none}
+.pilar i{width:100%;height:20px;border-radius:6px;background:linear-gradient(90deg,#b99a63,#fff3cf 35%,#e3c58a 65%,#8d7143);box-shadow:0 6px 12px #0006}
+.pilar b{width:78%;height:220px;display:flex;justify-content:center;padding-top:24px;color:#6b5230;font-size:clamp(15px,3vw,22px);
+background:repeating-linear-gradient(90deg,#0000 0 12%,#7a5f3540 12% 16%,#fff8 16% 19%,#0000 19% 20%),linear-gradient(90deg,#a99a80,#fffaf0 40%,#d9cbb0 70%,#8f8069)}
+svg.pilar{display:block;width:100%;height:auto;margin-top:-6px;filter:drop-shadow(0 10px 12px #0007)}
+.duo{margin-top:56px;text-align:center}.duo h3{font-size:30px;margin-bottom:16px}
+.duo .foto{position:relative;top:auto;width:min(84%,400px);height:auto;border:12px solid #7a5232;border-radius:18px;box-shadow:0 0 0 4px #4d321d,0 0 0 9px #5f9e3f,0 22px 40px #0009}
+#bini h2{font-size:clamp(30px,8.5vw,48px);text-shadow:0 0 22px #ffeeb0}
+.goyang{width:100%;position:relative;z-index:2;transform-origin:50% 100%;animation:goyang 5s ease-in-out infinite}
+.tiang:nth-child(2) .goyang{animation-delay:-2.5s}
+@keyframes goyang{0%,100%{translate:0 0;rotate:-1.6deg}50%{translate:0 -14px;rotate:1.6deg}}
+.foto.bini{height:auto;filter:drop-shadow(0 12px 16px #000a)}
+.goyang:before,.goyang:after{content:"✦";position:absolute;z-index:3;pointer-events:none;color:#fff3a8;text-shadow:0 0 10px #ffd54a;animation:kelip 2.4s ease-in-out infinite}
+.goyang:before{left:2%;top:18%}.goyang:after{right:3%;top:52%;animation-delay:-1.2s}
+@keyframes kelip{0%,100%{opacity:0;scale:.5}50%{opacity:1;scale:1.3}}
+.aura{background:radial-gradient(#d8ff9a88,#ffe58a33 45%,transparent 70%)}
+</style>
+</head>
+<body>
+<div id="scene" aria-hidden="true"><img id="bg" src="assets/background.jpg" alt=""></div>
+<button id="gyro" class="btn">Aktifkan giroskop</button>
+<canvas id="air" aria-hidden="true"></canvas>
+<nav><a href="#home">Home</a><a href="#about">About</a><a href="#portfolio">Portfolio</a><a href="#contact">Contact</a></nav>
 
-<header id="home">
-<svg viewBox="0 0 1200 650" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Seseorang memandang gunung salju">
-<defs><linearGradient id="sky" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#3f5f75"/><stop offset=".7" stop-color="#b9c3cc"/></linearGradient><linearGradient id="fade" x1="0" y1="0" x2="0" y2="1"><stop offset=".55" stop-color="#050a18" stop-opacity="0"/><stop offset=".97" stop-color="#050a18"/></linearGradient><radialGradient id="sun"><stop stop-color="#fff2dc"/><stop offset="1" stop-color="#fff2dc" stop-opacity="0"/></radialGradient></defs>
-<path fill="url(#sky)" d="M0 0H1200V650H0Z"/><circle cx="640" cy="190" r="130" fill="url(#sun)"/>
-<path fill="#56687a" d="M0 470L130 400 260 380 390 270 470 240 560 180 650 195 740 175 830 260 900 275 1010 360 1200 420V650H0Z"/>
-<path fill="#e6edf3" d="M390 270L470 240 560 180 650 195 740 175 830 260 900 275 960 320 880 315 840 350 790 280 750 330 720 260 660 300 610 230 560 320 530 260 470 340 460 280Z"/>
-<path fill="#2b3a4b" d="M0 500Q200 430 380 490T760 480T1200 470V650H0Z"/>
-<path fill="url(#fade)" d="M0 0H1200V650H0Z"/>
-<g fill="#070b14"><circle cx="600" cy="300" r="24"/><path d="M588 322h24l30 18 14 92-17 3-15-66v79l-8 150h-17l1-118-7 118h-17l-6-150v-79l-15 66-17-3 14-92Z"/></g></svg>
-</header>
+<section id="home"><div class="float"><h1>Muhammad Alfredo</h1><p>Mahasiswa S1 Informatika, Kreator Web &amp; Visual</p><br><a class="btn" href="#about">Mulai jelajahi</a></div></section>
 
-<section id="about" class="dark">
-<h2>About Me</h2>
-<div class="intro">
-<div><h3><span>Hai, saya</span>Muhammad Alfredo</h3><a class="btn" href="#contact">Hubungi saya</a></div>
-<div class="ph">Foto profil<br>assets/profile-alfredo.jpg<img src="assets/profile-alfredo.jpg" alt="Foto Muhammad Alfredo" onerror="this.remove()"></div>
-<div><p>Mahasiswa S1 Informatika yang berfokus pada pengembangan web interaktif, UI/UX yang rapi dan fungsional, serta eksplorasi visual.</p><p style="margin:12px 0">Makanan favorit: nasi goreng. Gurih, praktis, dan selalu pas.</p><a class="btn" href="#portfolio">Lihat portofolio</a></div>
-</div>
-<div class="cols"><div><h3>Pendidikan</h3><ol id="edu"></ol></div><div><h3>Hobi &amp; kesukaan</h3><ol><li><b>Ngabers &amp; modifikasi motor</b><p>Suasana ngabers serta detail rombakan tampilan motor.</p></li><li><b>Menggambar &amp; sketsa</b><p>Menuangkan ide, karakter, dan konsep visual.</p></li><li><b>Nasi goreng</b><p>Gurih, praktis, dan selalu pas.</p></li></ol></div></div>
-<div class="folders">
-<button class="folder" data-t="hobi"><i></i><span><b>2</b>Hobi</span></button>
-<button class="folder" data-t="sekolah"><i></i><span><b>4</b>Sekolah</span></button>
-<button class="folder" data-t="favorit"><i></i><span><b>1</b>Makanan favorit</span></button>
-</div>
+<section id="about">
+  <div><h1><span class="blue">Hi, I'm</span><br>Muhammad Alfredo</h1><p>Mahasiswa S1 Informatika, Kreator Web &amp; Visual</p><br><a class="btn" href="#edu">Lihat pendidikan</a></div>
+  <div id="photo">
+    <div class="layer">assets/profile-alfredo.jpg<img src="assets/profile-alfredo.jpg" alt="Foto Muhammad Alfredo" onerror="this.remove()"></div>
+    <div class="layer" id="alt">assets/profile-alt.jpg<img src="assets/profile-alt.jpg" alt="" onerror="this.remove()"></div>
+  </div>
+  <div><p>Mahasiswa S1 Informatika yang berfokus pada pengembangan web interaktif, UI/UX yang rapi dan fungsional, serta eksplorasi visual.</p><br><p>Makanan favorit: Nasi Goreng (gurih, praktis, dan selalu pas).</p><br><a class="btn" href="#portfolio">Coba fitur</a></div>
 </section>
 
-<section id="portfolio">
-<h2>Portofolio</h2>
-<div class="tabs" role="tablist"><button role="tab" data-t="hobi">Hobi</button><button role="tab" data-t="sekolah">Sekolah</button><button role="tab" data-t="favorit">Favorit</button></div>
-<div class="slider"><button class="arrow prev" aria-label="Sebelumnya">‹</button><div class="row" id="row"></div><button class="arrow next" aria-label="Berikutnya">›</button></div>
-<h2 style="margin-top:60px">Cek diri</h2>
-<div class="grid">
-<div class="card"><h3>Ideal tinggi &amp; berat</h3>
-<label>Jenis kelamin<select id="sex"><option value=".10">Laki-laki</option><option value=".15">Perempuan</option></select></label>
-<label>Tinggi (cm)<input id="tb" type="number"></label><label>Berat (kg)<input id="bb" type="number"></label>
-<button class="btn" id="bmiBtn">Hitung</button><output id="bmiOut"></output><p style="font-size:12px;color:var(--mute)">Untuk usia 18 tahun ke atas. Hanya perkiraan, bukan diagnosis.</p></div>
-<div class="card"><h3>Detak jantung (BPM)</h3>
-<label>Usia<input id="age" type="number"></label>
-<label>Aktivitas<select id="act"><option value="0">Istirahat</option><option value="50,63">Ringan</option><option value="64,76">Sedang</option><option value="77,93">Berat</option></select></label>
-<button class="btn" id="hrBtn">Lihat zona</button><output id="hrOut"></output>
-<button class="btn" id="tap" style="width:100%;padding:22px;background:#e0445a">Ketuk mengikuti denyut</button><output id="tapOut">Ketuk minimal 5 kali.</output></div>
-<div class="card"><h3>Pertanyaan umum</h3><div id="quiz"></div><button class="btn" id="qBtn">Lihat rangkuman</button><output id="qOut"></output></div>
-</div>
+<section id="gantung" aria-label="Kartu Instagram">
+  <svg id="tali" aria-hidden="true"><path id="pita"/><path id="jahit"/></svg>
+  <div id="ig"><i class="klip"></i>
+    <img class="ban" src="assets/ig-banner.jpg" alt="" draggable="false">
+    <div class="kaca"><img class="ava" src="assets/ig-avatar.jpg" alt="Foto profil Instagram" draggable="false">
+      <h3>alfdamorda</h3>
+      <div class="stat"><span><b>1</b>postingan</span><span><b>214</b>pengikut</span><span><b>172</b>mengikuti</span></div>
+      <a class="ikuti" href="https://www.instagram.com/alfdamorda" target="_blank" rel="noopener">Buka Instagram</a>
+    </div>
+  </div>
 </section>
 
-<section id="contact">
-<h2>Hubungi Saya</h2>
-<div class="grid" style="color:var(--ink)">
-<div class="card"><h3>Tulis pesan</h3>
-<label>Nama<input id="mn"></label><label>Pesan<textarea id="mm" rows="4"></textarea></label>
-<button class="btn" id="copy">Salin pesan</button><output id="mOut">Salin, lalu kirim ke Alfredo lewat chat.</output></div>
-<div class="card"><h3>Komentar</h3>
-<label>Nama<input id="cn" maxlength="40"></label><label>Komentar<textarea id="cm" rows="3" maxlength="300"></textarea></label>
-<label>Foto profil (opsional)<input id="cf" type="file" accept="image/*"></label>
-<button class="btn" id="post">Kirim komentar</button>
-<output id="cOut">Komentar tersimpan di browser ini saja.</output><div id="list"></div></div>
-</div>
-</section>
-<footer>© 2026 Muhammad Alfredo, S1 Informatika</footer>
+<section id="galeri"><h2>Galeri Foto</h2><p class="petunjuk">Geser atau lempar fotonya, nanti kembali sendiri ke foldernya.</p><div class="rak">
+<div class="map"><div class="belakang"></div><img class="foto" src="assets/galeri-0-0.jpg" alt="Motor &amp; Touring 1" draggable="false" style="left:39px;--r:-5deg"><img class="foto" src="assets/galeri-0-1.jpg" alt="Motor &amp; Touring 2" draggable="false" style="left:111px;--r:5deg"><div class="depan">Motor &amp; Touring<small>2 foto</small></div></div>
+<div class="map"><div class="belakang"></div><img class="foto" src="assets/galeri-1-0.jpg" alt="Orang &amp; Teman 1" draggable="false" style="left:3px;--r:-10deg"><img class="foto" src="assets/galeri-1-1.jpg" alt="Orang &amp; Teman 2" draggable="false" style="left:75px;--r:0deg"><img class="foto" src="assets/galeri-1-2.jpg" alt="Orang &amp; Teman 3" draggable="false" style="left:147px;--r:10deg"><div class="depan">Orang &amp; Teman<small>3 foto</small></div></div>
+<div class="map"><div class="belakang"></div><img class="foto" src="assets/galeri-2-0.jpg" alt="Kegiatan &amp; Ngoding 1" draggable="false" style="left:3px;--r:-10deg"><img class="foto" src="assets/galeri-2-1.jpg" alt="Kegiatan &amp; Ngoding 2" draggable="false" style="left:75px;--r:0deg"><img class="foto" src="assets/galeri-2-2.jpg" alt="Kegiatan &amp; Ngoding 3" draggable="false" style="left:147px;--r:10deg"><div class="depan">Kegiatan &amp; Ngoding<small>3 foto</small></div></div>
+</div></section>
 
-<script src="script.js"></script>
-</body></html>
+<section id="bini"><h2>HTS-an Alfredo 💍</h2><p class="petunjuk">Geser atau lempar, mereka balik lagi ke pilarnya.</p><div class="pilar-rak">
+<div class="tiang"><div class="aura"></div><div class="goyang"><img class="foto bini" src="assets/hts-1.png" alt="HTS 1" draggable="false" style="--r:0deg"></div><svg class="pilar" viewBox="0 0 140 270" aria-hidden="true"><path d="M30 24H110L104 250H36Z" fill="#8b8f7e"/><rect x="34" y="26" width="70" height="43" rx="9" fill="#9a9e8b" stroke="#5d6152" stroke-width="2"/><ellipse cx="81" cy="31" rx="18" ry="5" fill="#5c8a37"/><rect x="37" y="71" width="66" height="43" rx="9" fill="#9a9e8b" stroke="#5d6152" stroke-width="2"/><ellipse cx="67" cy="76" rx="19" ry="5" fill="#5c8a37"/><rect x="34" y="116" width="70" height="43" rx="9" fill="#868a78" stroke="#5d6152" stroke-width="2"/><ellipse cx="84" cy="121" rx="19" ry="5" fill="#5c8a37"/><rect x="37" y="161" width="66" height="43" rx="9" fill="#9a9e8b" stroke="#5d6152" stroke-width="2"/><ellipse cx="82" cy="166" rx="10" ry="5" fill="#5c8a37"/><rect x="34" y="206" width="70" height="43" rx="9" fill="#868a78" stroke="#5d6152" stroke-width="2"/><ellipse cx="60" cy="211" rx="18" ry="5" fill="#5c8a37"/><path d="M104 250 L107 244 L108 238 L108 232 L106 226 L103 220 L99 214 L93 208 L87 202 L79 196 L72 190 L64 184 L57 178 L50 172 L44 166 L39 160 L35 154 L33 148 L32 142 L33 136 L35 130 L38 124 L43 118 L49 112 L55 106 L63 100 L70 94 L78 88 L85 82 L92 76 L97 70 L102 64 L106 58 L107 52 L108 46 L107 40 L104 34 L101 28 L95 22" fill="none" stroke="#3d6b2c" stroke-width="3"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(104 250) rotate(119) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(108 238) rotate(240) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(106 226) rotate(281) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(99 214) rotate(203) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(87 202) rotate(77) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(72 190) rotate(325) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(57 178) rotate(267) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(44 166) rotate(7) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(35 154) rotate(32) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(32 142) rotate(302) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(35 130) rotate(154) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(43 118) rotate(137) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(55 106) rotate(304) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(70 94) rotate(198) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(85 82) rotate(218) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(97 70) rotate(295) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(106 58) rotate(68) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(108 46) rotate(49) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(104 34) rotate(69) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(95 22) rotate(111) scale(1.00)"/><path d="M104 250 L107 244 L108 238 L108 232 L106 226 L103 220 L99 214 L93 208 L86 202 L79 196 L72 190 L64 184 L57 178 L50 172 L44 166 L39 160 L35 154 L33 148 L32 142 L33 136 L35 130 L38 124 L43 118 L49 112 L56 106 L63 100 L70 94 L78 88 L85 82 L92 76 L98 70 L102 64 L106 58 L108 52 L108 46 L107 40 L104 34 L101 28 L95 22" fill="none" stroke="#3d6b2c" stroke-width="3"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(104 250) rotate(344) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(108 238) rotate(320) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(106 226) rotate(215) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(99 214) rotate(197) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(86 202) rotate(179) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(72 190) rotate(299) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(57 178) rotate(299) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(44 166) rotate(172) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(35 154) rotate(14) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(32 142) rotate(310) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(35 130) rotate(356) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(43 118) rotate(357) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(56 106) rotate(277) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(70 94) rotate(291) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(85 82) rotate(335) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(98 70) rotate(324) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(106 58) rotate(136) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(108 46) rotate(63) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(104 34) rotate(246) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(95 22) rotate(247) scale(1.00)"/><rect x="20" y="8" width="100" height="22" rx="10" fill="#77806a"/><path d="M18 16Q35 -2 55 8T95 6T122 16Q100 24 90 18T60 22T30 18Z" fill="#6a9f3d"/><rect x="12" y="246" width="116" height="20" rx="9" fill="#6f7563"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(8 264) rotate(-106) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(15 264) rotate(-98) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(22 264) rotate(-148) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(29 264) rotate(-96) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(36 264) rotate(-39) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(43 264) rotate(-145) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(50 264) rotate(-72) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(57 264) rotate(-102) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(64 264) rotate(-75) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(71 264) rotate(-80) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(78 264) rotate(-86) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(85 264) rotate(-146) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(92 264) rotate(-150) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(99 264) rotate(-137) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(106 264) rotate(-82) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(113 264) rotate(-125) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(120 264) rotate(-113) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(127 264) rotate(-117) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(134 264) rotate(-62) scale(1.50)"/><circle cx="34.0" cy="14.0" r="3.2" fill="#ff8fb8"/><circle cx="31.2" cy="17.8" r="3.2" fill="#ff8fb8"/><circle cx="26.8" cy="16.4" r="3.2" fill="#ff8fb8"/><circle cx="26.8" cy="11.7" r="3.2" fill="#ff8fb8"/><circle cx="31.2" cy="10.2" r="3.2" fill="#ff8fb8"/><circle cx="30" cy="14" r="2.4" fill="#ffd54a"/><circle cx="112.0" cy="12.0" r="3.2" fill="#fff"/><circle cx="109.2" cy="15.8" r="3.2" fill="#fff"/><circle cx="104.8" cy="14.4" r="3.2" fill="#fff"/><circle cx="104.8" cy="9.7" r="3.2" fill="#fff"/><circle cx="109.2" cy="8.2" r="3.2" fill="#fff"/><circle cx="108" cy="12" r="2.4" fill="#ffd54a"/><circle cx="26.0" cy="256.0" r="3.2" fill="#fff"/><circle cx="23.2" cy="259.8" r="3.2" fill="#fff"/><circle cx="18.8" cy="258.4" r="3.2" fill="#fff"/><circle cx="18.8" cy="253.7" r="3.2" fill="#fff"/><circle cx="23.2" cy="252.2" r="3.2" fill="#fff"/><circle cx="22" cy="256" r="2.4" fill="#ffd54a"/><circle cx="120.0" cy="254.0" r="3.2" fill="#ff8fb8"/><circle cx="117.2" cy="257.8" r="3.2" fill="#ff8fb8"/><circle cx="112.8" cy="256.4" r="3.2" fill="#ff8fb8"/><circle cx="112.8" cy="251.7" r="3.2" fill="#ff8fb8"/><circle cx="117.2" cy="250.2" r="3.2" fill="#ff8fb8"/><circle cx="116" cy="254" r="2.4" fill="#ffd54a"/><circle cx="44.0" cy="120.0" r="3.2" fill="#ffb3cf"/><circle cx="41.2" cy="123.8" r="3.2" fill="#ffb3cf"/><circle cx="36.8" cy="122.4" r="3.2" fill="#ffb3cf"/><circle cx="36.8" cy="117.7" r="3.2" fill="#ffb3cf"/><circle cx="41.2" cy="116.2" r="3.2" fill="#ffb3cf"/><circle cx="40" cy="120" r="2.4" fill="#ffd54a"/><circle cx="106.0" cy="185.0" r="3.2" fill="#fff"/><circle cx="103.2" cy="188.8" r="3.2" fill="#fff"/><circle cx="98.8" cy="187.4" r="3.2" fill="#fff"/><circle cx="98.8" cy="182.7" r="3.2" fill="#fff"/><circle cx="103.2" cy="181.2" r="3.2" fill="#fff"/><circle cx="102" cy="185" r="2.4" fill="#ffd54a"/></svg></div>
+<div class="tiang"><div class="aura"></div><div class="goyang"><img class="foto bini" src="assets/hts-2.png" alt="HTS 2" draggable="false" style="--r:0deg"></div><svg class="pilar" viewBox="0 0 140 270" aria-hidden="true"><path d="M30 24H110L104 250H36Z" fill="#8b8f7e"/><rect x="34" y="26" width="70" height="43" rx="9" fill="#868a78" stroke="#5d6152" stroke-width="2"/><ellipse cx="79" cy="31" rx="17" ry="5" fill="#5c8a37"/><rect x="37" y="71" width="66" height="43" rx="9" fill="#868a78" stroke="#5d6152" stroke-width="2"/><ellipse cx="76" cy="76" rx="19" ry="5" fill="#5c8a37"/><rect x="34" y="116" width="70" height="43" rx="9" fill="#9a9e8b" stroke="#5d6152" stroke-width="2"/><ellipse cx="55" cy="121" rx="18" ry="5" fill="#5c8a37"/><rect x="37" y="161" width="66" height="43" rx="9" fill="#868a78" stroke="#5d6152" stroke-width="2"/><ellipse cx="84" cy="166" rx="19" ry="5" fill="#5c8a37"/><rect x="34" y="206" width="70" height="43" rx="9" fill="#9a9e8b" stroke="#5d6152" stroke-width="2"/><ellipse cx="50" cy="211" rx="17" ry="5" fill="#5c8a37"/><path d="M104 250 L107 244 L108 238 L108 232 L106 226 L103 220 L99 214 L93 208 L87 202 L79 196 L72 190 L64 184 L57 178 L50 172 L44 166 L39 160 L35 154 L33 148 L32 142 L33 136 L35 130 L38 124 L43 118 L49 112 L55 106 L63 100 L70 94 L78 88 L85 82 L92 76 L97 70 L102 64 L106 58 L107 52 L108 46 L107 40 L104 34 L101 28 L95 22" fill="none" stroke="#3d6b2c" stroke-width="3"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(104 250) rotate(155) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(108 238) rotate(46) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(106 226) rotate(355) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(99 214) rotate(21) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(87 202) rotate(202) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(72 190) rotate(334) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(57 178) rotate(315) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(44 166) rotate(80) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(35 154) rotate(7) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(32 142) rotate(32) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(35 130) rotate(18) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(43 118) rotate(123) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(55 106) rotate(15) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(70 94) rotate(167) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(85 82) rotate(302) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(97 70) rotate(265) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(106 58) rotate(327) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(108 46) rotate(255) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(104 34) rotate(339) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(95 22) rotate(234) scale(1.00)"/><path d="M104 250 L107 244 L108 238 L108 232 L106 226 L103 220 L99 214 L93 208 L86 202 L79 196 L72 190 L64 184 L57 178 L50 172 L44 166 L39 160 L35 154 L33 148 L32 142 L33 136 L35 130 L38 124 L43 118 L49 112 L56 106 L63 100 L70 94 L78 88 L85 82 L92 76 L98 70 L102 64 L106 58 L108 52 L108 46 L107 40 L104 34 L101 28 L95 22" fill="none" stroke="#3d6b2c" stroke-width="3"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(104 250) rotate(142) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(108 238) rotate(282) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(106 226) rotate(130) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(99 214) rotate(117) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(86 202) rotate(147) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(72 190) rotate(35) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(57 178) rotate(55) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(44 166) rotate(55) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(35 154) rotate(197) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(32 142) rotate(8) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(35 130) rotate(0) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(43 118) rotate(107) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(56 106) rotate(240) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(70 94) rotate(203) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(85 82) rotate(37) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(98 70) rotate(322) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(106 58) rotate(345) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(108 46) rotate(172) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(104 34) rotate(159) scale(1.00)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(95 22) rotate(7) scale(1.00)"/><rect x="20" y="8" width="100" height="22" rx="10" fill="#77806a"/><path d="M18 16Q35 -2 55 8T95 6T122 16Q100 24 90 18T60 22T30 18Z" fill="#6a9f3d"/><rect x="12" y="246" width="116" height="20" rx="9" fill="#6f7563"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(8 264) rotate(-53) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(15 264) rotate(-133) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(22 264) rotate(-60) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(29 264) rotate(-149) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(36 264) rotate(-91) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(43 264) rotate(-128) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(50 264) rotate(-79) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(57 264) rotate(-93) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(64 264) rotate(-126) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(71 264) rotate(-52) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(78 264) rotate(-97) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(85 264) rotate(-101) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#7fbf4d" transform="translate(92 264) rotate(-100) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(99 264) rotate(-123) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(106 264) rotate(-116) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(113 264) rotate(-112) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#5f9e3f" transform="translate(120 264) rotate(-124) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(127 264) rotate(-100) scale(1.50)"/><path d="M0 0Q6 -6 14 0Q6 6 0 0Z" fill="#3f7d33" transform="translate(134 264) rotate(-68) scale(1.50)"/><circle cx="34.0" cy="14.0" r="3.2" fill="#ff8fb8"/><circle cx="31.2" cy="17.8" r="3.2" fill="#ff8fb8"/><circle cx="26.8" cy="16.4" r="3.2" fill="#ff8fb8"/><circle cx="26.8" cy="11.7" r="3.2" fill="#ff8fb8"/><circle cx="31.2" cy="10.2" r="3.2" fill="#ff8fb8"/><circle cx="30" cy="14" r="2.4" fill="#ffd54a"/><circle cx="112.0" cy="12.0" r="3.2" fill="#fff"/><circle cx="109.2" cy="15.8" r="3.2" fill="#fff"/><circle cx="104.8" cy="14.4" r="3.2" fill="#fff"/><circle cx="104.8" cy="9.7" r="3.2" fill="#fff"/><circle cx="109.2" cy="8.2" r="3.2" fill="#fff"/><circle cx="108" cy="12" r="2.4" fill="#ffd54a"/><circle cx="26.0" cy="256.0" r="3.2" fill="#fff"/><circle cx="23.2" cy="259.8" r="3.2" fill="#fff"/><circle cx="18.8" cy="258.4" r="3.2" fill="#fff"/><circle cx="18.8" cy="253.7" r="3.2" fill="#fff"/><circle cx="23.2" cy="252.2" r="3.2" fill="#fff"/><circle cx="22" cy="256" r="2.4" fill="#ffd54a"/><circle cx="120.0" cy="254.0" r="3.2" fill="#ff8fb8"/><circle cx="117.2" cy="257.8" r="3.2" fill="#ff8fb8"/><circle cx="112.8" cy="256.4" r="3.2" fill="#ff8fb8"/><circle cx="112.8" cy="251.7" r="3.2" fill="#ff8fb8"/><circle cx="117.2" cy="250.2" r="3.2" fill="#ff8fb8"/><circle cx="116" cy="254" r="2.4" fill="#ffd54a"/><circle cx="44.0" cy="120.0" r="3.2" fill="#ffb3cf"/><circle cx="41.2" cy="123.8" r="3.2" fill="#ffb3cf"/><circle cx="36.8" cy="122.4" r="3.2" fill="#ffb3cf"/><circle cx="36.8" cy="117.7" r="3.2" fill="#ffb3cf"/><circle cx="41.2" cy="116.2" r="3.2" fill="#ffb3cf"/><circle cx="40" cy="120" r="2.4" fill="#ffd54a"/><circle cx="106.0" cy="185.0" r="3.2" fill="#fff"/><circle cx="103.2" cy="188.8" r="3.2" fill="#fff"/><circle cx="98.8" cy="187.4" r="3.2" fill="#fff"/><circle cx="98.8" cy="182.7" r="3.2" fill="#fff"/><circle cx="103.2" cy="181.2" r="3.2" fill="#fff"/><circle cx="102" cy="185" r="2.4" fill="#ffd54a"/></svg></div>
+</div><div class="duo"><h3>Alfredo &amp; Bini</h3><img class="foto" src="assets/alfredo-bini.jpg" alt="Alfredo &amp; Bini" draggable="false" style="--r:-2deg"></div>
+</section>
+
+<section id="edu"><h2>Riwayat Pendidikan</h2><div class="line" id="eduList"></div></section>
+
+<section><h2>Hobi &amp; Kesukaan</h2><div class="cols">
+  <details><summary>Touring &amp; Modifikasi Motor</summary><p>Semakin jauh dari rumah semakin tenang tempatnya.</p><img src="assets/hobby-motor.jpg" alt="Touring" onerror="this.remove()"></details>
+  <details><summary>Menggambar &amp; Sketsa</summary><p>Menuangkan ide, karakter, dan konsep visual ke dalam gambar.</p><img src="assets/hobby-gambar.jpg" alt="Sketsa" onerror="this.remove()"></details>
+  <details><summary>Nasi Goreng</summary><p>Makanan favorit utama Alfredo.</p><img src="assets/nasi-goreng.jpg" alt="Nasi goreng" onerror="this.remove()"></details>
+</div></section>
+
+<section id="portfolio" class="light"><h2>Portfolio</h2>
+  <div class="tabs"><button class="on">Cek Tubuh</button><button>Detak Jantung</button><button>Kuesioner</button><button>Game</button></div>
+  <div class="pane card">
+    <label>Tinggi (cm)<input id="tb" type="number"></label><label>Berat (kg)<input id="bb" type="number"></label>
+    <label>Jenis kelamin<select id="jk"><option value="0.1">Laki-laki</option><option value="0.15">Perempuan</option></select></label>
+    <button class="btn" onclick="bmi()">Hitung</button><p class="out" id="oBmi" aria-live="polite"></p>
+  </div>
+  <div class="pane card" hidden>
+    <label>Usia<input id="usia" type="number"></label>
+    <label>Aktivitas<select id="akt"><option value="">Istirahat</option><option value="0.5,0.7">Sedang</option><option value="0.7,0.85">Berat</option></select></label>
+    <button class="btn" onclick="zona()">Lihat zona</button><p class="out" id="oZona"></p><br>
+    <button class="btn" onclick="tap()">Ketuk setiap denyut</button> <button class="btn" onclick="taps=[];oTap.textContent=''">Ulangi</button><p class="out" id="oTap"></p>
+    <small>Hanya perkiraan, bukan alat medis.</small>
+  </div>
+  <div class="pane card" hidden><div id="quiz"></div><button class="btn" onclick="hasil()">Lihat rangkuman</button><p class="out" id="oQuiz"></p></div>
+  <div class="pane card" hidden>
+    <h3>Tangkap Nasi Goreng</h3><p>Ketuk 🍛 dapat 1 poin, ketuk 🌶️ berkurang 2 poin. Waktu 20 detik.</p>
+    <input id="nama" maxlength="16" placeholder="Nama pemain">
+    <button class="btn" id="mulai">Mulai main</button> <b id="skor">Poin 0 | Sisa 20 detik</b>
+    <div id="arena"><button id="target" hidden></button></div>
+    <h3>Leaderboard</h3><ol id="top"></ol><h3>Riwayat poin</h3><ul id="riwayat"></ul>
+    <button class="btn" id="hapus">Hapus riwayat</button>
+  </div>
+</section>
+
+<section id="contact" class="light"><h2>Contact</h2><div class="cols">
+  <div class="card"><h3>Kirim pesan</h3><input id="pn" placeholder="Nama"><textarea id="pm" rows="4" placeholder="Pesan"></textarea><button class="btn" onclick="kirim()">Kirim lewat email</button></div>
+  <div class="card"><h3>Komentar</h3><input id="cn" placeholder="Nama"><textarea id="ct" rows="3" placeholder="Komentar"></textarea><label>Foto profil (opsional)<input id="cf" type="file" accept="image/*"></label><button class="btn" onclick="komen()">Pasang komentar</button><p class="out" id="cs"></p><div id="list"></div></div>
+</div></section>
+
+<script>
+const EMAIL = "emailkamu@contoh.com"; // ganti dengan email asli
+const $ = id => document.getElementById(id);
+
+/* Efek reveal mengikuti kursor */
+const photo=$('photo'), alt=$('alt');
+const pts=Array.from({length:6},()=>({x:0,y:0}));
+let tx=0,ty=0,r=0,goal=0,t=0;
+function move(e){const b=photo.getBoundingClientRect();tx=e.clientX-b.left;ty=e.clientY-b.top;
+  if(!goal&&r<1)pts.forEach(p=>{p.x=tx;p.y=ty});goal=Math.min(b.width*.3,120)}
+photo.onpointerenter=photo.onpointermove=photo.onpointerdown=move;
+photo.onpointerleave=photo.onpointercancel=()=>goal=0;
+(function loop(){
+  r+=(goal-r)*.12;t+=.05;
+  let x=tx,y=ty;
+  const m=pts.map((p,i)=>{p.x+=(x-p.x)*.28;p.y+=(y-p.y)*.28;x=p.x;y=p.y;
+    const s=Math.max(0,r*(1-i*.13)+Math.sin(t+i*2)*r*.08);
+    return `radial-gradient(circle ${s}px at ${p.x+Math.cos(t+i)*r*.15}px ${p.y+Math.sin(t+i)*r*.15}px,#000 98%,transparent 100%)`}).join();
+  const v=r<1?'linear-gradient(transparent,transparent)':m;
+  alt.style.maskImage=v;alt.style.webkitMaskImage=v;
+  requestAnimationFrame(loop);
+})();
+
+/* Pendidikan */
+[["Universitas Gunadarma","S1 Informatika, 2026 – Sekarang","Jl. Margonda Raya No. 100, Pondok Cina, Kec. Beji, Kota Depok, Jawa Barat 16424","gunadarma"],
+["SMA Perguruan Rakyat 1 Jakarta","SMA, Lulusan 2026","Jl. Yon Zikon 14, RT. 04/RW. 06, Srengseng Sawah, Kec. Jagakarsa, Kota Jakarta Selatan, DKI Jakarta 12640","smaypr"],
+["SMP Negeri 254 Jakarta","SMP, Lulusan 2023","Jl. Gandaria V No. 4, Jagakarsa, Kec. Jagakarsa, Kota Jakarta Selatan, DKI Jakarta 12620","smpn254"],
+["SDN Jagakarsa 05 Pagi","SD, Lulusan 2020","Jl. Sirsak No. 67, RT. 001/RW. 002, Jagakarsa, Kec. Jagakarsa, Kota Jakarta Selatan, DKI Jakarta 12620","sdn05"]]
+.forEach(([n,p,a,f])=>$('eduList').insertAdjacentHTML('beforeend',`<article class="edu"><img class="thumb" src="assets/${f}.jpeg" alt="${n}" onerror="this.outerHTML='<span class=thumb></span>'"><div><h3>${n}</h3><small>${p}</small><p>${a}</p><a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(n+', '+a)}">Buka di Google Maps</a></div></article>`));
+
+/* Tab */
+const tabs=[...document.querySelectorAll('.tabs button')], panes=document.querySelectorAll('.pane');
+tabs.forEach((b,i)=>b.onclick=()=>{tabs.forEach((x,j)=>{x.classList.toggle('on',i==j);panes[j].hidden=i!=j})});
+
+function bmi(){const h=+$('tb').value,w=+$('bb').value,o=$('oBmi');
+  if(h<100||h>250||w<20||w>300){o.textContent='Isi tinggi 100–250 cm dan berat 20–300 kg.';return}
+  const m2=(h/100)**2,v=w/m2,k=v<18.5?'Kurus':v<25?'Normal':v<30?'Berlebih':'Obesitas';
+  o.textContent=`BMI: ${v.toFixed(1)} (${k}, kategori WHO)\nBerat ideal (Broca): ${((h-100)*(1-$('jk').value)).toFixed(1)} kg\nRentang sehat: ${(18.5*m2).toFixed(1)} – ${(24.9*m2).toFixed(1)} kg\nUntuk usia 18 tahun ke atas.`}
+function zona(){const u=+$('usia').value,o=$('oZona'),a=$('akt').value;
+  if(u<18||u>100){o.textContent='Isi usia 18–100 tahun.';return}
+  if(!a){o.textContent='Zona istirahat: 60–100 BPM';return}
+  const [l,h]=a.split(',');o.textContent=`Zona target: ${Math.round((220-u)*l)}–${Math.round((220-u)*h)} BPM`}
+let taps=[];const oTap=$('oTap');
+function tap(){const n=Date.now();if(taps.length&&n-taps.at(-1)>3000)taps=[];taps.push(n);
+  oTap.textContent=taps.length<5?`Ketuk ${5-taps.length} kali lagi`:`${Math.round(60000*(taps.length-1)/(n-taps[0]))} BPM`}
+
+const Q=[["Waktu paling fokus",["Pagi","Siang","Malam"]],["Cara mengembalikan mood",["Touring","Menggambar","Makan enak"]],["Pola istirahat",["Tidur teratur","Sering begadang","Tidur siang"]],["Gaya belajar",["Visual","Praktik langsung","Membaca"]]];
+$('quiz').innerHTML=Q.map(([q,o])=>`<label>${q}<select><option value="">Pilih</option>${o.map(x=>`<option>${x}</option>`).join('')}</select></label>`).join('');
+function hasil(){const s=[...$('quiz').querySelectorAll('select')];
+  $('oQuiz').textContent=s.some(x=>!x.value)?'Jawab semua pertanyaan dulu.':s.map((x,i)=>`${Q[i][0]}: ${x.value}`).join('\n')}
+
+function kirim(){location.href=`mailto:${EMAIL}?subject=${encodeURIComponent('Pesan dari '+$('pn').value)}&body=${encodeURIComponent($('pm').value)}`}
+
+/* Komentar (tersimpan di browser pengunjung) */
+let data=[];try{data=JSON.parse(localStorage.getItem('komentar'))||[]}catch(e){}
+function render(){$('list').replaceChildren(...data.map(c=>{const d=document.createElement('div');d.className='com';
+  const a=document.createElement(c.f?'img':'b');if(c.f)a.src=c.f;else{a.className='av';a.textContent=c.n[0].toUpperCase()}
+  const p=document.createElement('p'),n=document.createElement('strong');n.textContent=c.n;p.append(n,document.createElement('br'),c.t);d.append(a,p);return d}))}
+async function komen(){const n=$('cn').value.trim(),text=$('ct').value.trim(),file=$('cf').files[0];
+  if(!n||!text){$('cs').textContent='Isi nama dan komentar dulu.';return}
+  let f='';
+  if(file){try{const img=await createImageBitmap(file),c=document.createElement('canvas');c.width=c.height=80;const s=Math.min(img.width,img.height);
+    c.getContext('2d').drawImage(img,(img.width-s)/2,(img.height-s)/2,s,s,0,0,80,80);f=c.toDataURL('image/jpeg',.8)}catch(e){$('cs').textContent='Foto tidak bisa dibaca, pilih JPG atau PNG.';return}}
+  data.unshift({n,t:text,f});try{localStorage.setItem('komentar',JSON.stringify(data))}catch(e){}
+  $('cs').textContent='';$('ct').value='';render()}
+render();
+
+/* Menu aktif */
+const links=document.querySelectorAll('nav a');
+addEventListener('scroll',()=>{let cur='home';['about','portfolio','contact'].forEach(id=>{if($(id).getBoundingClientRect().top<innerHeight/2)cur=id});
+  links.forEach(a=>a.classList.toggle('on',a.hash=='#'+cur))});
+dispatchEvent(new Event('scroll'));
+
+/* Alam, parallax, dan efek antigravity */
+const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+const cv=$('air'),cx=cv.getContext('2d'),m={x:-999,y:-999};
+const size=()=>{cv.width=innerWidth;cv.height=innerHeight};size();addEventListener('resize',size);
+addEventListener('pointermove',e=>{m.x=e.clientX;m.y=e.clientY;
+  if(!calm)$('bg').style.translate=`${(.5-e.clientX/innerWidth)*24}px ${(.5-e.clientY/innerHeight)*14}px`});
+const P=Array.from({length:55},(_,i)=>({x:Math.random()*innerWidth,y:Math.random()*innerHeight,vx:0,vy:0,s:2+Math.random()*4,leaf:i%3==0,a:Math.random()*6}));
+function air(){cx.clearRect(0,0,cv.width,cv.height);
+  P.forEach(p=>{const dx=p.x-m.x,dy=p.y-m.y,d=Math.hypot(dx,dy);if(d<130&&d>0){p.vx+=dx/d*.5;p.vy+=dy/d*.5}
+    p.a+=.02;p.vx*=.95;p.vy*=.95;p.x+=p.vx+Math.sin(p.a)*.5;p.y+=p.vy-p.s*.1;
+    if(p.y<-20){p.y=cv.height+20;p.x=Math.random()*cv.width}
+    cx.beginPath();cx.fillStyle=p.leaf?'#9fd36acc':'#ffeaa0bb';cx.shadowColor=cx.fillStyle;cx.shadowBlur=p.leaf?0:12;
+    p.leaf?cx.ellipse(p.x,p.y,p.s*1.8,p.s*.8,p.a,0,7):cx.arc(p.x,p.y,p.s*.55,0,7);cx.fill()});
+  requestAnimationFrame(air)}
+if(!calm)air();
+$('photo').classList.add('float');
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('pre');io.unobserve(e.target)}}));
+document.querySelectorAll('h2,.edu,details,.pane,#contact .card').forEach(el=>{el.classList.add('pre');io.observe(el)});
+document.querySelectorAll('.edu,details').forEach(el=>{
+  el.onpointermove=e=>{if(calm)return;const b=el.getBoundingClientRect();el.style.transform=`perspective(700px) rotateY(${((e.clientX-b.left)/b.width-.5)*10}deg) rotateX(${(.5-(e.clientY-b.top)/b.height)*10}deg) translateY(-8px)`};
+  el.onpointerleave=()=>el.style.transform=''});
+
+/* Efek giroskop */
+let awal=null,aktif=false;
+const batas=v=>Math.max(-1,Math.min(1,v));
+function miring(e){if(e.beta==null||e.gamma==null)return;
+  if(!aktif){aktif=true;$('gyro').textContent='Giroskop aktif'}
+  const sudut=screen.orientation?screen.orientation.angle:0;
+  let g=e.gamma,b=e.beta;
+  if(sudut==90){g=e.beta;b=-e.gamma}else if(sudut==270){g=-e.beta;b=e.gamma}
+  if(!awal||awal.s!=sudut)awal={g,b,s:sudut};
+  const x=batas((g-awal.g)/25),y=batas((b-awal.b)/25);
+  $('bg').style.translate=`${-x*22}px ${-y*20}px`;
+  $('home').firstElementChild.style.transform=`perspective(800px) translate(${x*14}px,${y*10}px) rotateY(${x*12}deg) rotateX(${-y*12}deg)`}
+async function mulaiGiro(){awal=null;
+  try{const D=window.DeviceOrientationEvent;if(!D)throw 0;
+    if(D.requestPermission&&await D.requestPermission()!=='granted')throw 0;
+    addEventListener('deviceorientation',miring);
+    setTimeout(()=>{if(!aktif)$('gyro').textContent='Sensor tidak terbaca di sini'},1500)
+  }catch(err){$('gyro').textContent='Giroskop tidak diizinkan'}}
+if(!calm){$('gyro').onclick=mulaiGiro;
+  if(window.DeviceOrientationEvent&&!DeviceOrientationEvent.requestPermission)mulaiGiro()}else $('gyro').remove();
+
+/* Game Tangkap Nasi Goreng */
+let skor=0,sisa=20,jam,geser,riwayat=[];
+try{riwayat=JSON.parse(localStorage.getItem('riwayatGame'))||[]}catch(e){}
+const simpan=()=>{try{localStorage.setItem('riwayatGame',JSON.stringify(riwayat))}catch(e){}};
+const info=()=>$('skor').textContent=`Poin ${skor} | Sisa ${sisa} detik`;
+function baris(id,list,teks){$(id).replaceChildren(...list.map(r=>{const li=document.createElement('li');li.textContent=teks(r);return li}))}
+function papan(){baris('top',[...riwayat].sort((a,b)=>b.p-a.p).slice(0,5),r=>`${r.n}: ${r.p} poin`);
+  baris('riwayat',riwayat.slice(0,10),r=>`${r.w}, ${r.n}: ${r.p} poin`)}
+function pindah(){const t=$('target'),a=$('arena');t.textContent=Math.random()<.25?'🌶️':'🍛';
+  t.style.left=Math.random()*(a.clientWidth-64)+'px';t.style.top=Math.random()*(a.clientHeight-64)+'px';
+  clearTimeout(geser);geser=setTimeout(pindah,900)}
+$('target').onpointerdown=()=>{skor+=$('target').textContent=='🍛'?1:-2;skor=Math.max(0,skor);info();pindah()};
+$('mulai').onclick=()=>{skor=0;sisa=20;info();$('mulai').disabled=true;$('target').hidden=false;pindah();
+  jam=setInterval(()=>{sisa--;info();if(sisa<=0){clearInterval(jam);clearTimeout(geser);$('target').hidden=true;$('mulai').disabled=false;
+    riwayat.unshift({n:$('nama').value.trim()||'Pemain',p:skor,w:new Date().toLocaleString('id-ID',{dateStyle:'short',timeStyle:'short'})});
+    riwayat=riwayat.slice(0,50);simpan();papan()}},1000)};
+$('hapus').onclick=()=>{riwayat=[];simpan();papan()};
+papan();
+
+
+/* Kartu gantung: fisika pegas */
+const kartu=$('ig'),panggung=$('gantung');
+const K={x:0,y:170,vx:calm?0:9,vy:0,sudut:0,vs:0,seret:false,ox:0,oy:0,px:0};
+const tengah=()=>panggung.clientWidth/2;
+K.x=tengah();K.px=K.x;
+const titik=e=>{const b=panggung.getBoundingClientRect();return{x:e.clientX-b.left,y:e.clientY-b.top}};
+kartu.onpointerdown=e=>{if(e.target.closest('a'))return;const p=titik(e);K.seret=true;K.ox=p.x-K.x;K.oy=p.y-K.y;kartu.setPointerCapture(e.pointerId)};
+kartu.onpointermove=e=>{if(!K.seret)return;const p=titik(e),x=Math.max(20,Math.min(panggung.clientWidth-20,p.x-K.ox)),y=Math.max(40,Math.min(420,p.y-K.oy));
+  K.vx=x-K.x;K.vy=y-K.y;K.x=x;K.y=y};
+kartu.onpointerup=kartu.onpointercancel=()=>K.seret=false;
+addEventListener('resize',()=>{K.x=K.px=tengah()});
+(function ayun(){
+  if(!K.seret){
+    K.vx+=(tengah()-K.x)*.018;K.vy+=(170-K.y)*.06;
+    K.vx*=.97;K.vy*=.9;K.x+=K.vx;K.y+=K.vy}
+  const target=Math.atan2(tengah()-K.x,K.y+120)*57.3;
+  K.vs+=(target-K.sudut)*.08-(K.x-K.px)*.05;K.vs*=.86;K.sudut+=K.vs;K.px=K.x;
+  K.sudut=Math.max(-45,Math.min(45,K.sudut));
+  kartu.style.transform=`translate(${K.x-kartu.offsetWidth/2}px,${K.y}px) rotate(${K.sudut}deg)`;
+  const d=`M${tengah()} -20 Q${(tengah()+K.x)/2} ${K.y*.65+Math.max(0,170-K.y)} ${K.x} ${K.y}`;
+  $('pita').setAttribute('d',d);$('jahit').setAttribute('d',d);
+  requestAnimationFrame(ayun)})();
+
+/* Galeri: geser, lempar, lalu kembali ke folder */
+document.querySelectorAll('.foto').forEach(f=>{
+  const S={x:0,y:0,vx:0,vy:0,seret:false,terbang:0,jalan:false,px:0,py:0};
+  const gambar=()=>{f.style.translate=`${S.x}px ${S.y}px`;f.style.rotate=`calc(var(--r) + ${Math.max(-30,Math.min(30,S.vx*1.2))}deg)`};
+  function gerak(){
+    if(!S.seret){
+      if(S.terbang>0){S.terbang--;S.vx*=.965;S.vy*=.965;
+        const b=f.getBoundingClientRect();
+        if((b.left<0&&S.vx<0)||(b.right>innerWidth&&S.vx>0))S.vx*=-.8;
+        if((b.top<0&&S.vy<0)||(b.bottom>innerHeight&&S.vy>0))S.vy*=-.8}
+      else{S.vx=(S.vx-S.x*.07)*.8;S.vy=(S.vy-S.y*.07)*.8}
+      S.x+=S.vx;S.y+=S.vy}
+    gambar();
+    if(!S.seret&&S.terbang<=0&&Math.abs(S.x)+Math.abs(S.y)+Math.abs(S.vx)+Math.abs(S.vy)<.5){S.x=S.y=S.vx=S.vy=0;S.jalan=false;gambar();f.style.zIndex='';return}
+    requestAnimationFrame(gerak)}
+  f.onpointerdown=e=>{e.preventDefault();f.setPointerCapture(e.pointerId);S.seret=true;S.px=e.clientX;S.py=e.clientY;S.vx=S.vy=0;f.style.zIndex=5;
+    if(!S.jalan){S.jalan=true;requestAnimationFrame(gerak)}};
+  f.onpointermove=e=>{if(!S.seret)return;const dx=e.clientX-S.px,dy=e.clientY-S.py;S.px=e.clientX;S.py=e.clientY;S.x+=dx;S.y+=dy;S.vx=dx;S.vy=dy;S.waktu=e.timeStamp};
+  f.onpointerup=f.onpointercancel=e=>{if(!S.seret)return;S.seret=false;
+    if(e.timeStamp-S.waktu>100)S.vx=S.vy=0;
+    S.terbang=Math.hypot(S.vx,S.vy)>6?55:0}});
+</script>
+</body>
+</html>
